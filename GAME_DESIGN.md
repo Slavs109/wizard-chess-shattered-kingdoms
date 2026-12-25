@@ -1,0 +1,10 @@
+# Wizard Chess: The Shattered Kingdoms
+Approved design, Android, English and Spanish, free offline, no ads or purchases. Godot 4. Target APK <150 MB.
+## Gameplay
+Classic complete legal chess, easy/medium/hard AI (Stockfish candidate), same-device multiplayer, basic tutorial. Separate fantasy mode with mana, cooldowns, limited ultimates, terrain hazards, unique army abilities and passives, equipment bonuses and individual skill trees for six classes per army. Gold, XP, achievements. Tap and drag, configurable legal move indicators, free orbit and zoom, portrait and landscape, optional board rotation between turns.
+## Art
+Original stylized realistic living sculptures: Royal Legion and Undead Dominion. King sword, queen magic, rook hammer, bishop staff, mounted knight lance, pawn spear/shield. Unique locomotion and attacker-defender sequences, quick variable-speed attacks, optional cinematic camera, slow motion, fractures, magic and persistent nonblocking rubble. Materials stone/crystal/metal/magic; customizable weapons, armor, boards and effects; rotatable 3D preview. Live battle main menu. Six proposed arenas: royal chamber, crypt, forest, volcanic fortress, ancient temple, frozen citadel. Dynamic music, grunts, battle cries and ambient audio.
+## Campaign
+30 levels total, 15 per army, separate illustrated stories, conquest map, special bosses/boards/enemy pieces/victory conditions, stars, hidden objectives, bonus rewards, optional hardcore permanent consequences, multiple save slots. Proposed chapter and ability details require implementation and balancing, not additional approval unless scope changes.
+## Release
+Production-quality vertical slice before scaling. Free licensed or original assets only, verify manifest. Complete content, localization, accessibility, rules and regression tests, rendered review, Android emulator, performance, signing and security gates. No public intermediate releases. Target 60 FPS capable devices, 30 fallback. No placeholder assets in release. Follow AGENTS.md.
