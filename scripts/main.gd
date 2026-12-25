@@ -62,6 +62,7 @@ func portrait() -> bool:
 	return get_window().size.y > get_window().size.x
 
 func resized():
+	trace("window %dx%d" % [get_window().size.x, get_window().size.y])
 	get_window().content_scale_factor = 1.8 if portrait() else 1.0
 	if screen and screen_name != "battle":
 		reopen.call_deferred()
@@ -368,8 +369,12 @@ func go_back():
 func _notification(what):
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		go_back()
-	elif what == NOTIFICATION_APPLICATION_PAUSED and is_instance_valid(battle) and not battle.over and battle.lesson.is_empty():
-		battle.save()
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		trace("app resumed")
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		trace("app paused")
+		if is_instance_valid(battle) and not battle.over and battle.lesson.is_empty():
+			battle.save()
 
 func _unhandled_key_input(e):
 	if e.is_action_pressed("ui_cancel"):

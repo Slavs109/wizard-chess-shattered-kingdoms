@@ -97,6 +97,17 @@ func _ready():
 		for i in 64:
 			var at = b.layout_points[i].split(",")
 			expect(Vector2(int(at[0]), int(at[1])).distance_to(to_screen * b.touch_point(i)) < 12.0, "logged square %d is where it is drawn" % i)
+	# sent to the background and turned mid-battle: the board is laid out again, and still answers where it is drawn
+	app.notification(NOTIFICATION_APPLICATION_PAUSED)
+	app.notification(NOTIFICATION_APPLICATION_RESUMED)
+	for size in [Vector2i(2400, 1080), Vector2i(1080, 2400)]:
+		var before = b.layout_points
+		root.size = size
+		for i in 200:
+			await get_tree().process_frame
+			if b.layout_points != before:
+				break
+		expect(b.layout_points != before, "layout logged again after turning to %s" % size)
 	b.view.rig.go(0, 57, 1, 0.01)
 	await get_tree().create_timer(0.1).timeout
 	tap(60); tap(44)

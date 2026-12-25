@@ -6,7 +6,7 @@ pkg=com.slavs109.wizardchess
 out=emulator-diagnostics/wizard-chess; mkdir -p "$out"
 trap 'adb logcat -d > "$out/logcat.txt"; adb shell cmd connectivity airplane-mode disable || true; adb emu sensor set acceleration 0:9.81:0 || true' EXIT
 log() { adb logcat -d -v brief | tr -d '\r' | grep -o 'WCTEST .*' || true; }
-fail() { echo "FAILED: $*"; log | grep -vE 'layout|buttons' | tail -20; adb exec-out screencap -p > "$out/failed.png"; adb shell dumpsys window windows | grep -E 'mCurrentFocus' || true; exit 1; }
+fail() { echo "FAILED: $*"; log | grep -vE 'layout|buttons' | tail -20; adb exec-out screencap -p > "$out/failed.png"; adb shell dumpsys window | grep -E 'mCurrentFocus|mCurrentRotation|mLastOrientation|mUserRotation' | head -8 || true; adb shell settings get system accelerometer_rotation || true; exit 1; }
 shot() { adb exec-out screencap -p > "$out/$1.png"; }
 # until <seconds> <regex>: wait for a line written since the last `mark`
 start=0
@@ -42,11 +42,11 @@ adb shell am force-stop "$pkg"; sleep 2; open_app
 press menu continue; battle_ready; shot 06-resumed; echo "ok: battle resumed after a kill"
 
 # Background and return.
-mark; adb shell input keyevent HOME; sleep 4; adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
+mark; adb shell input keyevent HOME; until_log 30 'app paused'; sleep 2; adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null; until_log 60 'app resumed'; sleep 4
 adb shell pidof "$pkg" >/dev/null || fail "died in the background"
 
 # Tilt to landscape with the battle open: the board is laid out again and still playable.
-mark; adb emu sensor set acceleration 9.81:0:0; until_log 90 'WCTEST layout [0-9]+x'; sleep 6
+mark; adb emu sensor set acceleration 9.81:0:0; adb emu sensor get acceleration || true; until_log 60 'WCTEST window'; until_log 90 'WCTEST layout'; sleep 2
 points; size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape
 adb emu sensor set acceleration 0:9.81:0; sleep 6
 

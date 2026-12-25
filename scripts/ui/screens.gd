@@ -198,6 +198,7 @@ func page_map():
 			b.position = p - Vector2(n, n) / 2.0
 			b.icon = UI.picture("lock" if not open_ else ("boss" if l.boss else "battle"))
 			b.expand_icon = true
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			b.name = l.id
 			var edge = UI.GOLD if l.id == next else (Color("#8fd08a") if won else Color("#8a6f3d"))
 			for st in ["normal", "hover", "pressed", "disabled"]:
