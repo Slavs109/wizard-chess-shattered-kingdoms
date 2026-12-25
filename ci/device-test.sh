@@ -4,7 +4,7 @@
 set -euo pipefail
 pkg=com.slavs109.wizardchess
 out=emulator-diagnostics/wizard-chess; mkdir -p "$out"
-trap 'adb logcat -d > "$out/logcat.txt"; adb shell cmd connectivity airplane-mode disable || true; adb shell settings put system accelerometer_rotation 1 || true' EXIT
+trap 'adb logcat -d > "$out/logcat.txt"; adb shell cmd connectivity airplane-mode disable || true; adb emu sensor set acceleration 0:9.81:0 || true' EXIT
 fail() { echo "FAILED: $*"; adb exec-out screencap -p > "$out/failed.png"; exit 1; }
 events() { adb logcat -d | tr -d '\r' | grep -o 'WCTEST .*' | grep -v layout || true; }
 shot() { sleep 1; adb exec-out screencap -p > "$out/$1.png"; }
@@ -26,8 +26,8 @@ count() { events | wc -l; }
 play() {
   local name=$1 rotation=$2 size
   adb shell am force-stop "$pkg"
-  adb shell settings put system accelerometer_rotation 0
-  adb shell settings put system user_rotation "$rotation"
+  # The game follows the tilt sensor, so tilt the emulator itself.
+  adb emu sensor set acceleration "$rotation"
   sleep 2; adb logcat -c
   adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null
   for _ in $(seq 1 30); do adb logcat -d | grep -q 'WCTEST layout' && break; sleep 1; done
@@ -51,11 +51,11 @@ play() {
 
 # Android shows "Viewing full screen" over the top of the first full-screen app and it takes
 # every tap there until dismissed. Report it, then mark it as seen, as a player's "Got it" does.
-adb shell dumpsys window windows | tr -d '\r' | grep -i -m1 'ImmersiveModeConfirmation' && echo "full-screen notice was showing" || echo "no full-screen notice"
+grep -qi 'ImmersiveModeConfirmation' <<< "$(adb shell dumpsys window windows)" && echo "full-screen notice was showing" || echo "no full-screen notice"
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd connectivity airplane-mode enable
-play portrait 0
-play landscape 1
+play portrait 0:9.81:0
+play landscape 9.81:0:0
 adb shell pidof "$pkg" >/dev/null || fail "game is not running at the end"
 if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg"; then fail "errors in the log"; fi
 echo "Gameplay checks passed"
