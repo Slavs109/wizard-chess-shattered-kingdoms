@@ -55,6 +55,9 @@ func _initialize():
 	quit(1 if failures else 0)
 
 func test_settings() -> void:
+	# On Android, making a folder that exists reports an error; every save after the first used to fail there.
+	check(SaveGame.folder_result(ERR_ALREADY_EXISTS) == OK, "an existing save folder is fine")
+	check(SaveGame.folder_result(ERR_CANT_CREATE) != OK, "a folder that cannot be made is an error")
 	var save = fresh()
 	same(save.settings, SaveGame.default_settings(), "defaults without files")
 	same(save.recovered, [], "nothing to recover on first start")

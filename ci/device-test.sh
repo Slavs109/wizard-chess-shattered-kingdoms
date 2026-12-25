@@ -41,11 +41,14 @@ battle_and_undo() {
   for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done
   (( $(moves) >= before + 2 )) || fail "the computer did not answer"; echo "ok: computer replied"; sleep 12; shot 05-reply
   points; mark; adb shell input tap "${p[64]%,*}" "${p[64]#*,}"; until_log 60 'undo'
-  sleep 5; mark; touch_sq 51; touch_sq 35; until_log 60 'move 51-35'; sleep 3
+  sleep 5; before=$(moves); mark; touch_sq 51; touch_sq 35; until_log 60 'move 51-35'
+  for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done; (( $(moves) >= before + 2 )) || fail "no second answer"; sleep 12
 }
 # Killed mid-battle: the saved game must be offered and continue. Then the background, then a turn to landscape.
 resume_background_landscape() {
-  open_app; press menu continue; battle_ready; shot 06-resumed; echo "ok: battle resumed after a kill"
+  open_app; press menu continue; battle_ready; shot 06-resumed
+  # The computer had already answered, so a move now would mean that an older position came back.
+  sleep 6; if grep -q 'WCTEST move' <<< "$(since)"; then fail "an older position was resumed"; fi; echo "ok: latest position resumed after a kill"
   mark; adb shell input keyevent HOME; until_log 30 'app paused'; sleep 2
   adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; until_log 60 'app resumed'; sleep 4
   adb shell pidof "$pkg" >/dev/null || fail "died in the background"
@@ -76,7 +79,7 @@ part armory
 part spanish_fantasy_lesson
 adb shell cmd locale set-app-locales "$pkg" --user 0 --locales "" || true
 
-if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture|Save: could not"; then echo "FAILED: errors in the device log"; bad=1; fi
-echo "== engine warnings and errors"; adb logcat -d -v brief | tr -d '\r' | grep -E '^[EW]/godot' | grep -v WCTEST | cut -c1-220 | sort | uniq -c | sort -rn | head -25 || true
+if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture|Save: could not|Program linking failed|SHADER ERROR" | cut -c1-200 | sed -E 's/^[^E]*E /E /' | sort | uniq -c | grep .; then echo "FAILED: errors in the device log"; bad=1; fi
+echo "== engine warnings and errors"; adb logcat -d -v brief | tr -d '\r' | grep -E '^[EW]/godot' | grep -v WCTEST | cut -c1-220 | sed -E "s/\\( *[0-9]+\\)//" | sort | uniq -c | sort -rn | head -40 || true
 (( bad == 0 )) || exit 1
 echo "Gameplay checks passed"

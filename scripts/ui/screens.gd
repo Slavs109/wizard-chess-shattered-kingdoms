@@ -427,7 +427,8 @@ func make_preview(army: String, cls: String) -> Control:
 	var cam = Camera3D.new()
 	cam.fov = 30
 	preview.add_child(cam)
-	cam.look_at_from_position(Vector3(0, 1.2, 3.35), Vector3(0, 0.68, 0))
+	# far enough back for the tallest crown and lance
+	cam.look_at_from_position(Vector3(0, 1.3, 4.05), Vector3(0, 0.8, 0))
 	c.gui_input.connect(func(ev):
 		if ev is InputEventScreenDrag or (ev is InputEventMouseMotion and ev.button_mask & 1):
 			preview_yaw += ev.relative.x * 0.01

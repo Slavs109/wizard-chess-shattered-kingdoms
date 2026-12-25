@@ -2,6 +2,7 @@ class_name BattleScreen
 extends Control
 ## One battle from first move to result. Works for classic and fantasy, campaign, quick play, two players and lessons.
 signal finished(report: Dictionary)
+var save_warned = false
 var layout_due = true
 var layout_points = PackedStringArray()
 var camera_seen = Transform3D()
@@ -250,7 +251,10 @@ func save():
 	if not lesson.is_empty():
 		return
 	var key = spec.get("save", "quick")
-	Save.save_match(key, {"snapshot": game.snapshot(), "objectives": log_.to_dict(), "last": last, "spec": {"mode": spec.get("mode", "classic"), "level": spec.get("level", ""), "arena": spec.arena, "board": spec.get("board", ""), "difficulty": spec.get("difficulty", 1), "player": player, "save": key}})
+	var saved = Save.save_match(key, {"snapshot": game.snapshot(), "objectives": log_.to_dict(), "last": last, "spec": {"mode": spec.get("mode", "classic"), "level": spec.get("level", ""), "arena": spec.arena, "board": spec.get("board", ""), "difficulty": spec.get("difficulty", 1), "player": player, "save": key}})
+	if not saved and not save_warned:
+		save_warned = true
+		app.toast(tr("ui.save_failed"), "tomb")
 
 func finish(result: String):
 	over = true

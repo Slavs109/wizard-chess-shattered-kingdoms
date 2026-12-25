@@ -183,7 +183,7 @@ func _path(file: String, extension: String = "json") -> String:
 	return "%s/%s.%s" % [folder, file, extension]
 
 func _write(file: String, data: Dictionary) -> bool:
-	var error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+	var error = folder_result(DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder)))
 	if error != OK:
 		return _failed(file, error)
 	var revision = maxi(revisions.get(file, 0), _newest(file).get("revision", 0)) + 1
@@ -214,6 +214,10 @@ func _write(file: String, data: Dictionary) -> bool:
 	revisions[file] = revision
 	last_error = OK
 	return true
+
+## Android answers "already exists" for a folder that is there; desktops answer OK.
+static func folder_result(error: int) -> int:
+	return OK if error == ERR_ALREADY_EXISTS else error
 
 func _failed(file: String, error: int) -> bool:
 	last_error = error

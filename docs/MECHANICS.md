@@ -44,3 +44,16 @@ Royal chamber: falling masonry every 3 rounds. Crypt: grave mist. Forest: strang
 ## How a battle ends
 Slain king, checkmate, no units left, or a level's own goal: survive, capture, reach, hold or escort. 100 actions without damage, a loss or a pawn move is a draw. Bosses marked `mate_immune` cannot be checkmated and must be worn down.
 
+## Balance
+Measured with `tests/balance_sim.gd` (both sides the same AI, 60 nodes a move, seeds paired so each side starts equally often). The limit is 58% for either army. Final numbers, 400 games each on seeds never used for tuning (first=200000):
+
+| Gear on both sides | Legion | Undead | Legion share |
+|---|---|---|---|
+| None | 189 | 209 | 47.5% |
+| All skills | 201 | 197 | 50.5% |
+| Random items | 178 | 218 | 44.9% |
+| Skills and items | 213 | 176 | 54.8% |
+
+Changed to get there: Shield Wall 15 to 10 (Legion won 61% without gear); Undead knight and king skills trimmed; Warding Seal made Legion-only, because Undead kings wearing it won 86% of their games. These numbers compare the armies under this AI. They do not measure how hard a level feels to a person.
+
+Stockfish was rejected: it is GPL-3.0, which would put the whole game under that licence. The classic and fantasy AIs are original GDScript.
