@@ -98,7 +98,7 @@ static func mark_texture(shape: String) -> Texture2D:
 	mark_tex[shape] = ImageTexture.create_from_image(img)
 	return mark_tex[shape]
 
-func mark(i: int, shape: String, color: Color, parent: Node3D = spot_root, lift := 0.012) -> MeshInstance3D:
+func mark(i: int, shape: String, color: Color, parent: Node3D = spot_root, lift := 0.012, through := false) -> MeshInstance3D:
 	var m = MeshInstance3D.new()
 	var q = PlaneMesh.new()
 	q.size = Vector2(0.97, 0.97)
@@ -108,6 +108,7 @@ func mark(i: int, shape: String, color: Color, parent: Node3D = spot_root, lift 
 	mat.albedo_texture = mark_texture(shape)
 	mat.albedo_color = color
 	mat.render_priority = 1
+	mat.no_depth_test = through
 	q.material = mat
 	m.mesh = q
 	m.position = square_pos(i) + Vector3(0, lift, 0)
@@ -130,11 +131,11 @@ func show_marks(m: Dictionary):
 	if m.get("selected", -1) >= 0:
 		mark(m.selected, "frame", Color(1.0, 0.84, 0.40, 1.0))
 	for i in m.get("moves", []):
-		mark(i, "dot", Color(0.55, 0.95, 0.70, 0.95))
+		mark(i, "dot", Color(0.55, 0.95, 0.70, 0.95), spot_root, 0.012, true)
 	for i in m.get("captures", []):
-		mark(i, "cross", Color(1.0, 0.42, 0.28, 1.0))
+		mark(i, "cross", Color(1.0, 0.42, 0.28, 1.0), spot_root, 0.012, true)
 	for i in m.get("targets", []):
-		mark(i, "ring", Color(0.62, 0.80, 1.0, 1.0))
+		mark(i, "ring", Color(0.62, 0.80, 1.0, 1.0), spot_root, 0.012, true)
 	for s in actors:
 		var a: PieceActor = actors[s]
 		var on = s == m.get("selected", -1)

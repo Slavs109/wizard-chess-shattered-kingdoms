@@ -2,10 +2,10 @@ class_name CameraRig
 extends Node3D
 ## Orbit camera: drag to turn, pinch to zoom, twist to rotate. The board can never leave the screen.
 const PITCH = Vector2(24.0, 82.0)
-const PRESETS = [Vector2(0.0, 50.0), Vector2(0.0, 80.0), Vector2(38.0, 32.0)]
+const PRESETS = [Vector2(0.0, 57.0), Vector2(0.0, 80.0), Vector2(38.0, 32.0)]
 var cam = Camera3D.new()
 var yaw = 0.0
-var pitch = 50.0
+var pitch = 57.0
 var zoom = 1.0
 var home_yaw = 0.0
 var preset = 0

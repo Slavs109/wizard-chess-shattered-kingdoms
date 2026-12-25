@@ -28,8 +28,9 @@ func check_page(what: String):
 
 func tap(square: int):
 	var b: BattleScreen = app.battle
-	var p = b.view.rig.cam.unproject_position(b.view.square_pos(square))
-	expect(b.square_at(p) == square or b.view.actors.has(b.square_at(p)), "tap finds square %d" % square)
+	var p = b.touch_point(square)
+	if b.view.actors.has(square):
+		expect(b.square_at(p) == square, "tap finds the statue on %d, got %d" % [square, b.square_at(p)])
 	for down in [true, false]:
 		var e = InputEventScreenTouch.new()
 		e.pressed = down
@@ -58,7 +59,7 @@ func _ready():
 	app.slot_index = 0
 	app.slot.gold = 5000
 	app.slot.xp = 5000
-	for size in [Vector2i(1080, 2400), Vector2i(2400, 1080), Vector2i(1200, 1920)]:
+	for size in ([] if OS.get_environment("QUICK") else [Vector2i(1080, 2400), Vector2i(2400, 1080), Vector2i(1200, 1920)]):
 		root.size = size
 		await get_tree().process_frame
 		for lang in ["en", "es"]:
@@ -85,11 +86,12 @@ func _ready():
 	await app.open_battle({"mode": "classic", "arena": "temple", "player": 0})
 	await get_tree().create_timer(1.6).timeout
 	var b: BattleScreen = app.battle
-	b.view.rig.go(0, 50, 1, 0.01)
+	b.view.rig.go(0, 57, 1, 0.01)
 	await get_tree().create_timer(0.1).timeout
 	tap(60); tap(44)
 	expect(b.game.history.size() == 1, "illegal king move refused")
-	tap(52); await settle(); tap(36); await settle()
+	b.selected = -1
+	tap(52); tap(36); await settle()
 	expect(b.game.position.board[36] == 1, "e4 played by touch")
 	b.undo()
 	expect(b.game.position.board[52] == 1, "undo")

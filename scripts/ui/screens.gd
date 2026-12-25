@@ -265,6 +265,9 @@ func story_art(id: String) -> Texture2D:
 func choice(key: String, options: Array, value, changed: Callable) -> Control:
 	var o = OptionButton.new()
 	o.custom_minimum_size.y = 58 * UI.text_scale
+	o.fit_to_longest_item = false
+	o.clip_text = true
+	o.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for i in options.size():
 		o.add_item(options[i][1], i)
 		if options[i][0] == value:
@@ -275,7 +278,7 @@ func choice(key: String, options: Array, value, changed: Callable) -> Control:
 	UI.grow(o)
 	o.name = key.get_slice(".", 1)
 	var l = UI.label(tr(key), 24, UI.DIM)
-	l.custom_minimum_size.x = 230 * UI.text_scale
+	l.custom_minimum_size.x = 210 * minf(UI.text_scale, 1.2)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return UI.row([l, o], 12)
 
@@ -574,7 +577,7 @@ func slider(key: String, low: float, high: float, stp: float) -> Control:
 			if key == "text_size":
 				rebuild())
 	var l = UI.label(tr("set." + key), 24)
-	l.custom_minimum_size.x = 230 * UI.text_scale
+	l.custom_minimum_size.x = 210 * minf(UI.text_scale, 1.2)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return UI.row([l, s])
 

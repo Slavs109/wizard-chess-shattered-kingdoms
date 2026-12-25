@@ -85,7 +85,7 @@ func start(a, s: Dictionary):
 		view.rig.pitch = 28.0
 		view.rig.zoom = 1.3
 		view.rig.yaw = view.rig.home_yaw + 50.0
-		view.rig.go(view.rig.home_yaw, 50.0, 1.0, 1.4)
+		view.rig.go(view.rig.home_yaw, CameraRig.PRESETS[0].y, 1.0, 1.4)
 	get_window().size_changed.connect(relayout)
 	relayout.call_deferred()
 	next_turn.call_deferred()
@@ -211,6 +211,7 @@ func play(a: Dictionary):
 	verify_board()
 	if fantasy:
 		view.show_hazards(game.hazards())
+	log_layout()
 	if check_square() >= 0 and outcome() == "":
 		Sound.cue("check")
 	if not lesson.is_empty():
@@ -419,10 +420,13 @@ func square_at(p: Vector2) -> int:
 	var near = 1e9
 	for s in view.actors:
 		var a: PieceActor = view.actors[s]
-		var c = a.global_position
-		var hit = Geometry3D.segment_intersects_cylinder(from - (c + Vector3(0, a.height() * 0.42, 0)), from + dir * 90.0 - (c + Vector3(0, a.height() * 0.42, 0)), a.height() * 0.84, 0.27)
+		# the engine's cylinder lies along Z, so Y and Z trade places
+		var c = a.global_position + Vector3(0, a.height() * 0.45, 0)
+		var p0 = from - c
+		var p1 = p0 + dir * 90.0
+		var hit = Geometry3D.segment_intersects_cylinder(Vector3(p0.x, p0.z, p0.y), Vector3(p1.x, p1.z, p1.y), a.height() * 0.9, 0.27)
 		if hit.size():
-			var d = hit[0].distance_to(from - (c + Vector3(0, a.height() * 0.42, 0)))
+			var d = hit[0].distance_to(Vector3(p0.x, p0.z, p0.y))
 			if d < near:
 				near = d
 				best = s
@@ -734,18 +738,25 @@ func _exit_tree():
 	if thread and thread.is_started():
 		thread.wait_to_finish()
 
+## Where a person would touch a square: the statue's chest, or the floor when it is empty.
+func touch_point(i: int) -> Vector2:
+	var a = view.actors.get(i)
+	return view.rig.cam.unproject_position(view.square_pos(i) + Vector3(0, a.height() * 0.62 if a else 0.0, 0))
+
 ## Debug builds log where every square and button is, for the emulator test.
 func log_layout():
 	if not OS.is_debug_build() or not is_inside_tree():
 		return
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if not is_inside_tree() or view.rig.film:
+	for i in 2:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if view.rig.film:
 		return
 	var to_screen = get_window().get_screen_transform()
 	var points = PackedStringArray()
 	for i in 64:
-		var p = to_screen * view.rig.cam.unproject_position(view.square_pos(i))
+		var p = to_screen * touch_point(i)
 		points.append("%d,%d" % [p.x, p.y])
 	for b in [undo_button, bar.get_node("Menu")]:
 		var p = to_screen * b.get_global_rect().get_center()

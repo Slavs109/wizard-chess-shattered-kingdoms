@@ -120,7 +120,11 @@ func test_resume() -> void:
 		var data = fresh().load_match("slot_0")
 		if not check(not data.is_empty(), id + " battle is found"):
 			continue
-		var back = FantasyMatch.restore(data.snapshot) if data.fantasy else ChessMatch.restore(data.snapshot)
+		var back
+		if data.fantasy:
+			back = FantasyMatch.restore(data.snapshot)
+		else:
+			back = ChessMatch.restore(data.snapshot)
 		if not check(back != null, id + " battle is restored"):
 			continue
 		same(var_to_str(back.snapshot()), var_to_str(game.snapshot()), id + " snapshot is identical")
