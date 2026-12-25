@@ -13,7 +13,6 @@ mkdir -p "$HOME/godot" ~/.local/share/godot/export_templates ~/.android ~/.confi
 unzip -q Godot_v4.3-stable_linux.x86_64.zip -d "$HOME/godot"
 unzip -q Godot_v4.3-stable_export_templates.tpz
 mv templates ~/.local/share/godot/export_templates/4.3.stable
-rm -rf "$tmp"
 echo "$HOME/godot" >> "$GITHUB_PATH"
 # Throwaway key. The shared workflow re-signs with the release key when its secrets are set.
 [[ -f ~/.android/debug.keystore ]] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android \
