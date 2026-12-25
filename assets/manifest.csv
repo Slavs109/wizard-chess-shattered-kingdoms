@@ -363,6 +363,9 @@ assets/textures/wood_orm.png,tools/art/env/textures.py,Wizard Chess project,"Ori
 assets/ui/fonts/AlegreyaSans-Bold.ttf,https://github.com/google/fonts/tree/main/ofl/alegreyasans,"Juan Pablo del Peral, Huerta Tipografica",OFL-1.1,"Alegreya Sans, OFL",none,licence shipped
 assets/ui/fonts/AlegreyaSans-Regular.ttf,https://github.com/google/fonts/tree/main/ofl/alegreyasans,"Juan Pablo del Peral, Huerta Tipografica",OFL-1.1,"Alegreya Sans, OFL",none,licence shipped
 assets/ui/fonts/Cinzel.ttf,https://github.com/google/fonts/tree/main/ofl/cinzel,The Cinzel Project Authors,OFL-1.1,"Cinzel, OFL",none,licence shipped
+assets/ui/icon_192.png,tools/art/story/icon.gd (rendered king statue),Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"rendered, composited",verified original
+assets/ui/icon_bg.png,tools/art/story/icon.gd (rendered king statue),Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"rendered, composited",verified original
+assets/ui/icon_fg.png,tools/art/story/icon.gd (rendered king statue),Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"rendered, composited",verified original
 assets/ui/icons/arcane_bolt.svg,https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/lightning-arc.svg,lorc,CC-BY-3.0,lorc (game-icons.net),"background removed, resized",licence read in repository
 assets/ui/icons/armor.svg,https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/breastplate.svg,lorc,CC-BY-3.0,lorc (game-icons.net),"background removed, resized",licence read in repository
 assets/ui/icons/army.svg,https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/swords-emblem.svg,lorc,CC-BY-3.0,lorc (game-icons.net),"background removed, resized",licence read in repository

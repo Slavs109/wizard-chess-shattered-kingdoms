@@ -127,6 +127,12 @@ static func button(text: String, action: Callable, icon_id := "", tall := 62) ->
 	if icon_id != "":
 		b.icon = picture(icon_id)
 		b.expand_icon = text == ""
+		if text == "":
+			for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+				var sb = box({"normal": Color("#2a2731f2"), "hover": Color("#3a3542f2"), "disabled": Color("#201e25c0")}.get(st, Color("#5a4522")), Color("#4a4338") if st == "disabled" else (Color("#8a6f3d") if st in ["normal", "hover"] else GOLD), 2, 9, 9)
+				sb.content_margin_top = 9
+				sb.content_margin_bottom = 9
+				b.add_theme_stylebox_override(st, sb)
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if text == "" else HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(func():
 		Sound.cue("ui_click")
