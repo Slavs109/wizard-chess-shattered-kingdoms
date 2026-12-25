@@ -1,0 +1,2 @@
+# Art direction
+Original stylized realistic carved warriors, strong class silhouettes, pale marble Royal Legion and dark obsidian Undead Dominion defaults. Gold and charcoal UI, warm torchlight contrasted with cool magical effects. Readable board squares and faction silhouettes at mobile scale. Shared humanoid rigs plus mounted rig; planted feet, weapon contact, distinct idle/walk/attack/hit/fracture states. Rubble is visual only. Use compressed PBR materials and LODs; no franchise assets or unlicensed downloads. Concept images are not production models.
