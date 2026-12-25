@@ -124,7 +124,12 @@ func page_sagas():
 			hard.tooltip_text = tr("hardcore.desc")
 			var why = UI.label(tr("hardcore.desc"), 19, UI.DIM, true)
 			var b = UI.button(tr("ui.new_saga"), func():
-				app.slot = Save.create_slot(i, name_, hard.button_pressed)
+				var made = Save.create_slot(i, name_, hard.button_pressed)
+				app.trace("new campaign %d: %d fields, save error %d" % [i, made.size(), Save.last_error])
+				if made.is_empty():
+					app.toast(tr("ui.save_failed"), "tomb")
+					return
+				app.slot = made
 				app.slot_index = i
 				Save.set_setting("active_slot", i)
 				app.open("map", {}), "flag")
@@ -152,6 +157,7 @@ func page_sagas():
 
 func page_map():
 	if app.slot.is_empty():
+		app.trace("map without a campaign, slot %d, save error %d" % [app.slot_index, Save.last_error])
 		app.open.call_deferred("sagas")
 		return
 	var army: String = args.get("army", "legion")

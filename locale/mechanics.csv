@@ -179,14 +179,14 @@ skill.undead_knight_chill_wake.desc,Grants a class ability that is 5 points stro
 skill.undead_knight_far_haunting.name,Far Haunting,Acecho Lejano
 skill.undead_knight_far_haunting.desc,Grants +1 range for its class ability.,Otorga +1 de alcance para su habilidad de clase.
 skill.undead_knight_veil_rider.name,Veil Rider,Jinete del Velo
-skill.undead_knight_veil_rider.desc,Grants a shield of 15 after using its class ability.,Otorga un escudo de 15 tras usar su habilidad de clase.
+skill.undead_knight_veil_rider.desc,Grants a shield of 5 after using its class ability.,Otorga un escudo de 5 tras usar su habilidad de clase.
 skill.undead_knight.branch1,Reaver,Saqueador
 skill.undead_knight_cruel_lance.name,Cruel Lance,Lanza Cruel
 skill.undead_knight_cruel_lance.desc,Grants strikes that weaken for 2 turns.,Otorga golpes que debilitan durante 2 turnos.
 skill.undead_knight_blood_scent.name,Blood Scent,Olor a Sangre
-skill.undead_knight_blood_scent.desc,Grants 10 health recovered with every wounding strike.,Otorga 10 de salud recuperada con cada golpe que hiere.
+skill.undead_knight_blood_scent.desc,Grants 5 health recovered with every wounding strike.,Otorga 5 de salud recuperada con cada golpe que hiere.
 skill.undead_knight_relentless_hunt.name,Relentless Hunt,Cacería Implacable
-skill.undead_knight_relentless_hunt.desc,Grants Empowered for 2 turns after destroying an enemy.,Otorga Potenciado durante 2 turnos tras destruir a un enemigo.
+skill.undead_knight_relentless_hunt.desc,Grants Empowered for 1 turn after destroying an enemy.,Otorga Potenciado durante 1 turno tras destruir a un enemigo.
 skill.undead_bishop.branch0,Leech,Sanguijuela
 skill.undead_bishop_deep_draught.name,Deep Draught,Trago Profundo
 skill.undead_bishop_deep_draught.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
@@ -235,14 +235,14 @@ skill.undead_king_soul_cache.desc,Grants +1 mana at the start of battle.,Otorga 
 skill.undead_king_swift_burial.name,Swift Burial,Entierro Veloz
 skill.undead_king_swift_burial.desc,Grants a class ability that recharges 1 turn sooner.,Otorga una habilidad de clase que se recarga 1 turno antes.
 skill.undead_king_master_of_graves.name,Master of Graves,Amo de las Tumbas
-skill.undead_king_master_of_graves.desc,Grants an ultimate that costs 2 less mana.,Otorga una habilidad suprema que cuesta 2 menos de maná.
+skill.undead_king_master_of_graves.desc,Grants an ultimate that costs 1 less mana.,Otorga una habilidad suprema que cuesta 1 menos de maná.
 skill.undead_king.branch1,Death Knight,Caballero de la Muerte
 skill.undead_king_death_plate.name,Death Plate,Armadura de la Muerte
 skill.undead_king_death_plate.desc,Grants +10 maximum health.,Otorga +10 de salud máxima.
 skill.undead_king_hungering_sword.name,Hungering Sword,Espada Hambrienta
-skill.undead_king_hungering_sword.desc,Grants 10 health recovered with every wounding strike.,Otorga 10 de salud recuperada con cada golpe que hiere.
+skill.undead_king_hungering_sword.desc,Grants 5 health recovered with every wounding strike.,Otorga 5 de salud recuperada con cada golpe que hiere.
 skill.undead_king_lord_of_ruin.name,Lord of Ruin,Señor de la Ruina
-skill.undead_king_lord_of_ruin.desc,Grants 5 less damage from every hit and an ultimate that is 10 points stronger.,Otorga 5 menos de daño por cada impacto y una habilidad suprema 10 puntos más fuerte.
+skill.undead_king_lord_of_ruin.desc,Grants an ultimate that is 10 points stronger.,Otorga una habilidad suprema 10 puntos más fuerte.
 equipment.tempered_edge.name,Tempered Edge,Filo Templado
 equipment.tempered_edge.desc,"Grants +5 damage against pawns, knights and bishops.","Otorga +5 de daño contra peones, caballos y alfiles."
 equipment.siege_maul.name,Siege Maul,Maza de Asedio

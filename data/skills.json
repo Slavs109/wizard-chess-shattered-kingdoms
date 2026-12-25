@@ -741,7 +741,7 @@
    ],
    "xp": 500,
    "mods": {
-    "ability_shield": 15
+    "ability_shield": 5
    },
    "name": "skill.undead_knight_veil_rider.name",
    "desc": "skill.undead_knight_veil_rider.desc"
@@ -773,7 +773,7 @@
    ],
    "xp": 250,
    "mods": {
-    "lifesteal": 10
+    "lifesteal": 5
    },
    "name": "skill.undead_knight_blood_scent.name",
    "desc": "skill.undead_knight_blood_scent.desc"
@@ -790,7 +790,7 @@
    ],
    "xp": 500,
    "mods": {
-    "kill_empower": 2
+    "kill_empower": 1
    },
    "name": "skill.undead_knight_relentless_hunt.name",
    "desc": "skill.undead_knight_relentless_hunt.desc"
@@ -1137,7 +1137,7 @@
    ],
    "xp": 500,
    "mods": {
-    "ult_cost": 2
+    "ult_cost": 1
    },
    "name": "skill.undead_king_master_of_graves.name",
    "desc": "skill.undead_king_master_of_graves.desc"
@@ -1169,7 +1169,7 @@
    ],
    "xp": 250,
    "mods": {
-    "lifesteal": 10
+    "lifesteal": 5
    },
    "name": "skill.undead_king_hungering_sword.name",
    "desc": "skill.undead_king_hungering_sword.desc"
@@ -1186,7 +1186,6 @@
    ],
    "xp": 500,
    "mods": {
-    "armor": 5,
     "ult_power": 10
    },
    "name": "skill.undead_king_lord_of_ruin.name",

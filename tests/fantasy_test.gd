@@ -660,7 +660,7 @@ func robustness():
 			gear[str(color)] = {"army":army,"skills":{},"equipment":{}}
 			for kind in FantasyData.KINDS.slice(1):
 				gear[str(color)].skills[kind] = FantasyData.skill_tree(army, kind).map(func(n): return n.id)
-				gear[str(color)].equipment[kind] = {"weapon":["ember_blade","venom_fang","kingsbane"][g % 3],"armor":["thorn_plate","rune_shield"][g % 2],"relic":["warding_seal","swift_hourglass"][g % 2]}
+				gear[str(color)].equipment[kind] = {"weapon":["ember_blade","venom_fang","kingsbane"][g % 3],"armor":["thorn_plate","rune_shield"][g % 2],"relic":["warding_seal" if color > 0 else "clear_mind_charm","swift_hourglass"][g % 2]}
 		var config = {"arena":arenas[g % 6],"seed":g,"mana":8,"loadouts":gear if g % 2 else {},"specials":[{"at":11,"id":"wraith"},{"at":51,"id":"griffon_marshal"}]}
 		m = FantasyMatch.create(config)
 		var start = m.s.duplicate()

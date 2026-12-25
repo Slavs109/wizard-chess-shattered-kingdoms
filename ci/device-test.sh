@@ -27,45 +27,55 @@ adb shell cmd connectivity airplane-mode enable
 adb emu sensor set acceleration 0:9.81:0
 adb shell am force-stop "$pkg"; adb shell pm clear "$pkg" >/dev/null; adb logcat -c
 
-open_app; sleep 4; shot 01-menu
-press menu quick; until_log 60 'buttons quick'; shot 02-quick
-press quick fight; battle_ready; shot 03-battle
-before=$(moves)
-mark; touch_sq 52; shot 04-moves; touch_sq 36; until_log 40 'move 52-36'
-until_log 240 'move [0-9]+-[0-9]+ .*' ; for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done
-(( $(moves) >= before + 2 )) || fail "the computer did not answer"; echo "ok: computer replied"; sleep 12; shot 05-reply
-points; mark; adb shell input tap "${p[64]%,*}" "${p[64]#*,}"; until_log 60 'undo'
-sleep 5; mark; touch_sq 51; touch_sq 35; until_log 60 'move 51-35'; sleep 3
+# Each part starts the app afresh and runs even if an earlier one failed, so one run shows every problem.
+bad=0
+part() { echo "== $1"; ( "$1" ) || { echo "FAILED PART: $1"; bad=1; }; adb shell am force-stop "$pkg"; sleep 2; }
 
-# Killed mid-battle: the saved game must be offered and continue.
-adb shell am force-stop "$pkg"; sleep 2; open_app
-press menu continue; battle_ready; shot 06-resumed; echo "ok: battle resumed after a kill"
-
-# Background and return.
-mark; adb shell input keyevent HOME; until_log 30 'app paused'; sleep 2; adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null; until_log 60 'app resumed'; sleep 4
-adb shell pidof "$pkg" >/dev/null || fail "died in the background"
-
-# Tilt to landscape with the battle open: the board is laid out again and still playable.
-mark; adb emu sensor set acceleration 9.81:0:0; adb emu sensor get acceleration || true; until_log 60 'WCTEST window'; until_log 90 'WCTEST layout'; sleep 2
-points; size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape
-adb emu sensor set acceleration 0:9.81:0; sleep 6
-
-# Campaign, story and armoury.
-adb shell am force-stop "$pkg"; sleep 2; open_app
-press menu campaign; until_log 60 'buttons sagas'; press sagas New0; until_log 60 'buttons map'; shot 08-map
-press map legion_01; until_log 60 'buttons level'; shot 09-story; press level fight; battle_ready; shot 10-campaign
-adb shell am force-stop "$pkg"; sleep 2; open_app
-press menu armory; until_log 60 'buttons army'; sleep 4; shot 11-armory; press army Tab_look; until_log 60 'buttons army'; sleep 3; shot 12-look
-adb shell am force-stop "$pkg"; sleep 1
-
-# Spanish device, a fantasy lesson.
-adb shell cmd locale set-app-locales "$pkg" --user 0 --locales es-MX || true
-open_app; sleep 3; shot 13-spanish
-press menu lessons; until_log 60 'buttons lessons'; shot 14-lessons
-press lessons Lesson_strike; battle_ready; sleep 4; shot 15-fantasy-lesson
+battle_and_undo() {
+  open_app; sleep 4; shot 01-menu
+  press menu quick; until_log 60 'buttons quick'; shot 02-quick
+  press quick fight; battle_ready; shot 03-battle
+  local before; before=$(moves)
+  mark; touch_sq 52; shot 04-moves; touch_sq 36; until_log 40 'move 52-36'
+  for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done
+  (( $(moves) >= before + 2 )) || fail "the computer did not answer"; echo "ok: computer replied"; sleep 12; shot 05-reply
+  points; mark; adb shell input tap "${p[64]%,*}" "${p[64]#*,}"; until_log 60 'undo'
+  sleep 5; mark; touch_sq 51; touch_sq 35; until_log 60 'move 51-35'; sleep 3
+}
+# Killed mid-battle: the saved game must be offered and continue. Then the background, then a turn to landscape.
+resume_background_landscape() {
+  open_app; press menu continue; battle_ready; shot 06-resumed; echo "ok: battle resumed after a kill"
+  mark; adb shell input keyevent HOME; until_log 30 'app paused'; sleep 2
+  adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; until_log 60 'app resumed'; sleep 4
+  adb shell pidof "$pkg" >/dev/null || fail "died in the background"
+  mark; adb emu sensor set acceleration 9.81:0:0; until_log 60 'WCTEST window'; until_log 90 'WCTEST layout'; sleep 2
+  points; local size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape; echo "ok: landscape $size"
+}
+campaign() {
+  open_app; press menu campaign; until_log 60 'buttons sagas'; press sagas New0; until_log 60 'buttons map'; shot 08-map
+  press map legion_01; until_log 60 'buttons level'; shot 09-story; press level fight; battle_ready; shot 10-campaign
+}
+armory() {
+  open_app; press menu armory; until_log 60 'buttons army'; sleep 4; shot 11-armory
+  press army Tab_look; until_log 60 'buttons army'; sleep 3; shot 12-look
+}
+spanish_fantasy_lesson() {
+  adb shell cmd locale set-app-locales "$pkg" --user 0 --locales es-MX || true
+  open_app; sleep 3; shot 13-spanish
+  press menu lessons; until_log 60 'buttons lessons'; shot 14-lessons
+  press lessons Lesson_strike; battle_ready; sleep 4; shot 15-fantasy-lesson
+  adb shell pidof "$pkg" >/dev/null || fail "the game is not running at the end"
+  adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|Graphics|Native Heap' | tee "$out/memory.txt" || true
+}
+part battle_and_undo
+part resume_background_landscape
+adb emu sensor set acceleration 0:9.81:0; sleep 4
+part campaign
+part armory
+part spanish_fantasy_lesson
 adb shell cmd locale set-app-locales "$pkg" --user 0 --locales "" || true
 
-adb shell pidof "$pkg" >/dev/null || fail "the game is not running at the end"
-adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|Graphics|Native Heap' | tee "$out/memory.txt" || true
-if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture"; then fail "errors in the device log"; fi
+if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture|Save: could not"; then echo "FAILED: errors in the device log"; bad=1; fi
+echo "== engine warnings and errors"; adb logcat -d -v brief | tr -d '\r' | grep -E '^[EW]/godot' | grep -v WCTEST | cut -c1-220 | sort | uniq -c | sort -rn | head -25 || true
+(( bad == 0 )) || exit 1
 echo "Gameplay checks passed"

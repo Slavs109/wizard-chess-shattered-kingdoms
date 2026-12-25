@@ -206,7 +206,7 @@
    "id": "warding_seal",
    "slot": "relic",
    "gold": 700,
-   "army": "",
+   "army": "legion",
    "classes": [],
    "mods": {
     "ward": 1
