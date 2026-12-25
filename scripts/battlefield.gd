@@ -6,7 +6,8 @@ var pieces: Node3D
 var markers: Node3D
 var selected = -1
 var yaw = 0.0
-var distance = 12.0
+var zoom = 1.0
+var panel: VBoxContainer
 var dragging = false
 var label: Label
 var promotion_panel: HBoxContainer
@@ -56,28 +57,34 @@ func _ready():
 	camera = Camera3D.new()
 	add_child(camera)
 	camera.current = true
-	update_camera()
+	camera.fov = 45
 	var ui = CanvasLayer.new()
 	add_child(ui)
-	var panel = VBoxContainer.new()
-	panel.position = Vector2(16,16)
+	panel = VBoxContainer.new()
+	panel.theme = Theme.new()
+	panel.theme.default_font_size = 28
+	panel.add_theme_constant_override("separation",12)
 	ui.add_child(panel)
 	label = Label.new()
 	panel.add_child(label)
 	var undo = Button.new()
+	undo.name = "Undo"
 	undo.text = "Undo / Deshacer"
 	undo.pressed.connect(func(): 
 		if not busy and game.undo():
+			trace("undo")
 			selected = -1
 			pending.clear()
 			promotion_panel.hide()
 			refresh())
 	panel.add_child(undo)
 	var reset = Button.new()
+	reset.name = "Restart"
 	reset.text = "Restart / Reiniciar"
 	reset.pressed.connect(func():
 		if not busy:
 			game = ChessMatch.new()
+			trace("restart")
 			selected = -1
 			pending.clear()
 			promotion_panel.hide()
@@ -88,14 +95,68 @@ func _ready():
 	for kind in [2,3,4,5]:
 		var button = Button.new()
 		button.text = ["","","N","B","R","Q"][kind]
+		button.custom_minimum_size = Vector2(72,64)
 		button.pressed.connect(promote.bind(kind))
 		promotion_panel.add_child(button)
 	promotion_panel.hide()
+	get_window().size_changed.connect(layout)
+	layout()
 	refresh()
 
-func update_camera():
-	camera.position = Vector3(sin(yaw)*distance*0.65,distance*0.85,cos(yaw)*distance*0.65)
+## Portrait phones get a larger UI scale; the panel stays clear of camera cutouts.
+func layout():
+	var window = get_window()
+	var portrait = window.size.y > window.size.x
+	window.content_scale_factor = 1.8 if portrait else 1.0
+	panel.position = Vector2(16,16)
+	if OS.has_feature("mobile"):
+		var to_canvas = window.get_screen_transform().affine_inverse()
+		panel.position += (to_canvas * Vector2(DisplayServer.get_display_safe_area().position)).max(Vector2.ZERO)
+	update_camera()
+	log_layout.call_deferred()
+
+func place_camera(distance: float):
+	camera.position = Vector3(sin(yaw)*0.6,0.8,cos(yaw)*0.6)*distance
 	camera.look_at(Vector3.ZERO)
+
+func board_fits() -> bool:
+	var area = get_viewport().get_visible_rect()
+	area = area.grow_individual(-area.size.x*0.02,-area.size.y*0.02,-area.size.x*0.02,-area.size.y*0.02)
+	for x in [-4.25,4.25]:
+		for z in [-4.25,4.25]:
+			for y in [-0.5,1.3]:
+				if not area.has_point(camera.unproject_position(Vector3(x,y,z))):
+					return false
+	return true
+
+## Moves back until the whole board is on screen, so squares are as large as the orientation allows.
+func update_camera():
+	var distance = 8.0
+	place_camera(distance)
+	while distance < 60 and not board_fits():
+		distance += 0.25
+		place_camera(distance)
+	place_camera(distance*zoom)
+
+## Debug builds report where things are and what was played, for the emulator test.
+func trace(message: String):
+	if OS.is_debug_build():
+		print("WCTEST ",message)
+
+func log_layout():
+	if not OS.is_debug_build():
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var screen = get_window().get_screen_transform()
+	var points = PackedStringArray()
+	for i in range(64):
+		var p = screen * camera.unproject_position(square(i)+Vector3(0,0.08,0))
+		points.append("%d,%d" % [p.x,p.y])
+	for button in ["Undo","Restart"]:
+		var p = screen * panel.get_node(button).get_global_rect().get_center()
+		points.append("%d,%d" % [p.x,p.y])
+	trace("layout %dx%d %s" % [get_window().size.x,get_window().size.y," ".join(points)])
 
 func clear(parent: Node3D):
 	for child in parent.get_children():
@@ -154,14 +215,18 @@ func select_at(screen: Vector2):
 		pending = choices
 		promotion_panel.show()
 	elif choices.size() == 1:
-		game.play(choices[0])
+		play(choices[0])
 		selected = -1
 		refresh()
+
+func play(m: Dictionary):
+	if game.play(m):
+		trace("move %d-%d %s" % [m.from,m.to,game.status()])
 
 func promote(kind: int):
 	for m in pending:
 		if m.promotion == kind:
-			game.play(m)
+			play(m)
 			break
 	pending.clear()
 	promotion_panel.hide()
@@ -175,10 +240,8 @@ func _unhandled_input(event):
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			dragging = event.pressed
 		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-			distance = clampf(distance + (-0.8 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.8),7,20)
+			zoom = clampf(zoom + (-0.08 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.08),0.5,1.6)
 			update_camera()
 	elif event is InputEventMouseMotion and dragging:
 		yaw -= event.relative.x*0.01
 		update_camera()
-	elif event is InputEventScreenTouch and event.pressed:
-		select_at(event.position)

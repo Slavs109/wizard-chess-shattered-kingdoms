@@ -1,0 +1,16 @@
+appId: com.slavs109.wizardchess
+name: Launch, open with the king's pawns, survive the background
+---
+# Godot draws its own UI, so there are no Android views to query. ci/device-test.sh
+# checks the moves themselves from the debug log.
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 20000
+- takeScreenshot: 01-start
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: 02-resumed

@@ -1,0 +1,31 @@
+name: Android APK
+on:
+  push:
+    branches: [main, 'android-**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    permissions:
+      contents: read
+    uses: Slavs109/android-build-tools/.github/workflows/security-scan.yml@3495fdd3950f7fe73ae83272d90c05488f5ce651
+  build:
+    needs: security
+    uses: Slavs109/android-build-tools/.github/workflows/android-apk.yml@3495fdd3950f7fe73ae83272d90c05488f5ce651
+    with:
+      pre-build: bash ci/setup-godot.sh
+      gradle-task: exportApk
+      apk-glob: build/*.apk
+      quality-tasks: importProject
+      test-task: chessTest startupTest
+      require-maestro: true
+      device-script: ci/device-test.sh
+      max-apk-mib: 143
+      # Internal preview: greybox art, so nothing is published as a release.
+      release: false
+    secrets: inherit
