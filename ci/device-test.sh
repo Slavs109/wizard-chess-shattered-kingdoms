@@ -25,6 +25,7 @@ battle_ready() { until_log 240 'WCTEST screen battle'; until_log 240 'WCTEST lay
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd connectivity airplane-mode enable
 adb emu sensor set acceleration 0:9.81:0
+adb logcat -G 16M || true  # the default buffer can drop early lines
 adb shell am force-stop "$pkg"; adb shell pm clear "$pkg" >/dev/null; adb logcat -c
 
 # Each part starts the app afresh and runs even if an earlier one failed, so one run shows every problem.
