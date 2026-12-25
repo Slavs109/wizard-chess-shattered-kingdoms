@@ -201,7 +201,7 @@ func perform(events: Array):
 				if overlay:
 					overlay.mana_changed(e.color, e.amount)
 	if rig.film:
-		rig.cut_back()
+		cut_back()
 		await wait(0.35)
 	settle()
 	Engine.time_scale = 1.0
@@ -217,7 +217,7 @@ func instant(e: Dictionary):
 		"death":
 			var a = actors.get(e.at)
 			if a:
-				Sound.cue_at("shatter", a.position)
+				Sound.cue_at("stone_shatter", a.position)
 				fx.shatter(a, Vector3.ZERO)
 				actors.erase(e.at)
 				a.queue_free()
@@ -248,6 +248,7 @@ func settle():
 		var a: PieceActor = actors[s]
 		a.position = square_pos(s)
 		a.rotation.y = home_yaw(a)
+		a.visible = true
 		if not a.player.current_animation in ["idle"]:
 			a.idle()
 
@@ -292,6 +293,15 @@ func footsteps(a: PieceActor, time: float):
 				fx.dust(a.position, 0.35)
 		await get_tree().create_timer(time / n).timeout
 
+## Close-up with a clear line of sight: statues right in front of the lens step out of the picture.
+func film_duel(a: Vector3, b: Vector3, tall: float, stars: Array):
+	var eye = rig.close_up(a, b, tall)
+	var mid = (a + b) / 2.0
+	for q in actors.values():
+		var p: Vector3 = q.position
+		var near = Geometry3D.get_closest_point_to_segment(p, Vector3(eye.x, 0, eye.z), mid)
+		q.visible = q in stars or near.distance_to(p) > 0.62 or p.distance_to(mid) < 0.75
+
 func do_move(e: Dictionary):
 	var a: PieceActor = actors.get(e.from)
 	if a == null:
@@ -300,7 +310,7 @@ func do_move(e: Dictionary):
 	actors[e.to] = a
 	a.square = e.to
 	if rig.film:
-		rig.cut_back()
+		cut_back()
 	await travel(a, square_pos(e.to))
 	a.idle()
 	await turn(a, home_yaw(a), 0.14)
@@ -324,7 +334,7 @@ func do_attack(e: Dictionary, rest: Array):
 	if cinematic and first and not fx.reduced and speed < 2.0 and v:
 		filmed["%s%s" % [a.army, a.cls]] = true
 		filmed_now = true
-		rig.close_up(stand if not ranged else goal - dir * 1.6, goal, maxf(a.height(), v.height()))
+		film_duel(stand if not ranged else goal - dir * 1.6, goal, maxf(a.height(), v.height()), [a, v])
 	if stand.distance_to(from) > 0.2:
 		await travel(a, stand, true)
 	a.player.play("idle", 0.1)
@@ -357,6 +367,11 @@ func impact(a: PieceActor, at: Vector3, dir: Vector3, kills: bool):
 	if kills and filmed_now and not skipping and not fx.reduced:
 		slow_motion()
 
+func cut_back(time := 0.4):
+	rig.cut_back(time)
+	for a in actors.values():
+		a.visible = true
+
 func slow_motion():
 	Engine.time_scale = 0.28
 	await get_tree().create_timer(0.42, true, false, true).timeout
@@ -373,10 +388,10 @@ func do_death(e: Dictionary):
 	v.play("death", 0.05)
 	Sound.cue_at("stone_crack", v.position)
 	Sound.voice(v.army, v.cls, "death")
-	var t = create_tween()
+	var t = v.create_tween()
 	t.tween_method(func(k): v.set_fx("crack", k), 0.0, 1.0, float(v.info.death.shatter) / speed)
 	await get_tree().create_timer(float(v.info.death.shatter) * 0.8 / speed).timeout
-	Sound.cue_at("shatter", v.position)
+	Sound.cue_at("stone_shatter", v.position)
 	rig.kick(0.55)
 	fx.shatter(v, last_push * 1.6)
 	v.queue_free()
@@ -389,7 +404,7 @@ func do_promote(e: Dictionary):
 	if a == null:
 		return
 	fx.pillar(a.position, a.look.glow, 4.0, 1.1, 0.46)
-	Sound.cue("promote")
+	Sound.cue("level_up")
 	await wait(0.3)
 	var c = a.color
 	a.queue_free()
@@ -413,7 +428,7 @@ func do_ability(e: Dictionary):
 		var clip = a.pick_attack() if strike else "cast"
 		if info.get("ultimate", false) and cinematic and not fx.reduced and speed < 2.0:
 			filmed_now = true
-			rig.close_up(a.position + Vector3(0.4, 0, 0.4), a.position, a.height() * 1.3)
+			film_duel(a.position + Vector3(0.4, 0, 0.4), a.position, a.height() * 1.3, [a])
 			await wait(0.35)
 		a.play(clip)
 		Sound.cue_at("staff_cast", a.position)
@@ -425,7 +440,7 @@ func do_ability(e: Dictionary):
 		rig.kick(0.5)
 	if info.get("ultimate", false):
 		if rig.film:
-			rig.cut_back(0.3)
+			cut_back(0.3)
 		for i in squares:
 			fx.pillar(square_pos(i), c, 3.6, 0.9)
 		Sound.cue("explosion")
@@ -457,7 +472,7 @@ func do_effect(e: Dictionary):
 			a.play("block", 0.05)
 			fx.sparks(a.position + Vector3(0, 0.8, 0), Color(0.6, 0.85, 1.0), 1.4)
 			fx.glow(a.position + Vector3(0, 0.7, 0), Color(0.5, 0.8, 1.0), 1.4)
-			Sound.cue_at("block", a.position)
+			Sound.cue_at("shield_block", a.position)
 			await wait(0.3)
 		"heal":
 			fx.burst(a.position, Color(0.5, 1.0, 0.6), 22, {"size": 0.12, "speed": 1.5, "gravity": 1.2, "life": 1.0, "radius": 0.3, "spread": 15.0})

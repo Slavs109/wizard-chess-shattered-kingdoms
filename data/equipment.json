@@ -49,7 +49,7 @@
    "army": "",
    "classes": [],
    "mods": {
-    "hit_poison": 2
+    "hit_weaken": 2
    },
    "name": "equipment.venom_fang.name",
    "desc": "equipment.venom_fang.desc"
@@ -61,7 +61,7 @@
    "army": "undead",
    "classes": [],
    "mods": {
-    "lifesteal": 10,
+    "lifesteal": 5,
     "pierce": 10
    },
    "name": "equipment.soul_reaver.name",
@@ -74,7 +74,7 @@
    "army": "legion",
    "classes": [],
    "mods": {
-    "charge": 10,
+    "charge": 15,
     "pierce": 10
    },
    "name": "equipment.sunsteel_lance.name",

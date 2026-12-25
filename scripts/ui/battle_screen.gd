@@ -265,7 +265,7 @@ func undo():
 		return
 	log_.undo(n)
 	app.trace("undo")
-	Sound.cue("back")
+	Sound.cue("ui_back")
 	last = []
 	hint = []
 	selected = -1

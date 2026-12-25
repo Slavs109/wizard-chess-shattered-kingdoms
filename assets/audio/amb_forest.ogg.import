@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/amb_forest.ogg-57e379467b938f2557ff656af38933
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

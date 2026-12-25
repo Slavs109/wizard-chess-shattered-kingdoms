@@ -689,7 +689,7 @@
    "id": "soul_harvest",
    "army": "undead",
    "mana": 1,
-   "heal": 10,
+   "heal": 5,
    "name": "passive.soul_harvest.name",
    "desc": "passive.soul_harvest.desc"
   },

@@ -3,7 +3,7 @@ import sys,os,json; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))
 import numpy as np
 from glb import GLB; from anim import Rig; from moves import build
 ROOT=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../..'); CACHE=os.environ.get('WC_CACHE','/home/claude/cache')
-SCALE=dict(pawn=.62,knight=.545,bishop=.70,rook=.72,queen=.70,king=.735)
+SCALE=dict(pawn=.70,knight=.58,bishop=.78,rook=.80,queen=.79,king=.83)
 def go(n):
     z=np.load(f'{CACHE}/{n}.npz'); army,cls=n.split('_'); k=SCALE[cls]; names=[str(q) for q in z['names']]; par=[str(q) for q in z['par']]; J=z['joints']; g=GLB(); m=g.material('statue'); inner=g.material('inner')
     P=z['P']; import bake; S_,_=bake.get(n); JJ,WW=bake.skin(S_,P); pr=g.prim(P,z['N'],z['F'],z['U'],z['U2'],z['T'],None,JJ,WW,m); mesh=g.mesh(n,[pr]); base=len(g.j['nodes'])

@@ -146,10 +146,9 @@ def rock(seed=0, sub=2, cuts=14, sx=1, sy=1, sz=1, keep=.62):
 def shard(h, r, n=6, seed=0, tip=.35):
     """crystal prism with an off-centre faceted tip"""
     g = np.random.default_rng(seed); k = 1 + .18 * g.uniform(-1, 1, n); prof = [(r * .75, 0), (r, h * .12), (r * .93, h * (1 - tip)), (r * .02, h)]; p = lathe(prof, n, lambda t, v: np.r_[k, k[:1]][None]); ox, oz = g.uniform(-.35, .35, 2) * r; m = p.V[:, 1] > h * .9; p.V[m] += [ox, 0, oz]; return p
-def ground(rings, seg, hf, r0=0., jitter=0, seed=0):
-    """polar height field. rings = list of radii"""
+def ground(rings, seg, hf, jitter=0, seed=0):
+    """polar height field with an open centre. rings = list of radii"""
     g = np.random.default_rng(seed); R = np.array(rings, float); t = np.linspace(0, TAU, seg + 1)[:-1]; rr, tt = np.meshgrid(R, t, indexing='ij'); rr = rr * (1 + jitter * g.uniform(-1, 1, rr.shape)); x, z = rr * np.sin(tt), rr * np.cos(tt); y = hf(x, z); V = np.stack([x, y, z], -1).reshape(-1, 3); F = [list(f) for f in grid_faces(len(R), seg, True)[:, ::-1]]
-    if r0 == 0: V = np.r_[V, [[0, float(np.ravel(hf(np.zeros(1), np.zeros(1)))[0]), 0]]]; F += [[len(V) - 1, i, (i + 1) % seg] for i in range(seg)]
     p = Part(V, F); f = p.fn(); p = p.flip() if f[:, 1].mean() < 0 else p; p.uv = p.V[p.lv][:, [0, 2]].copy(); return p
 def plate(pts, y, h=.2, b=.04):
     """horizontal slab from an xz polygon"""

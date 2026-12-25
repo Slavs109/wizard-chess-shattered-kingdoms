@@ -162,6 +162,11 @@ func copy() -> ChessPosition:
 	n.fullmove = fullmove
 	return n
 
+func copy_synced() -> ChessPosition:
+	var n = copy()
+	n.sync()
+	return n
+
 # --- integer API -----------------------------------------------------------------------------
 
 ## Recomputes everything derived from the public fields. Call before generate/make/unmake.

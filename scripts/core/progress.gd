@@ -92,7 +92,7 @@ static func new_slot(title: String = "", hardcore: bool = false) -> Dictionary:
 	return slot
 
 static func _number(value, low: int = 0, high: int = 1000000000) -> int:
-	return clampi(int(value), low, high) if (value is int or value is float) and not is_nan(value) else low
+	return clampi(int(clampf(value, low, high)), low, high) if (value is int or value is float) and not is_nan(value) else low
 
 ## Returns a complete, valid slot from anything a file may contain.
 static func sanitize(raw: Dictionary) -> Dictionary:
@@ -135,7 +135,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 	if raw.get("achievements") is Dictionary:
 		for id in raw.achievements:
 			if _index("achievements", "achievements").has(id):
-				out.achievements[id] = _number(raw.achievements[id])
+				out.achievements[id] = _number(raw.achievements[id], 0, 1 << 40)
 	for army in ARMIES:
 		var from = raw.armies.get(army) if raw.get("armies") is Dictionary else null
 		if not from is Dictionary:

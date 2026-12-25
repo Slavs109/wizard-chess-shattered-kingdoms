@@ -12,6 +12,7 @@ uniform vec4 rough = vec4(0.42, 0.32, 0.78, 0.45);
 uniform vec4 metal = vec4(0.0, 0.92, 0.0, 0.25);
 uniform float glow_power = 1.15;
 uniform float vein_glow = 0.0;
+uniform vec3 sheen : source_color = vec3(0.0);
 uniform float crack : hint_range(0.0, 1.0) = 0.0;
 uniform float frost : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 flash : source_color = vec4(1.0, 1.0, 1.0, 0.0);
@@ -44,5 +45,6 @@ void surface(vec4 mask, vec2 uv, float edge, float ndv, out vec3 col, out float 
 	r = mix(r, 0.12, frost * 0.7);
 	col *= 1.0 - glow;
 	float f = pow(1.0 - clamp(ndv, 0.0, 1.0), 2.6);
+	emit += sheen * f * (0.35 + 0.65 * ao);
 	emit += rim.rgb * rim.a * f * 2.2 + flash.rgb * flash.a;
 }

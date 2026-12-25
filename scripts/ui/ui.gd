@@ -129,7 +129,7 @@ static func button(text: String, action: Callable, icon_id := "", tall := 62) ->
 		b.expand_icon = text == ""
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if text == "" else HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(func():
-		Sound.cue("click")
+		Sound.cue("ui_click")
 		action.call())
 	return b
 

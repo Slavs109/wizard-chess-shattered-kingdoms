@@ -1,0 +1,151 @@
+extends SceneTree
+## Opens every page in both languages and orientations, then plays by touch through the real input path.
+var failures = 0
+var app
+
+func expect(ok: bool, what: String):
+	if not ok:
+		failures += 1
+		push_error("FAILED: " + what)
+
+func texts(n: Node, out: Array = []) -> Array:
+	if (n is Label or n is Button) and n.text != "":
+		out.append(n)
+	for c in n.get_children():
+		texts(c, out)
+	return out
+
+func check_page(what: String):
+	var key = RegEx.create_from_string("^[a-z_]+\\.[a-z_0-9.]+$")
+	var width = app.root.get_viewport_rect().size.x
+	for t in texts(app):
+		expect(key.search(t.text) == null, "%s: untranslated %s" % [what, t.text])
+		expect(not t.text.contains("{"), "%s: placeholder left in %s" % [what, t.text])
+		if t.is_visible_in_tree() and t.name != "" and not t.get_parent() is Control == false:
+			var r = t.get_global_rect()
+			if r.size.x > 0 and not t.get_parent().get_parent() is ScrollContainer and what != "map":
+				expect(r.end.x <= width + 2 and r.position.x >= -2, "%s: '%s' is off screen (%s of %d)" % [what, t.text.left(30), r, width])
+
+func tap(square: int):
+	var b: BattleScreen = app.battle
+	var p = b.view.rig.cam.unproject_position(b.view.square_pos(square))
+	expect(b.square_at(p) == square or b.view.actors.has(b.square_at(p)), "tap finds square %d" % square)
+	for down in [true, false]:
+		var e = InputEventScreenTouch.new()
+		e.pressed = down
+		e.position = p
+		b._unhandled_input(e)
+
+func settle():
+	Engine.time_scale = 25.0
+	for i in 3:
+		await process_frame
+	while app.battle and (app.battle.view.busy or app.battle.thinking):
+		await process_frame
+	Engine.time_scale = 1.0
+
+func _initialize():
+	var save = root.get_node("Save")
+	save.folder = "user://ui_test"
+	save.reload()
+	app = load("res://scenes/main.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	app.slot = save.create_slot(0, "Test", false)
+	app.slot_index = 0
+	app.slot.gold = 5000
+	app.slot.xp = 5000
+	for size in [Vector2i(1080, 2400), Vector2i(2400, 1080), Vector2i(1200, 1920)]:
+		root.size = size
+		await process_frame
+		for lang in ["en", "es"]:
+			save.set_setting("language", lang)
+			for scale in [1.0, 1.3]:
+				save.set_setting("text_size", scale)
+				await process_frame
+				for page in ["menu", "sagas", "quick", "lessons", "achievements", "settings", "credits", "map"]:
+					app.open(page, {})
+					await process_frame
+					await process_frame
+					check_page(page)
+				for l in [Progress.levels()[0], Progress.levels()[29]]:
+					app.open("level", {"id": l.id})
+					await process_frame
+					check_page("level")
+				for tab in ["skills", "gear", "look"]:
+					app.open("army", {"army": "undead", "cls": "queen", "tab": tab})
+					await process_frame
+					check_page("army " + tab)
+	save.set_setting("text_size", 1.0)
+	root.size = Vector2i(1080, 2400)
+	# classic, two players, by touch: fool's mate with an illegal try and an undo
+	await app.open_battle({"mode": "classic", "arena": "temple", "player": 0})
+	await create_timer(1.6).timeout
+	var b: BattleScreen = app.battle
+	b.view.rig.go(0, 50, 1, 0.01)
+	await create_timer(0.1).timeout
+	tap(60); tap(44)
+	expect(b.game.history.size() == 1, "illegal king move refused")
+	tap(52); await settle(); tap(36); await settle()
+	expect(b.game.position.board[36] == 1, "e4 played by touch")
+	b.undo()
+	expect(b.game.position.board[52] == 1, "undo")
+	for m in [[53, 45], [12, 28], [54, 38], [3, 39]]:
+		tap(m[0]); tap(m[1])
+		await settle()
+	expect(b.game.status() == "checkmate", "fool's mate by touch: " + b.game.status())
+	await create_timer(2.6).timeout
+	expect(app.over_layer.get_child_count() == 1, "result page")
+	check_page("result")
+	app.over_layer.get_child(0).leave()
+	await process_frame
+	expect(app.screen_name == "menu", "back at the menu")
+	# a campaign battle against the AI survives being closed and resumed
+	await app.open_battle({"mode": "classic", "level": "legion_01", "arena": "royal", "difficulty": 0, "player": 1, "save": "slot_0"})
+	b = app.battle
+	await settle()
+	var first = b.legal()[0]
+	await b.play(first)
+	await settle()
+	var fen = b.game.position.to_fen()
+	b.save()
+	app.leave_battle()
+	await process_frame
+	expect(app.resume("slot_0"), "resume offered")
+	for i in 8:
+		await process_frame
+	expect(app.battle.game.position.to_fen() == fen, "resumed position matches")
+	app.leave_battle()
+	# every lesson can be finished by doing what it asks
+	for l in Progress.table("tutorial").lessons:
+		if l.id == "skills":
+			continue
+		await app.open_battle({"mode": l.mode, "arena": "temple", "lesson": l, "player": 1})
+		b = app.battle
+		await settle()
+		check_page("lesson " + l.id)
+		for n in l.steps.size():
+			if not is_instance_valid(b) or b.over:
+				break
+			var at = b.step
+			for a in b.legal():
+				var g = b.game.copy()
+				var d = a.duplicate()
+				if not b.fantasy:
+					d.erase("type")
+				if b.fantasy: g.play(d)
+				else: g.play(d)
+				if Objectives.accepts(l.steps[at].wanted, a, g):
+					Engine.time_scale = 25.0
+					await b.choose(a)
+					Engine.time_scale = 1.0
+					break
+			if is_instance_valid(b) and b.step == at and not b.over:
+				expect(false, "lesson %s step %d can be done" % [l.id, at])
+				break
+		await create_timer(0.1).timeout
+		if app.battle:
+			app.leave_battle()
+		await process_frame
+	print("ui failures: ", failures)
+	quit(1 if failures else 0)

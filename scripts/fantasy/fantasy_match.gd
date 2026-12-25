@@ -590,7 +590,7 @@ func _promote_if_ready(at: int, choice: int) -> void:
 	_erase(at)
 	_place(at, choice if choice else 5, color)
 	if recording:
-		events.append({"t": "promote", "at": at, "kind": absi(s[at])})
+		events.append({"t": "promote", "at": at, "kind": absi(s[at]), "color": color})
 
 # --- abilities -------------------------------------------------------------------------------
 
@@ -787,7 +787,7 @@ func _use(f: int, at: int, index: int, color: int) -> void:
 						s[QUIET] = 0
 						left -= 1
 						if recording:
-							events.append({"t": "summon", "at": q, "kind": absi(s[q]), "color": color})
+							events.append({"t": "summon", "at": q, "kind": absi(s[q]), "color": color, "special": unit_at(q).special})
 	if s[me] * color <= 0:
 		return
 	if not a.ultimate and mods[m + M_SELF_SHIELD]:

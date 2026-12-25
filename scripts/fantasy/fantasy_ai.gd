@@ -20,6 +20,7 @@ var seed_value = 0
 var m: FantasyMatch
 var worth: PackedInt32Array      # per profile
 var table: Dictionary = {}
+var root_turn = 1
 var deadline = 0
 var stopped = false
 
@@ -30,6 +31,7 @@ func choose(game: FantasyMatch, difficulty: int, budget_ms: int = 1500) -> Dicti
 		return {}
 	m = game.copy()
 	m.recording = false
+	root_turn = m.s[Match.TURN]
 	difficulty = clampi(difficulty, 0, 2)
 	deadline = started + maxi(budget_ms, 20) * 850
 	nodes = 0
@@ -128,6 +130,11 @@ func _tick() -> void:
 	if Time.get_ticks_usec() > deadline or (max_nodes and nodes > max_nodes):
 		stopped = true
 
+## Side to move at a ply. The TURN field cannot be used once a match is over: an action that wins
+## outright ends the match before the turn passes, while a checkmate ends it afterwards.
+func _side(ply: int) -> int:
+	return root_turn if ply % 2 == 0 else -root_turn
+
 ## Rough guess of how good each action is, best first. Strikes use the real damage numbers.
 func _ordered(list: PackedInt32Array, hint: int) -> Array:
 	var s = m.s
@@ -168,7 +175,7 @@ func _search(depth: int, alpha: int, beta: int, ply: int) -> int:
 	var s = m.s
 	var result = s[Match.RESULT]
 	if result:
-		return 0 if result == 2 else (WIN - ply) * result * s[Match.TURN]
+		return 0 if result == 2 else (WIN - ply) * result * _side(ply)
 	if depth <= 0:
 		return _quiet(alpha, beta, ply, 0)
 	var key = hash(s)
@@ -246,7 +253,7 @@ func _quiet(alpha: int, beta: int, ply: int, depth: int) -> int:
 		var result = m.s[Match.RESULT]
 		var reply: int
 		if result:
-			reply = 0 if result == 2 else (WIN - ply) * result * s[Match.TURN]
+			reply = 0 if result == 2 else (WIN - ply) * result * _side(ply)
 		else:
 			reply = -_quiet(-beta, -alpha, ply + 1, depth + 1)
 		if stopped:

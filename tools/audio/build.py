@@ -3,6 +3,7 @@
 Deterministic: every file has a fixed seed. Needs numpy, scipy, numba and ffmpeg with libvorbis."""
 import csv
 import os
+import re
 import subprocess
 import sys
 import zlib
@@ -101,6 +102,25 @@ def manifest():
         w.writerows(rows)
 
 
+def imports():
+    """Godot import settings: music and ambience loop, everything else does not. Keeps uids that already exist."""
+    for f in os.listdir(OUT):
+        if not f.endswith(".ogg"):
+            continue
+        loop = "true" if f.startswith(("music_", "amb_")) else "false"
+        path = os.path.join(OUT, f + ".import")
+        if os.path.exists(path):
+            old = open(path).read()
+            new = re.sub(r"(?m)^loop=\w+$", "loop=" + loop, old)
+        else:
+            old = ""
+            new = (f'[remap]\n\nimporter="oggvorbisstr"\ntype="AudioStreamOggVorbis"\n\n[deps]\n\nsource_file="res://assets/audio/{f}"\n\n'
+                   f"[params]\n\nloop={loop}\nloop_offset=0\nbpm=0\nbeat_count=0\nbar_beats=4\n")
+        if new != old:
+            with open(path, "w") as h:
+                h.write(new)
+
+
 def main():
     want = set(sys.argv[1:]) or {"music", "sting", "amb", "sfx", "voice"}
     os.makedirs(OUT, exist_ok=True)
@@ -125,6 +145,7 @@ def main():
     with ProcessPoolExecutor(int(os.environ.get("JOBS", 2))) as p:
         list(p.map(job, jobs))
     manifest()
+    imports()
 
 
 if __name__ == "__main__":

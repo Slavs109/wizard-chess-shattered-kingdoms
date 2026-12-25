@@ -210,7 +210,7 @@ func page_map():
 				b.add_theme_stylebox_override(st, sb)
 			b.disabled = not open_
 			b.pressed.connect(func():
-				Sound.cue("click")
+				Sound.cue("ui_click")
 				app.open("level", {"id": l.id}))
 			hold.add_child(b)
 			if won:
@@ -270,7 +270,7 @@ func choice(key: String, options: Array, value, changed: Callable) -> Control:
 		if options[i][0] == value:
 			o.select(i)
 	o.item_selected.connect(func(i):
-		Sound.cue("click")
+		Sound.cue("ui_click")
 		changed.call(options[i][0]))
 	UI.grow(o)
 	o.name = key.get_slice(".", 1)
@@ -449,7 +449,7 @@ func army_skills(army: String, cls: String, go: Callable) -> Control:
 					app.toast(tr(why))
 					Sound.cue("illegal")
 					return
-				Sound.cue("level_up" if not has else "back")
+				Sound.cue("level_up" if not has else "ui_back")
 				app.save_slot()
 				app.celebrate_achievements(Progress.check_achievements(app.slot))
 				go.call("tab", "skills"), "xp" if not has else "undo", 54)
@@ -487,7 +487,7 @@ func army_gear(army: String, cls: String, go: Callable) -> Control:
 					app.toast(tr(why))
 					Sound.cue("illegal")
 					return
-				Sound.cue("coin" if not on else "back")
+				Sound.cue("coin" if not on else "ui_back")
 				app.save_slot()
 				app.celebrate_achievements(Progress.check_achievements(app.slot))
 				go.call("tab", "gear"), "" if on or free > 0 else "gold", 54)
@@ -530,7 +530,7 @@ func army_look(army: String, _cls: String, go: Callable) -> Control:
 					app.toast(tr(why).format({"level": tr(Progress.level(c.get("needs", "")).get("name", ""))}))
 					Sound.cue("illegal")
 					return
-				Sound.cue("unlock" if not own else "click")
+				Sound.cue("unlock" if not own else "ui_click")
 				app.save_slot()
 				go.call("tab", "look"), "lock" if lock != "" and not own else ("star" if on else ("gold" if not own else "look")), 66)
 			if c.has("color"):
@@ -570,7 +570,7 @@ func slider(key: String, low: float, high: float, stp: float) -> Control:
 	s.drag_ended.connect(func(ok):
 		if ok:
 			Save.set_setting(key, s.value)
-			Sound.cue("click")
+			Sound.cue("ui_click")
 			if key == "text_size":
 				rebuild())
 	var l = UI.label(tr("set." + key), 24)

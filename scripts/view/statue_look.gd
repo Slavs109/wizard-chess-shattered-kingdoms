@@ -54,6 +54,7 @@ static func fill(m: ShaderMaterial, army: String, look: Dictionary):
 	m.set_shader_parameter("glow_color", look.glow)
 	m.set_shader_parameter("rough", Vector4(b.rough, 0.30, 0.82, 0.5))
 	m.set_shader_parameter("metal", Vector4(b.metal, 0.9, 0.0, 0.1 if army == "legion" else 0.6))
+	m.set_shader_parameter("sheen", Color(0.10, 0.09, 0.07) if army == "legion" else Color(0.42, 0.46, 0.62))
 	m.set_shader_parameter("vein_glow", b.get("veins", 0.0))
 
 static func statue(army: String, cls: String, look: Dictionary) -> ShaderMaterial:
@@ -76,5 +77,6 @@ static func stone(army: String, look: Dictionary, weapon := false) -> ShaderMate
 		m.set_shader_parameter("metal", Vector4(0.9, 0.9, 0.0, 0.0))
 		if look.blade_glow > 0.0:
 			m.set_shader_parameter("glow_color", look.blade)
-			m.set_shader_parameter("vein_glow", look.blade_glow)
+			m.set_shader_parameter("sheen", Color(0.10, 0.09, 0.07) if army == "legion" else Color(0.42, 0.46, 0.62))
+	m.set_shader_parameter("vein_glow", look.blade_glow)
 	return m

@@ -62,8 +62,9 @@ func burst(at: Vector3, color: Color, count: int, o: Dictionary = {}) -> CPUPart
 	var g = Gradient.new()
 	g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
 	p.color_ramp = g
-	add_child(p)
+	p.emitting = false
 	p.position = at
+	add_child(p)
 	p.emitting = true
 	if p.one_shot:
 		get_tree().create_timer(p.lifetime * 2.0 + 0.2).timeout.connect(func(): if is_instance_valid(p): p.queue_free())

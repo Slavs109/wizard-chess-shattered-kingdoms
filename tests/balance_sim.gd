@@ -1,6 +1,6 @@
 extends SceneTree
 ## Seeded AI-versus-AI games to compare the two armies. Repeatable: limited by nodes, not time.
-## godot --headless --path . --script tests/balance_sim.gd -- games=40 nodes=150 gear=none|skills|full without=undead_queen first=0 arena=all|none|<id>
+## godot --headless --path . --script tests/balance_sim.gd -- games=40 nodes=150 gear=none|skills|weapon|armor|relic|items|full without=undead_queen first=0 arena=all|none|<id>
 ## Fails when an army wins more than `limit` percent of the decisive games (only judged from 100 decisive games up).
 
 const ARENAS = ["royal", "crypt", "forest", "volcano", "temple", "citadel"]
@@ -13,10 +13,11 @@ func loadout(army: String, gear: String, without: String, random: RandomNumberGe
 	for kind in FantasyData.KINDS.slice(1):
 		if army + "_" + kind == without:
 			continue
-		out.skills[kind] = FantasyData.skill_tree(army, kind).map(func(n): return n.id)
-		if gear == "full":
+		if gear in ["skills", "full"]:
+			out.skills[kind] = FantasyData.skill_tree(army, kind).map(func(n): return n.id)
+		if gear != "skills":
 			out.equipment[kind] = {}
-			for slot in FantasyData.SLOTS:
+			for slot in (FantasyData.SLOTS if gear in ["full", "items"] else [gear]):
 				var fits = FantasyData.items.filter(func(i): return FantasyData.can_equip(i.id, slot, army, kind))
 				out.equipment[kind][slot] = fits[random.randi() % fits.size()].id
 	return out

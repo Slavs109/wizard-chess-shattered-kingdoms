@@ -49,14 +49,14 @@ const ARENAS := {
 		"mats": {"marble": {"tint": Color(0.68, 0.64, 0.58)}, "stonebrick": {"tint": Color(0.95, 0.86, 0.78)}, "glass": {"energy": 1.5}},
 	},
 	"crypt": {
-		"sun": [Vector3(-66, -28, 0), Color(0.62, 0.74, 1.0), 1.15], "ambient": [Color(0.24, 0.36, 0.44), 0.62], "exposure": 1.12,
+		"sun": [Vector3(-66, -28, 0), Color(0.62, 0.74, 1.0), 1.15], "ambient": [Color(0.27, 0.36, 0.46), 0.85], "exposure": 1.15,
 		"fog": [Color(0.05, 0.13, 0.13), 0.014], "haze": [Color(0.01, 0.045, 0.045), Vector3(17, 30, 0.6)], "sky": {"top": Color(0.01, 0.02, 0.03), "horizon": Color(0.03, 0.07, 0.08), "ground": Color(0.02, 0.03, 0.03), "clouds": 0.0, "halo": 0.3, "disc": 0.0},
 		"grade": [1.03, 1.08, 1.02], "omnis": [[Vector3(-9, 1.5, -9), Color(0.20, 1.0, 0.62), 2.2, 13.0], [Vector3(10, 3, 9), Color(1.0, 0.55, 0.22), 5.0, 16.0], [Vector3(0, 6, -18), Color(1.0, 0.58, 0.28), 4.5, 16.0]],
 		"fx": ["wisps", "dust"], "mist": [Color(0.12, 0.30, 0.27), 0.36, -0.35], "flame": [Color(1.0, 0.76, 0.42), Color(1.0, 0.38, 0.08)], "wisp": [Color(0.55, 1.0, 0.75), Color(0.08, 0.75, 0.42)], "beam": [Color(0.50, 0.70, 1.0), 0.13],
 		"mats": {"marble": {"tint": Color(0.52, 0.56, 0.56), "cover": 0.25}, "glow": {"glow": Color(0.15, 1.0, 0.55)}}, "water": {"deep": Color(0.0, 0.05, 0.035), "shallow": Color(0.01, 0.16, 0.09), "sheen": Color(0.06, 0.24, 0.17), "emission": Color(0.05, 0.75, 0.36)},
 	},
 	"forest": {
-		"sun": [Vector3(-48, 35, 0), Color(1.0, 0.87, 0.58), 1.45], "ambient": [Color(0.42, 0.54, 0.58), 0.52], "exposure": 1.0,
+		"sun": [Vector3(-48, 35, 0), Color(1.0, 0.87, 0.58), 1.30], "ambient": [Color(0.46, 0.55, 0.56), 0.62], "exposure": 1.14,
 		"fog": [Color(0.50, 0.60, 0.50), 0.0045], "haze": [Color(0.44, 0.56, 0.42), Vector3(16, 39, 0.92)], "sky": {"top": Color(0.22, 0.42, 0.50), "horizon": Color(0.74, 0.82, 0.60), "ground": Color(0.42, 0.52, 0.40), "clouds": 0.5, "cloud_color": Color(0.75, 0.80, 0.70), "halo": 0.9, "ridge": 0.55, "ridge_color": Color(0.34, 0.50, 0.42)},
 		"grade": [1.03, 1.06, 1.10], "omnis": [[Vector3(-10, 1.6, 8), Color(0.30, 0.95, 1.0), 2.0, 9.0], [Vector3(11, 1.6, -9), Color(0.30, 0.95, 1.0), 2.0, 9.0]],
 		"fx": ["leaves", "fireflies"], "mist": [Color(0.62, 0.74, 0.66), 0.10, 0.25], "beam": [Color(1.0, 0.92, 0.60), 0.15], "fall": Color(0.75, 0.90, 0.92),
@@ -64,15 +64,15 @@ const ARENAS := {
 		"water": {"deep": Color(0.01, 0.06, 0.06), "shallow": Color(0.05, 0.20, 0.16), "sheen": Color(0.34, 0.46, 0.40)},
 	},
 	"volcano": {
-		"sun": [Vector3(-46, -140, 0), Color(1.0, 0.80, 0.66), 1.45], "ambient": [Color(0.46, 0.38, 0.52), 0.85], "exposure": 1.1,
+		"sun": [Vector3(-46, -140, 0), Color(1.0, 0.80, 0.66), 1.45], "ambient": [Color(0.46, 0.40, 0.56), 1.0], "exposure": 1.1,
 		"fog": [Color(0.32, 0.09, 0.05), 0.006], "haze": [Color(0.42, 0.10, 0.04), Vector3(20, 52, 0.8)], "sky": {"top": Color(0.07, 0.03, 0.05), "horizon": Color(0.62, 0.17, 0.05), "ground": Color(0.35, 0.08, 0.02), "clouds": 0.85, "cloud_color": Color(0.20, 0.09, 0.09), "halo": 0.8, "disc": 0.0, "ridge": 0.8, "ridge_color": Color(0.07, 0.03, 0.04)},
 		"grade": [1.03, 1.08, 1.05], "omnis": [[Vector3(11, -1, 9), Color(1.0, 0.38, 0.10), 3.6, 13.0], [Vector3(-11, -1, -9), Color(1.0, 0.38, 0.10), 3.6, 13.0], [Vector3(0, 3, -19), Color(1.0, 0.42, 0.10), 6.0, 18.0]],
 		"fx": ["embers", "ash"], "flame": [Color(1.0, 0.80, 0.42), Color(1.0, 0.30, 0.04)], "mats": {"glow": {"glow": Color(1.0, 0.30, 0.05), "glow_energy": 1.5}, "basalt": {"tint": Color(0.52, 0.49, 0.54)}, "obsidian": {"tint": Color(1.9, 1.7, 2.0), "rough": 1.7}, "trim@dark": {"tint": Color(0.42, 0.38, 0.44)}},
 		"cover": ["earth", Color(0.60, 0.56, 0.60), 0.30, 0.7],
 	},
 	"temple": {
-		"sun": [Vector3(-50, 40, 0), Color(1.0, 0.91, 0.74), 1.30], "ambient": [Color(0.55, 0.62, 0.78), 0.56], "exposure": 0.98,
-		"fog": [Color(0.78, 0.72, 0.60), 0.003], "haze": [Color(0.76, 0.68, 0.54), Vector3(24, 66, 0.85)], "sky": {"top": Color(0.14, 0.36, 0.66), "horizon": Color(0.86, 0.78, 0.62), "ground": Color(0.55, 0.44, 0.30), "clouds": 0.75, "cloud_color": Color(0.98, 0.94, 0.88), "halo": 0.7, "ridge": 0.26, "ridge_color": Color(0.62, 0.46, 0.38)},
+		"sun": [Vector3(-50, 40, 0), Color(1.0, 0.91, 0.74), 1.20], "ambient": [Color(0.55, 0.62, 0.78), 0.56], "exposure": 0.98,
+		"fog": [Color(0.78, 0.72, 0.60), 0.003], "haze": [Color(0.76, 0.68, 0.54), Vector3(24, 66, 0.85)], "sky": {"top": Color(0.14, 0.36, 0.66), "horizon": Color(0.86, 0.78, 0.62), "ground": Color(0.55, 0.44, 0.30), "clouds": 0.75, "cloud_color": Color(0.98, 0.94, 0.88), "halo": 0.7, "ridge": 0.13, "ridge_color": Color(0.66, 0.54, 0.46)},
 		"grade": [1.02, 1.06, 1.06], "omnis": [[Vector3(0, 3, -19), Color(1.0, 0.65, 0.3), 2.5, 13.0]],
 		"fx": ["sand", "dust"], "flame": [Color(1.0, 0.80, 0.45), Color(1.0, 0.42, 0.08)], "beam": [Color(1.0, 0.9, 0.7), 0.05], "fall": Color(0.80, 0.93, 0.95),
 		"cover": ["earth", Color(1.75, 1.55, 1.15), 0.45, 0.66], "mats": {"trim": {"tint": Color(1.02, 0.76, 0.50)}, "relief": {"tint": Color(1.02, 0.76, 0.50)}, "sandstone": {"tint": Color(0.92, 0.88, 0.84)}, "leaf": {"dark": Color(0.05, 0.10, 0.02), "light": Color(0.36, 0.46, 0.10)}, "marble": {"tint": Color(1.0, 0.62, 0.72)}, "bark": {"tint": Color(1.2, 1.05, 0.85)}}, "water": {"deep": Color(0.004, 0.07, 0.10), "shallow": Color(0.03, 0.25, 0.27), "sheen": Color(0.28, 0.42, 0.50)},
@@ -253,7 +253,7 @@ func _build_light(d: Dictionary, quality: int) -> void:
 	environment.ambient_light_energy = d["ambient"][1]
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	environment.tonemap_white = 1.6
+	environment.tonemap_white = 2.4
 	environment.tonemap_exposure = d["exposure"]
 	environment.fog_enabled = true
 	environment.fog_light_color = d["fog"][0]

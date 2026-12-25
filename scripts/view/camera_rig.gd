@@ -104,7 +104,7 @@ func turn_to(color: int):
 	reset()
 
 ## A close side view of a duel. The board view returns with `cut_back`.
-func close_up(a: Vector3, b: Vector3, tall: float, time := 0.45):
+func close_up(a: Vector3, b: Vector3, tall: float, time := 0.45) -> Vector3:
 	film = true
 	var mid = (a + b) / 2.0 + Vector3(0, tall * 0.45, 0)
 	var along = (b - a).normalized() if a.distance_to(b) > 0.1 else Vector3.FORWARD
@@ -119,6 +119,7 @@ func close_up(a: Vector3, b: Vector3, tall: float, time := 0.45):
 		tween.kill()
 	tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_method(func(t): cam.global_transform = from.interpolate_with(to, t), 0.0, 1.0, time)
+	return goal
 
 func cut_back(time := 0.4):
 	if not film:

@@ -86,6 +86,8 @@ static func valid_skills(army: String, kind: String, owned: Array) -> Array:
 
 static func can_equip(item_id: String, slot: String, army: String, kind: String) -> bool:
 	var it = item(item_id)
+	if not it.is_empty() and it.mods.has("ult_cost") and class_abilities(army, kind)[1] == "":
+		return false # only the class that carries the ultimate can use it
 	return not it.is_empty() and it.slot == slot and it.army in ["", army] and (it.classes.is_empty() or kind in it.classes)
 
 ## The class ability id and ultimate id ("" if none) of an army's class.

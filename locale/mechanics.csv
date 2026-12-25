@@ -48,7 +48,7 @@ passive.formation.desc,Units next to an allied pawn take 5 less damage from ever
 passive.devotion.name,Devotion,Devoción
 passive.devotion.desc,The king recovers 5 health at the start of each of its turns.,El rey recupera 5 de salud al comienzo de cada uno de sus turnos.
 passive.soul_harvest.name,Soul Harvest,Cosecha de Almas
-passive.soul_harvest.desc,Destroying an enemy with a strike gives 1 mana and restores 10 health to the attacker.,Destruir a un enemigo de un golpe otorga 1 de maná y restaura 10 de salud al atacante.
+passive.soul_harvest.desc,Destroying an enemy with a strike gives 1 mana and restores 5 health to the attacker.,Destruir a un enemigo de un golpe otorga 1 de maná y restaura 5 de salud al atacante.
 passive.dead_flesh.name,Dead Flesh,Carne Muerta
 passive.dead_flesh.desc,The undead cannot be poisoned.,Los muertos vivientes no pueden ser envenenados.
 status.stun.name,Stunned,Aturdido
@@ -133,7 +133,7 @@ skill.legion_rook_worldbreaker.name,Worldbreaker,Rompemundos
 skill.legion_rook_worldbreaker.desc,"Grants +10 damage against rooks, queens and kings and a class ability that costs 1 less mana.","Otorga +10 de daño contra torres, reinas y reyes y una habilidad de clase que cuesta 1 menos de maná."
 skill.legion_queen.branch0,Archmage,Archimaga
 skill.legion_queen_focused_bolt.name,Focused Bolt,Rayo Concentrado
-skill.legion_queen_focused_bolt.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.legion_queen_focused_bolt.desc,Grants a class ability that is 10 points stronger.,Otorga una habilidad de clase 10 puntos más fuerte.
 skill.legion_queen_deep_reserves.name,Deep Reserves,Reservas Profundas
 skill.legion_queen_deep_reserves.desc,Grants +2 maximum mana.,Otorga +2 de maná máximo.
 skill.legion_queen_lingering_flame.name,Lingering Flame,Llama Persistente
@@ -144,7 +144,7 @@ skill.legion_queen_light_mantle.desc,Grants a shield of 10 at the start of battl
 skill.legion_queen_piercing_ray.name,Piercing Ray,Rayo Perforante
 skill.legion_queen_piercing_ray.desc,Grants strikes that ignore 15 points of shield.,Otorga golpes que ignoran 15 puntos de escudo.
 skill.legion_queen_glorious_dawn.name,Glorious Dawn,Alba Gloriosa
-skill.legion_queen_glorious_dawn.desc,Grants an ultimate that is 10 points stronger and an ultimate that costs 1 less mana.,Otorga una habilidad suprema 10 puntos más fuerte y una habilidad suprema que cuesta 1 menos de maná.
+skill.legion_queen_glorious_dawn.desc,Grants an ultimate that is 15 points stronger and an ultimate that costs 1 less mana.,Otorga una habilidad suprema 15 puntos más fuerte y una habilidad suprema que cuesta 1 menos de maná.
 skill.legion_king.branch0,Commander,Comandante
 skill.legion_king_war_chest.name,War Chest,Arcas de Guerra
 skill.legion_king_war_chest.desc,Grants +1 mana at the start of battle.,Otorga +1 de maná al comenzar la batalla.
@@ -179,7 +179,7 @@ skill.undead_knight_chill_wake.desc,Grants a class ability that is 5 points stro
 skill.undead_knight_far_haunting.name,Far Haunting,Acecho Lejano
 skill.undead_knight_far_haunting.desc,Grants +1 range for its class ability.,Otorga +1 de alcance para su habilidad de clase.
 skill.undead_knight_veil_rider.name,Veil Rider,Jinete del Velo
-skill.undead_knight_veil_rider.desc,Grants a class ability that costs 1 less mana and a shield of 10 after using its class ability.,Otorga una habilidad de clase que cuesta 1 menos de maná y un escudo de 10 tras usar su habilidad de clase.
+skill.undead_knight_veil_rider.desc,Grants a shield of 15 after using its class ability.,Otorga un escudo de 15 tras usar su habilidad de clase.
 skill.undead_knight.branch1,Reaver,Saqueador
 skill.undead_knight_cruel_lance.name,Cruel Lance,Lanza Cruel
 skill.undead_knight_cruel_lance.desc,Grants strikes that weaken for 2 turns.,Otorga golpes que debilitan durante 2 turnos.
@@ -219,23 +219,23 @@ skill.undead_queen.branch0,Plague,Plaga
 skill.undead_queen_virulence.name,Virulence,Virulencia
 skill.undead_queen_virulence.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
 skill.undead_queen_drifting_spores.name,Drifting Spores,Esporas Errantes
-skill.undead_queen_drifting_spores.desc,Grants +2 range for its class ability.,Otorga +2 de alcance para su habilidad de clase.
+skill.undead_queen_drifting_spores.desc,Grants +1 range for its class ability.,Otorga +1 de alcance para su habilidad de clase.
 skill.undead_queen_pandemic.name,Pandemic,Pandemia
-skill.undead_queen_pandemic.desc,Grants class ability effects that last 1 more turn and a class ability that costs 1 less mana.,Otorga efectos de su habilidad de clase que duran 1 turno más y una habilidad de clase que cuesta 1 menos de maná.
+skill.undead_queen_pandemic.desc,Grants class ability effects that last 1 more turn.,Otorga efectos de su habilidad de clase que duran 1 turno más.
 skill.undead_queen.branch1,Nightshade,Belladona
 skill.undead_queen_blood_pact.name,Blood Pact,Pacto de Sangre
 skill.undead_queen_blood_pact.desc,Grants 10 health recovered with every wounding strike.,Otorga 10 de salud recuperada con cada golpe que hiere.
 skill.undead_queen_dark_mantle.name,Dark Mantle,Manto Oscuro
 skill.undead_queen_dark_mantle.desc,Grants a shield of 15 after destroying an enemy.,Otorga un escudo de 15 tras destruir a un enemigo.
 skill.undead_queen_queen_of_ruin.name,Queen of Ruin,Reina de la Ruina
-skill.undead_queen_queen_of_ruin.desc,"Grants +10 damage against rooks, queens and kings.","Otorga +10 de daño contra torres, reinas y reyes."
+skill.undead_queen_queen_of_ruin.desc,Grants Empowered for 2 turns after destroying an enemy.,Otorga Potenciado durante 2 turnos tras destruir a un enemigo.
 skill.undead_king.branch0,Necromancer,Nigromante
 skill.undead_king_soul_cache.name,Soul Cache,Reserva de Almas
 skill.undead_king_soul_cache.desc,Grants +1 mana at the start of battle.,Otorga +1 de maná al comenzar la batalla.
 skill.undead_king_swift_burial.name,Swift Burial,Entierro Veloz
 skill.undead_king_swift_burial.desc,Grants a class ability that recharges 1 turn sooner.,Otorga una habilidad de clase que se recarga 1 turno antes.
 skill.undead_king_master_of_graves.name,Master of Graves,Amo de las Tumbas
-skill.undead_king_master_of_graves.desc,Grants a class ability that costs 1 less mana and an ultimate that costs 1 less mana.,Otorga una habilidad de clase que cuesta 1 menos de maná y una habilidad suprema que cuesta 1 menos de maná.
+skill.undead_king_master_of_graves.desc,Grants an ultimate that costs 2 less mana.,Otorga una habilidad suprema que cuesta 2 menos de maná.
 skill.undead_king.branch1,Death Knight,Caballero de la Muerte
 skill.undead_king_death_plate.name,Death Plate,Armadura de la Muerte
 skill.undead_king_death_plate.desc,Grants +10 maximum health.,Otorga +10 de salud máxima.
@@ -250,11 +250,11 @@ equipment.siege_maul.desc,"Grants +5 damage against rooks, queens and kings.","O
 equipment.ember_blade.name,Ember Blade,Hoja de Brasas
 equipment.ember_blade.desc,Grants strikes that burn for 2 turns.,Otorga golpes que queman durante 2 turnos.
 equipment.venom_fang.name,Venom Fang,Colmillo Venenoso
-equipment.venom_fang.desc,Grants strikes that poison for 2 turns.,Otorga golpes que envenenan durante 2 turnos.
+equipment.venom_fang.desc,Grants strikes that weaken for 2 turns.,Otorga golpes que debilitan durante 2 turnos.
 equipment.soul_reaver.name,Soul Reaver,Segadora de Almas
-equipment.soul_reaver.desc,Grants 10 health recovered with every wounding strike and strikes that ignore 10 points of shield.,Otorga 10 de salud recuperada con cada golpe que hiere y golpes que ignoran 10 puntos de escudo.
+equipment.soul_reaver.desc,Grants 5 health recovered with every wounding strike and strikes that ignore 10 points of shield.,Otorga 5 de salud recuperada con cada golpe que hiere y golpes que ignoran 10 puntos de escudo.
 equipment.sunsteel_lance.name,Sunsteel Lance,Lanza de Acero Solar
-equipment.sunsteel_lance.desc,Grants +10 damage when striking from three or more squares away and strikes that ignore 10 points of shield.,Otorga +10 de daño al golpear desde tres o más casillas y golpes que ignoran 10 puntos de escudo.
+equipment.sunsteel_lance.desc,Grants +15 damage when striking from three or more squares away and strikes that ignore 10 points of shield.,Otorga +15 de daño al golpear desde tres o más casillas y golpes que ignoran 10 puntos de escudo.
 equipment.kingsbane.name,Kingsbane,Matarreyes
 equipment.kingsbane.desc,"Grants +5 strike damage and +5 damage against rooks, queens and kings.","Otorga +5 de daño de golpe y +5 de daño contra torres, reinas y reyes."
 equipment.padded_mail.name,Padded Mail,Malla Acolchada

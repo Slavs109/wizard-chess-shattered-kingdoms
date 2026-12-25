@@ -1,10 +1,9 @@
 keys,en,es
 objective.win,Win the battle.,Gana la batalla.
 objective.turns,Win in {n} turns or fewer.,Gana en {n} turnos o menos.
-objective.losses,Lose no more than {n} of your pieces.,No pierdas más de {n} de tus piezas.
+objective.losses,Pieces you may lose: {n} at most.,Piezas que puedes perder: {n} como máximo.
 objective.lossless,Do not lose a single piece.,No pierdas ninguna pieza.
 objective.abilities,Use abilities {n} times or more.,Usa habilidades {n} veces o más.
-objective.no_abilities,Win without using abilities.,Gana sin usar habilidades.
 objective.ultimate,Unleash an ultimate ability.,Desata una habilidad suprema.
 objective.promote,Promote a pawn.,Corona un peón.
 objective.castle,Castle your king.,Enroca a tu rey.
@@ -16,15 +15,15 @@ objective.slayer_pawn,Defeat an enemy with a pawn.,Derrota a un enemigo con un p
 objective.finish_pawn,Deliver the final blow with a pawn.,Da el golpe final con un peón.
 objective.keep_knight,Do not lose any knights.,No pierdas ningún caballo.
 objective.kill_knight,Defeat an enemy knight.,Derrota a un caballo enemigo.
+objective.slayer_knight,Defeat an enemy with a knight.,Derrota a un enemigo con un caballo.
 objective.finish_knight,Deliver the final blow with a knight.,Da el golpe final con un caballo.
 objective.keep_bishop,Do not lose any bishops.,No pierdas ningún alfil.
 objective.slayer_bishop,Defeat an enemy with a bishop.,Derrota a un enemigo con un alfil.
-objective.finish_bishop,Deliver the final blow with a bishop.,Da el golpe final con un alfil.
 objective.keep_rook,Do not lose any rooks.,No pierdas ninguna torre.
 objective.slayer_rook,Defeat an enemy with a rook.,Derrota a un enemigo con una torre.
 objective.finish_rook,Deliver the final blow with a rook.,Da el golpe final con una torre.
 objective.keep_queen,Keep your queen safe.,No pierdas a tu reina.
-objective.finish_king,Deliver the final blow with your king.,Da el golpe final con tu rey.
+objective.finish_queen,Deliver the final blow with a queen.,Da el golpe final con una reina.
 objective.kill_any,Defeat {n} enemies.,Derrota a {n} enemigos.
 objective.visit_grave,Lay a hand on the forgotten grave.,Visita la tumba olvidada.
 objective.visit_shrine,Stop at the old roadside shrine.,Detente en el viejo altar del camino.

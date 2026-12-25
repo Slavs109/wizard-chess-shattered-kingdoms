@@ -1,7 +1,9 @@
 extends SceneTree
 ## Campaign, objectives, tutorial, texts and progress.
-## godot --headless --path . -s res://tests/campaign_test.gd -- [quick] [level ids…] [tries=N] [nodes=N]
-## Without "quick" a strong AI plays the player's side of every level against the level's own opponent.
+## godot --headless --path . -s res://tests/campaign_test.gd -- [quick] [level ids…] [tries=N] [nodes=N] [all]
+## Without "quick" a strong AI plays the player's side of every level against the level's own opponent,
+## up to `tries` times or until it wins once; "all" plays every try, to see more objectives met,
+## and "hidden" also takes any action that completes the hidden objective.
 
 const TYPES = ["win", "turns", "losses", "keep", "kill", "kill_special", "mercy", "abilities", "no_abilities", "ultimate", "promote",
 	"castle", "king_still", "king_unhurt", "slayer", "finish", "first_blood", "visit", "no_undo"]
@@ -529,12 +531,16 @@ func test_achievements() -> void:
 # Playthrough
 
 func simulate(words: Array) -> void:
-	var tries = 3
-	var nodes = 1500
+	var tries = 4
+	var nodes = 700
+	var every = "all" in words
+	var curious = "hidden" in words
 	var only = []
 	for word in words:
 		if word.begins_with("tries="):
 			tries = int(word.get_slice("=", 1))
+		elif word in ["all", "hidden"]:
+			continue
 		elif word.begins_with("nodes="):
 			nodes = int(word.get_slice("=", 1))
 		else:
@@ -552,12 +558,14 @@ func simulate(words: Array) -> void:
 		var stars = [false, false, false]
 		var hidden = false
 		for attempt in range(tries):
-			var r = play_level(l, attempt, nodes)
+			var r = play_level(l, attempt, nodes, curious)
 			results.append("%s/%d %s" % [r.outcome, r.facts.turns, r.reason])
 			if r.outcome == "win":
 				hidden = hidden or r.hidden
 				for i in range(3):
 					stars[i] = stars[i] or r.stars[i]
+				if not every and (hidden or not curious):
+					break
 		var won = results.any(func(r): return r.begins_with("win"))
 		if check(won, l.id + " was beaten by the AI"):
 			beaten += 1
@@ -566,7 +574,7 @@ func simulate(words: Array) -> void:
 		print("%s d%d %s stars %s hidden %s %.0fs" % [l.id, l.difficulty, results, stars.map(func(s): return int(s)), int(hidden), (Time.get_ticks_msec() - started) / 1000.0])
 	print("Playthrough: %d of %d levels won, %d of %d stars and %d of %d hidden objectives met without aiming for them" % [beaten, count, seen_stars, count * 3, seen_hidden, count])
 
-func play_level(l: Dictionary, attempt: int, nodes: int) -> Dictionary:
+func play_level(l: Dictionary, attempt: int, nodes: int, curious: bool) -> Dictionary:
 	var game = Progress.create_match(Progress.new_slot(), l.id)
 	var tracker = Objectives.create(game, l)
 	var player = Seeker.new() if l.fantasy else ChessAI.new()
@@ -584,6 +592,14 @@ func play_level(l: Dictionary, attempt: int, nodes: int) -> Dictionary:
 		ai.seed_value = attempt * 1000 + ply
 		var by = turn_of(game)
 		var action = ai.choose(game, 2 if mine else l.difficulty, 20000)
+		if mine and curious:
+			var done = Objectives.met(l.hidden, tracker.facts())
+			if action.get("type") == "ability" and (l.hidden.type == "no_abilities" or (l.hidden.type == "ultimate" and not done)):
+				# Saves the mana.
+				var poor = game.copy()
+				poor.s[FantasyMatch.MANA + player.side_played] = 0
+				action = player.choose(poor, 2, 20000)
+			action = tempting(game, tracker, l.hidden, action)
 		var events = game.play_events(action) if game is ChessMatch else game.play(action)
 		if not check(not events.is_empty(), l.id + " AI action is legal"):
 			break
@@ -591,3 +607,23 @@ func play_level(l: Dictionary, attempt: int, nodes: int) -> Dictionary:
 	var r = tracker.report(game)
 	r.reason = game.status() if game is ChessMatch else game.reason
 	return r
+
+## An action that completes the hidden objective right now, or else the one the AI chose.
+func tempting(game, tracker: Objectives, wish: Dictionary, chosen: Dictionary) -> Dictionary:
+	if not wish.type in ["visit", "ultimate", "castle", "promote", "slayer", "finish"] or (wish.type != "finish" and Objectives.met(wish, tracker.facts())):
+		return chosen
+	for a in action_list(game):
+		var after = game.copy()
+		var events = after.play_events(a) if game is ChessMatch else after.play(a)
+		tracker.record(tracker.color, a, events)
+		var good = Objectives.met(wish, tracker.facts()) and (wish.type != "finish" or tracker.outcome(after) == "win") and tracker.outcome(after) != "loss"
+		tracker.log.pop_back()
+		if good:
+			return a
+	if wish.type == "promote" and game is ChessMatch:
+		for a in action_list(game):
+			var after = game.copy()
+			after.play(a)
+			if absi(game.position.board[a.from]) == 1 and not after.position.attacked(a.to, -tracker.color):
+				return a
+	return chosen

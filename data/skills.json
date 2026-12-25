@@ -407,7 +407,7 @@
    "requires": [],
    "xp": 100,
    "mods": {
-    "ability_power": 5
+    "ability_power": 10
    },
    "name": "skill.legion_queen_focused_bolt.name",
    "desc": "skill.legion_queen_focused_bolt.desc"
@@ -491,7 +491,7 @@
    ],
    "xp": 500,
    "mods": {
-    "ult_power": 10,
+    "ult_power": 15,
     "ult_cost": 1
    },
    "name": "skill.legion_queen_glorious_dawn.name",
@@ -741,8 +741,7 @@
    ],
    "xp": 500,
    "mods": {
-    "ability_cost": 1,
-    "ability_shield": 10
+    "ability_shield": 15
    },
    "name": "skill.undead_knight_veil_rider.name",
    "desc": "skill.undead_knight_veil_rider.desc"
@@ -1023,7 +1022,7 @@
    ],
    "xp": 250,
    "mods": {
-    "ability_range": 2
+    "ability_range": 1
    },
    "name": "skill.undead_queen_drifting_spores.name",
    "desc": "skill.undead_queen_drifting_spores.desc"
@@ -1040,8 +1039,7 @@
    ],
    "xp": 500,
    "mods": {
-    "ability_turns": 1,
-    "ability_cost": 1
+    "ability_turns": 1
    },
    "name": "skill.undead_queen_pandemic.name",
    "desc": "skill.undead_queen_pandemic.desc"
@@ -1090,7 +1088,7 @@
    ],
    "xp": 500,
    "mods": {
-    "vs_heavy": 10
+    "kill_empower": 2
    },
    "name": "skill.undead_queen_queen_of_ruin.name",
    "desc": "skill.undead_queen_queen_of_ruin.desc"
@@ -1139,8 +1137,7 @@
    ],
    "xp": 500,
    "mods": {
-    "ability_cost": 1,
-    "ult_cost": 1
+    "ult_cost": 2
    },
    "name": "skill.undead_king_master_of_graves.name",
    "desc": "skill.undead_king_master_of_graves.desc"

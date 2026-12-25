@@ -11,9 +11,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.423,
-   "radius": 0.309,
-   "scale": 0.7
+   "height": 1.585,
+   "radius": 0.345,
+   "scale": 0.78
   },
   "attack1": {
    "contact": 0.74,
@@ -58,7 +58,7 @@
   "walk": {
    "length": 0.9,
    "loop": true,
-   "speed": 0.519
+   "speed": 0.578
   }
  },
  "legion_king": {
@@ -73,9 +73,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.389,
-   "radius": 0.367,
-   "scale": 0.735
+   "height": 1.569,
+   "radius": 0.415,
+   "scale": 0.83
   },
   "attack1": {
    "contact": 0.68,
@@ -118,7 +118,67 @@
   "walk": {
    "length": 0.92,
    "loop": true,
-   "speed": 0.772
+   "speed": 0.872
+  }
+ },
+ "legion_knight": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.341,
+   "radius": 0.249,
+   "scale": 0.58
+  },
+  "attack1": {
+   "contact": 0.88,
+   "length": 1.6,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.64,
+   "length": 1.4,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.56,
+   "loop": true,
+   "speed": 1.282
   }
  },
  "legion_pawn": {
@@ -133,9 +193,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.162,
-   "radius": 0.267,
-   "scale": 0.62,
+   "height": 1.312,
+   "radius": 0.301,
+   "scale": 0.7,
    "shield_roll": 62.9
   },
   "attack1": {
@@ -179,7 +239,7 @@
   "walk": {
    "length": 0.78,
    "loop": true,
-   "speed": 0.795
+   "speed": 0.897
   }
  },
  "legion_queen": {
@@ -194,9 +254,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.326,
-   "radius": 0.307,
-   "scale": 0.7
+   "height": 1.497,
+   "radius": 0.346,
+   "scale": 0.79
   },
   "attack1": {
    "contact": 0.68,
@@ -241,7 +301,7 @@
   "walk": {
    "length": 0.9,
    "loop": true,
-   "speed": 0.519
+   "speed": 0.585
   }
  },
  "legion_rook": {
@@ -256,9 +316,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.31,
-   "radius": 0.376,
-   "scale": 0.72
+   "height": 1.456,
+   "radius": 0.417,
+   "scale": 0.8
   },
   "attack1": {
    "contact": 0.86,
@@ -303,7 +363,69 @@
   "walk": {
    "length": 1.06,
    "loop": true,
-   "speed": 0.611
+   "speed": 0.679
+  }
+ },
+ "undead_bishop": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.44,
+   "radius": 0.336,
+   "scale": 0.78
+  },
+  "attack1": {
+   "contact": 0.74,
+   "length": 1.45,
+   "loop": false,
+   "ranged": true
+  },
+  "attack2": {
+   "contact": 0.66,
+   "length": 1.45,
+   "loop": false,
+   "ranged": true
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.9,
+   "loop": true,
+   "speed": 0.578
   }
  },
  "undead_king": {
@@ -318,9 +440,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.489,
-   "radius": 0.385,
-   "scale": 0.735
+   "height": 1.682,
+   "radius": 0.434,
+   "scale": 0.83
   },
   "attack1": {
    "contact": 0.68,
@@ -363,7 +485,67 @@
   "walk": {
    "length": 0.92,
    "loop": true,
-   "speed": 0.772
+   "speed": 0.872
+  }
+ },
+ "undead_knight": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.37,
+   "radius": 0.248,
+   "scale": 0.58
+  },
+  "attack1": {
+   "contact": 0.88,
+   "length": 1.6,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.64,
+   "length": 1.4,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.56,
+   "loop": true,
+   "speed": 1.282
   }
  },
  "undead_pawn": {
@@ -378,9 +560,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.162,
-   "radius": 0.258,
-   "scale": 0.62,
+   "height": 1.312,
+   "radius": 0.291,
+   "scale": 0.7,
    "shield_roll": 55.8
   },
   "attack1": {
@@ -424,7 +606,7 @@
   "walk": {
    "length": 0.78,
    "loop": true,
-   "speed": 0.795
+   "speed": 0.897
   }
  },
  "undead_queen": {
@@ -439,9 +621,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.378,
-   "radius": 0.3,
-   "scale": 0.7
+   "height": 1.555,
+   "radius": 0.338,
+   "scale": 0.79
   },
   "attack1": {
    "contact": 0.68,
@@ -486,7 +668,7 @@
   "walk": {
    "length": 0.9,
    "loop": true,
-   "speed": 0.519
+   "speed": 0.585
   }
  },
  "undead_rook": {
@@ -501,9 +683,9 @@
     -0.0738,
     0.011
    ],
-   "height": 1.348,
-   "radius": 0.389,
-   "scale": 0.72
+   "height": 1.498,
+   "radius": 0.433,
+   "scale": 0.8
   },
   "attack1": {
    "contact": 0.86,
@@ -548,7 +730,7 @@
   "walk": {
    "length": 1.06,
    "loop": true,
-   "speed": 0.611
+   "speed": 0.679
   }
  }
 }

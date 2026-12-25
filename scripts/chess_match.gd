@@ -56,7 +56,7 @@ func play_events(move: Dictionary) -> Array:
 	if legal.flag == "castle":
 		events.append({"t": "castle", "from": f + 3 if t > f else f - 4, "to": f + 1 if t > f else f - 1})
 	if legal.promotion:
-		events.append({"t": "promote", "at": t, "kind": legal.promotion})
+		events.append({"t": "promote", "at": t, "kind": legal.promotion, "color": before.turn})
 	if status() != "":
 		events.append({"t": "end", "result": result(), "reason": status()})
 	return events

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/amb_royal.ogg-8af8e6d592c3afe7a0d9d18a1ed3b45
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

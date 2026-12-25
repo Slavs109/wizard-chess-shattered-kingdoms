@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/amb_menu.ogg-c0597eb91d6ea442136f7b8aa8f0f4a4
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

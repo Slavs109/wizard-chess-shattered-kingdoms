@@ -87,7 +87,7 @@ func apply_settings():
 	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][q]
 	Engine.max_fps = [30, 60, 60][q]
 	var m = Save.get_setting("volume_master")
-	Sound.levels = {"Music": Save.get_setting("volume_music") * m, "Effects": Save.get_setting("volume_effects") * m, "Voices": Save.get_setting("volume_voice") * m, "Ambience": Save.get_setting("volume_ambient") * m}
+	Sound.set_levels({"Music": Save.get_setting("volume_music") * m, "Effects": Save.get_setting("volume_effects") * m, "Voices": Save.get_setting("volume_voice") * m, "Ambience": Save.get_setting("volume_ambient") * m})
 	if is_instance_valid(battle):
 		battle.settings_changed()
 
