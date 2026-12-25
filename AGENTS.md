@@ -7,7 +7,7 @@ Use the reusable android-apk.yml workflow. Run unit tests and Android lint. Conf
 
 Review manifest permissions, APK size, signing certificate, memory and rendering reports. Use LeakCanary in debug builds, Chucker only in debug builds with sensitive data redacted, Macrobenchmark for performance-sensitive apps, and MobSF for deeper security review when available. Configure Renovate with reviewed dependency updates, not unconditional auto-merge. Use JADX for APK inspection when needed. Consider R8 and baseline profiles; verify behavior after optimization.
 
-On failure inspect logs, reproduce, fix root cause, add regression coverage and rerun. Never bypass a failed gate to publish. Limit automatic retries to three attempts before reporting a blocker. AI repair requires an active coding agent; CI does not independently repair code.
+On failure inspect logs, reproduce, fix root cause, add regression coverage and rerun. Never bypass a failed gate to publish. After three failed attempts, report the blocker and switch to a materially different diagnostic or repair strategy. Continue independently while actionable alternatives exist; never bypass quality gates or repeat unchanged retries. AI repair requires an active coding agent; CI does not independently repair code.
 
 Publish only verified signed APKs; verify download checksum and report exact version, tested features, screenshots, limitations and direct release link. Use least-privilege credentials and never commit secrets. Pin reviewed workflow/action versions for production.
 
