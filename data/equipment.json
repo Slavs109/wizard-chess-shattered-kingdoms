@@ -1,0 +1,234 @@
+{
+ "version": 1,
+ "slots": [
+  "weapon",
+  "armor",
+  "relic"
+ ],
+ "items": [
+  {
+   "id": "tempered_edge",
+   "slot": "weapon",
+   "gold": 150,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "vs_light": 5
+   },
+   "name": "equipment.tempered_edge.name",
+   "desc": "equipment.tempered_edge.desc"
+  },
+  {
+   "id": "siege_maul",
+   "slot": "weapon",
+   "gold": 300,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "vs_heavy": 5
+   },
+   "name": "equipment.siege_maul.name",
+   "desc": "equipment.siege_maul.desc"
+  },
+  {
+   "id": "ember_blade",
+   "slot": "weapon",
+   "gold": 400,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "hit_burn": 2
+   },
+   "name": "equipment.ember_blade.name",
+   "desc": "equipment.ember_blade.desc"
+  },
+  {
+   "id": "venom_fang",
+   "slot": "weapon",
+   "gold": 400,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "hit_poison": 2
+   },
+   "name": "equipment.venom_fang.name",
+   "desc": "equipment.venom_fang.desc"
+  },
+  {
+   "id": "soul_reaver",
+   "slot": "weapon",
+   "gold": 600,
+   "army": "undead",
+   "classes": [],
+   "mods": {
+    "lifesteal": 10,
+    "pierce": 10
+   },
+   "name": "equipment.soul_reaver.name",
+   "desc": "equipment.soul_reaver.desc"
+  },
+  {
+   "id": "sunsteel_lance",
+   "slot": "weapon",
+   "gold": 600,
+   "army": "legion",
+   "classes": [],
+   "mods": {
+    "charge": 10,
+    "pierce": 10
+   },
+   "name": "equipment.sunsteel_lance.name",
+   "desc": "equipment.sunsteel_lance.desc"
+  },
+  {
+   "id": "kingsbane",
+   "slot": "weapon",
+   "gold": 900,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "atk": 5,
+    "vs_heavy": 5
+   },
+   "name": "equipment.kingsbane.name",
+   "desc": "equipment.kingsbane.desc"
+  },
+  {
+   "id": "padded_mail",
+   "slot": "armor",
+   "gold": 150,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "hp": 5
+   },
+   "name": "equipment.padded_mail.name",
+   "desc": "equipment.padded_mail.desc"
+  },
+  {
+   "id": "thorn_plate",
+   "slot": "armor",
+   "gold": 350,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "thorns": 10
+   },
+   "name": "equipment.thorn_plate.name",
+   "desc": "equipment.thorn_plate.desc"
+  },
+  {
+   "id": "ashwalker_boots",
+   "slot": "armor",
+   "gold": 250,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "hazard_res": 10
+   },
+   "name": "equipment.ashwalker_boots.name",
+   "desc": "equipment.ashwalker_boots.desc"
+  },
+  {
+   "id": "rune_shield",
+   "slot": "armor",
+   "gold": 500,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "shield": 10
+   },
+   "name": "equipment.rune_shield.name",
+   "desc": "equipment.rune_shield.desc"
+  },
+  {
+   "id": "dragonscale",
+   "slot": "armor",
+   "gold": 900,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "hp": 5,
+    "armor": 5
+   },
+   "name": "equipment.dragonscale.name",
+   "desc": "equipment.dragonscale.desc"
+  },
+  {
+   "id": "mana_shard",
+   "slot": "relic",
+   "gold": 200,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "start_mana": 1
+   },
+   "name": "equipment.mana_shard.name",
+   "desc": "equipment.mana_shard.desc"
+  },
+  {
+   "id": "swift_hourglass",
+   "slot": "relic",
+   "gold": 450,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "ability_cooldown": 1
+   },
+   "name": "equipment.swift_hourglass.name",
+   "desc": "equipment.swift_hourglass.desc"
+  },
+  {
+   "id": "clear_mind_charm",
+   "slot": "relic",
+   "gold": 250,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "status_res": 1
+   },
+   "name": "equipment.clear_mind_charm.name",
+   "desc": "equipment.clear_mind_charm.desc"
+  },
+  {
+   "id": "heart_of_the_mountain",
+   "slot": "relic",
+   "gold": 500,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "regen": 5
+   },
+   "name": "equipment.heart_of_the_mountain.name",
+   "desc": "equipment.heart_of_the_mountain.desc"
+  },
+  {
+   "id": "warding_seal",
+   "slot": "relic",
+   "gold": 700,
+   "army": "",
+   "classes": [],
+   "mods": {
+    "ward": 1
+   },
+   "name": "equipment.warding_seal.name",
+   "desc": "equipment.warding_seal.desc"
+  },
+  {
+   "id": "crown_of_echoes",
+   "slot": "relic",
+   "gold": 800,
+   "army": "",
+   "classes": [
+    "queen",
+    "king"
+   ],
+   "mods": {
+    "ult_cost": 2,
+    "max_mana": 2
+   },
+   "name": "equipment.crown_of_echoes.name",
+   "desc": "equipment.crown_of_echoes.desc"
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+ "legion_bishop": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.423,
+   "radius": 0.309,
+   "scale": 0.7
+  },
+  "attack1": {
+   "contact": 0.74,
+   "length": 1.45,
+   "loop": false,
+   "ranged": true
+  },
+  "attack2": {
+   "contact": 0.66,
+   "length": 1.45,
+   "loop": false,
+   "ranged": true
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.9,
+   "loop": true,
+   "speed": 0.519
+  }
+ },
+ "legion_king": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.389,
+   "radius": 0.367,
+   "scale": 0.735
+  },
+  "attack1": {
+   "contact": 0.68,
+   "length": 1.45,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.66,
+   "length": 1.45,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.92,
+   "loop": true,
+   "speed": 0.772
+  }
+ },
+ "legion_pawn": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.162,
+   "radius": 0.267,
+   "scale": 0.62,
+   "shield_roll": 62.9
+  },
+  "attack1": {
+   "contact": 0.6,
+   "length": 1.15,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.62,
+   "length": 1.2,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.78,
+   "loop": true,
+   "speed": 0.795
+  }
+ },
+ "legion_queen": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.326,
+   "radius": 0.307,
+   "scale": 0.7
+  },
+  "attack1": {
+   "contact": 0.68,
+   "length": 1.4,
+   "loop": false,
+   "ranged": true
+  },
+  "attack2": {
+   "contact": 0.72,
+   "length": 1.45,
+   "loop": false,
+   "ranged": true
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.9,
+   "loop": true,
+   "speed": 0.519
+  }
+ },
+ "legion_rook": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.31,
+   "radius": 0.376,
+   "scale": 0.72
+  },
+  "attack1": {
+   "contact": 0.86,
+   "heavy": true,
+   "length": 1.8,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.84,
+   "heavy": true,
+   "length": 1.75,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 1.06,
+   "loop": true,
+   "speed": 0.611
+  }
+ },
+ "undead_king": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.489,
+   "radius": 0.385,
+   "scale": 0.735
+  },
+  "attack1": {
+   "contact": 0.68,
+   "length": 1.45,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.66,
+   "length": 1.45,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.92,
+   "loop": true,
+   "speed": 0.772
+  }
+ },
+ "undead_pawn": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.162,
+   "radius": 0.258,
+   "scale": 0.62,
+   "shield_roll": 55.8
+  },
+  "attack1": {
+   "contact": 0.6,
+   "length": 1.15,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.62,
+   "length": 1.2,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.78,
+   "loop": true,
+   "speed": 0.795
+  }
+ },
+ "undead_queen": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.378,
+   "radius": 0.3,
+   "scale": 0.7
+  },
+  "attack1": {
+   "contact": 0.68,
+   "length": 1.4,
+   "loop": false,
+   "ranged": true
+  },
+  "attack2": {
+   "contact": 0.72,
+   "length": 1.45,
+   "loop": false,
+   "ranged": true
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 0.9,
+   "loop": true,
+   "speed": 0.519
+  }
+ },
+ "undead_rook": {
+  "_rig": {
+   "grip_L": [
+    0.0226,
+    -0.0738,
+    0.011
+   ],
+   "grip_R": [
+    -0.0226,
+    -0.0738,
+    0.011
+   ],
+   "height": 1.348,
+   "radius": 0.389,
+   "scale": 0.72
+  },
+  "attack1": {
+   "contact": 0.86,
+   "heavy": true,
+   "length": 1.8,
+   "loop": false
+  },
+  "attack2": {
+   "contact": 0.84,
+   "heavy": true,
+   "length": 1.75,
+   "loop": false
+  },
+  "block": {
+   "contact": 0.14,
+   "length": 0.85,
+   "loop": false
+  },
+  "cast": {
+   "contact": 0.5,
+   "length": 1.4,
+   "loop": false
+  },
+  "cheer": {
+   "length": 1.8,
+   "loop": false
+  },
+  "death": {
+   "crack": 0.3,
+   "length": 1.0,
+   "loop": false,
+   "shatter": 0.86
+  },
+  "hit": {
+   "length": 0.6,
+   "loop": false
+  },
+  "idle": {
+   "length": 4.0,
+   "loop": true
+  },
+  "walk": {
+   "length": 1.06,
+   "loop": true,
+   "speed": 0.611
+  }
+ }
+}

@@ -1,0 +1,786 @@
+{
+ "version": 1,
+ "mana": {
+  "start": 2,
+  "max": 10,
+  "gain": 1
+ },
+ "unit_cap": 16,
+ "units": {
+  "pawn": {
+   "hp": 20,
+   "atk": 30
+  },
+  "knight": {
+   "hp": 30,
+   "atk": 40
+  },
+  "bishop": {
+   "hp": 30,
+   "atk": 40
+  },
+  "rook": {
+   "hp": 45,
+   "atk": 50
+  },
+  "queen": {
+   "hp": 50,
+   "atk": 50
+  },
+  "king": {
+   "hp": 60,
+   "atk": 40
+  }
+ },
+ "abilities": [
+  {
+   "id": "shield_wall",
+   "army": "legion",
+   "class": "pawn",
+   "ultimate": false,
+   "cost": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "shield",
+     "area": "around_self",
+     "who": "ally",
+     "radius": 1,
+     "amount": 15
+    }
+   ],
+   "name": "ability.shield_wall.name",
+   "desc": "ability.shield_wall.desc"
+  },
+  {
+   "id": "lance_charge",
+   "army": "legion",
+   "class": "knight",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 4,
+   "target": "enemy_orthogonal",
+   "effects": [
+    {
+     "op": "dash",
+     "area": "target",
+     "who": "enemy"
+    },
+    {
+     "op": "damage",
+     "area": "target",
+     "who": "enemy",
+     "amount": 30
+    },
+    {
+     "op": "push",
+     "area": "target",
+     "who": "enemy",
+     "distance": 1,
+     "slam": 10
+    }
+   ],
+   "name": "ability.lance_charge.name",
+   "desc": "ability.lance_charge.desc"
+  },
+  {
+   "id": "holy_light",
+   "army": "legion",
+   "class": "bishop",
+   "ultimate": false,
+   "cost": 2,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 4,
+   "target": "ally",
+   "effects": [
+    {
+     "op": "heal",
+     "area": "target",
+     "who": "ally",
+     "amount": 30
+    },
+    {
+     "op": "cleanse",
+     "area": "target",
+     "who": "ally"
+    }
+   ],
+   "name": "ability.holy_light.name",
+   "desc": "ability.holy_light.desc"
+  },
+  {
+   "id": "hammer_quake",
+   "army": "legion",
+   "class": "rook",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "amount": 20
+    },
+    {
+     "op": "status",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "status": "stun",
+     "turns": 1
+    }
+   ],
+   "name": "ability.hammer_quake.name",
+   "desc": "ability.hammer_quake.desc"
+  },
+  {
+   "id": "arcane_bolt",
+   "army": "legion",
+   "class": "queen",
+   "ultimate": false,
+   "cost": 4,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 5,
+   "target": "enemy_line",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "target",
+     "who": "enemy",
+     "amount": 25
+    },
+    {
+     "op": "status",
+     "area": "target",
+     "who": "enemy",
+     "status": "burn",
+     "turns": 2
+    }
+   ],
+   "name": "ability.arcane_bolt.name",
+   "desc": "ability.arcane_bolt.desc"
+  },
+  {
+   "id": "rally",
+   "army": "legion",
+   "class": "king",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "status",
+     "area": "around_self",
+     "who": "ally",
+     "radius": 2,
+     "status": "empower",
+     "turns": 2
+    },
+    {
+     "op": "heal",
+     "area": "around_self",
+     "who": "ally",
+     "radius": 2,
+     "amount": 10
+    }
+   ],
+   "name": "ability.rally.name",
+   "desc": "ability.rally.desc"
+  },
+  {
+   "id": "dawn_judgment",
+   "army": "legion",
+   "class": "queen",
+   "ultimate": true,
+   "cost": 8,
+   "cooldown": 0,
+   "uses": 1,
+   "range": 8,
+   "target": "square",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "around_target",
+     "who": "enemy",
+     "radius": 1,
+     "amount": 30
+    },
+    {
+     "op": "heal",
+     "area": "around_target",
+     "who": "ally",
+     "radius": 1,
+     "amount": 20
+    }
+   ],
+   "name": "ability.dawn_judgment.name",
+   "desc": "ability.dawn_judgment.desc"
+  },
+  {
+   "id": "grave_grasp",
+   "army": "undead",
+   "class": "pawn",
+   "ultimate": false,
+   "cost": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 2,
+   "target": "enemy",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "target",
+     "who": "enemy",
+     "amount": 5
+    },
+    {
+     "op": "status",
+     "area": "target",
+     "who": "enemy",
+     "status": "root",
+     "turns": 2
+    }
+   ],
+   "name": "ability.grave_grasp.name",
+   "desc": "ability.grave_grasp.desc"
+  },
+  {
+   "id": "phantom_ride",
+   "army": "undead",
+   "class": "knight",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 3,
+   "target": "empty",
+   "effects": [
+    {
+     "op": "teleport",
+     "area": "target",
+     "who": "enemy"
+    },
+    {
+     "op": "status",
+     "area": "self",
+     "who": "ally",
+     "status": "ethereal",
+     "turns": 1
+    },
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "amount": 10
+    },
+    {
+     "op": "status",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "status": "weaken",
+     "turns": 1
+    }
+   ],
+   "name": "ability.phantom_ride.name",
+   "desc": "ability.phantom_ride.desc"
+  },
+  {
+   "id": "life_drain",
+   "army": "undead",
+   "class": "bishop",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 4,
+   "target": "enemy_diagonal",
+   "effects": [
+    {
+     "op": "drain",
+     "area": "target",
+     "who": "enemy",
+     "amount": 20
+    },
+    {
+     "op": "status",
+     "area": "target",
+     "who": "enemy",
+     "status": "curse",
+     "turns": 2
+    }
+   ],
+   "name": "ability.life_drain.name",
+   "desc": "ability.life_drain.desc"
+  },
+  {
+   "id": "grave_chain",
+   "army": "undead",
+   "class": "rook",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 5,
+   "target": "enemy_orthogonal",
+   "effects": [
+    {
+     "op": "pull",
+     "area": "target",
+     "who": "enemy"
+    },
+    {
+     "op": "damage",
+     "area": "target",
+     "who": "enemy",
+     "amount": 15
+    },
+    {
+     "op": "status",
+     "area": "target",
+     "who": "enemy",
+     "status": "weaken",
+     "turns": 2
+    }
+   ],
+   "name": "ability.grave_chain.name",
+   "desc": "ability.grave_chain.desc"
+  },
+  {
+   "id": "plague_cloud",
+   "army": "undead",
+   "class": "queen",
+   "ultimate": false,
+   "cost": 4,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 5,
+   "target": "square",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "around_target",
+     "who": "enemy",
+     "radius": 1,
+     "amount": 10
+    },
+    {
+     "op": "status",
+     "area": "around_target",
+     "who": "enemy",
+     "radius": 1,
+     "status": "poison",
+     "turns": 2
+    }
+   ],
+   "name": "ability.plague_cloud.name",
+   "desc": "ability.plague_cloud.desc"
+  },
+  {
+   "id": "raise_dead",
+   "army": "undead",
+   "class": "king",
+   "ultimate": false,
+   "cost": 4,
+   "cooldown": 5,
+   "uses": 0,
+   "range": 1,
+   "target": "empty",
+   "effects": [
+    {
+     "op": "summon",
+     "area": "target",
+     "who": "ally",
+     "kind": "pawn",
+     "count": 1
+    }
+   ],
+   "name": "ability.raise_dead.name",
+   "desc": "ability.raise_dead.desc"
+  },
+  {
+   "id": "army_of_dead",
+   "army": "undead",
+   "class": "king",
+   "ultimate": true,
+   "cost": 8,
+   "cooldown": 0,
+   "uses": 1,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "summon",
+     "area": "around_self",
+     "who": "ally",
+     "radius": 1,
+     "kind": "pawn",
+     "count": 2
+    },
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 2,
+     "amount": 20
+    }
+   ],
+   "name": "ability.army_of_dead.name",
+   "desc": "ability.army_of_dead.desc"
+  },
+  {
+   "id": "bone_ring",
+   "army": "undead",
+   "class": "special",
+   "ultimate": false,
+   "cost": 4,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "summon",
+     "area": "around_self",
+     "who": "ally",
+     "radius": 1,
+     "kind": "pawn",
+     "count": 2
+    }
+   ],
+   "name": "ability.bone_ring.name",
+   "desc": "ability.bone_ring.desc"
+  },
+  {
+   "id": "colossus_slam",
+   "army": "undead",
+   "class": "special",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "amount": 25
+    },
+    {
+     "op": "push",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "distance": 1,
+     "slam": 10
+    }
+   ],
+   "name": "ability.colossus_slam.name",
+   "desc": "ability.colossus_slam.desc"
+  },
+  {
+   "id": "soul_storm",
+   "army": "undead",
+   "class": "special",
+   "ultimate": false,
+   "cost": 5,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 3,
+     "amount": 15
+    },
+    {
+     "op": "status",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 3,
+     "status": "silence",
+     "turns": 2
+    }
+   ],
+   "name": "ability.soul_storm.name",
+   "desc": "ability.soul_storm.desc"
+  },
+  {
+   "id": "banshee_wail",
+   "army": "undead",
+   "class": "special",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 2,
+     "amount": 10
+    },
+    {
+     "op": "status",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 2,
+     "status": "weaken",
+     "turns": 2
+    }
+   ],
+   "name": "ability.banshee_wail.name",
+   "desc": "ability.banshee_wail.desc"
+  },
+  {
+   "id": "iron_bastion",
+   "army": "legion",
+   "class": "special",
+   "ultimate": false,
+   "cost": 4,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 0,
+   "target": "self",
+   "effects": [
+    {
+     "op": "shield",
+     "area": "around_self",
+     "who": "ally",
+     "radius": 2,
+     "amount": 20
+    },
+    {
+     "op": "status",
+     "area": "self",
+     "who": "ally",
+     "status": "ward",
+     "turns": 2
+    }
+   ],
+   "name": "ability.iron_bastion.name",
+   "desc": "ability.iron_bastion.desc"
+  },
+  {
+   "id": "griffon_dive",
+   "army": "legion",
+   "class": "special",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 4,
+   "target": "empty",
+   "effects": [
+    {
+     "op": "teleport",
+     "area": "target",
+     "who": "enemy"
+    },
+    {
+     "op": "damage",
+     "area": "around_self",
+     "who": "enemy",
+     "radius": 1,
+     "amount": 20
+    }
+   ],
+   "name": "ability.griffon_dive.name",
+   "desc": "ability.griffon_dive.desc"
+  },
+  {
+   "id": "sunfire",
+   "army": "legion",
+   "class": "special",
+   "ultimate": false,
+   "cost": 4,
+   "cooldown": 3,
+   "uses": 0,
+   "range": 8,
+   "target": "enemy",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "target",
+     "who": "enemy",
+     "amount": 25
+    },
+    {
+     "op": "status",
+     "area": "target",
+     "who": "enemy",
+     "status": "burn",
+     "turns": 2
+    }
+   ],
+   "name": "ability.sunfire.name",
+   "desc": "ability.sunfire.desc"
+  },
+  {
+   "id": "frost_lock",
+   "army": "legion",
+   "class": "special",
+   "ultimate": false,
+   "cost": 3,
+   "cooldown": 4,
+   "uses": 0,
+   "range": 3,
+   "target": "enemy",
+   "effects": [
+    {
+     "op": "damage",
+     "area": "target",
+     "who": "enemy",
+     "amount": 5
+    },
+    {
+     "op": "status",
+     "area": "target",
+     "who": "enemy",
+     "status": "freeze",
+     "turns": 1
+    }
+   ],
+   "name": "ability.frost_lock.name",
+   "desc": "ability.frost_lock.desc"
+  }
+ ],
+ "passives": [
+  {
+   "id": "formation",
+   "army": "legion",
+   "reduction": 5,
+   "name": "passive.formation.name",
+   "desc": "passive.formation.desc"
+  },
+  {
+   "id": "devotion",
+   "army": "legion",
+   "regen": 5,
+   "name": "passive.devotion.name",
+   "desc": "passive.devotion.desc"
+  },
+  {
+   "id": "soul_harvest",
+   "army": "undead",
+   "mana": 1,
+   "heal": 10,
+   "name": "passive.soul_harvest.name",
+   "desc": "passive.soul_harvest.desc"
+  },
+  {
+   "id": "dead_flesh",
+   "army": "undead",
+   "immune": [
+    "poison"
+   ],
+   "name": "passive.dead_flesh.name",
+   "desc": "passive.dead_flesh.desc"
+  }
+ ],
+ "statuses": [
+  {
+   "id": "stun",
+   "good": false,
+   "name": "status.stun.name",
+   "desc": "status.stun.desc"
+  },
+  {
+   "id": "freeze",
+   "good": false,
+   "name": "status.freeze.name",
+   "desc": "status.freeze.desc"
+  },
+  {
+   "id": "root",
+   "good": false,
+   "name": "status.root.name",
+   "desc": "status.root.desc"
+  },
+  {
+   "id": "silence",
+   "good": false,
+   "name": "status.silence.name",
+   "desc": "status.silence.desc"
+  },
+  {
+   "id": "poison",
+   "good": false,
+   "amount": 10,
+   "name": "status.poison.name",
+   "desc": "status.poison.desc"
+  },
+  {
+   "id": "burn",
+   "good": false,
+   "amount": 10,
+   "name": "status.burn.name",
+   "desc": "status.burn.desc"
+  },
+  {
+   "id": "weaken",
+   "good": false,
+   "amount": 15,
+   "name": "status.weaken.name",
+   "desc": "status.weaken.desc"
+  },
+  {
+   "id": "curse",
+   "good": false,
+   "amount": 10,
+   "name": "status.curse.name",
+   "desc": "status.curse.desc"
+  },
+  {
+   "id": "empower",
+   "good": true,
+   "amount": 15,
+   "name": "status.empower.name",
+   "desc": "status.empower.desc"
+  },
+  {
+   "id": "ward",
+   "good": true,
+   "name": "status.ward.name",
+   "desc": "status.ward.desc"
+  },
+  {
+   "id": "regen",
+   "good": true,
+   "amount": 10,
+   "name": "status.regen.name",
+   "desc": "status.regen.desc"
+  },
+  {
+   "id": "ethereal",
+   "good": true,
+   "name": "status.ethereal.name",
+   "desc": "status.ethereal.desc"
+  }
+ ]
+}

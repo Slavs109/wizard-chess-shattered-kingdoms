@@ -1,0 +1,380 @@
+{
+ "version": 1,
+ "lessons": [
+  {
+   "id": "king",
+   "mode": "classic",
+   "name": "tutorial.king.name",
+   "steps": [
+    {
+     "text": "tutorial.king.1.text",
+     "hint": "tutorial.king.1.hint",
+     "fen": "7k/8/8/8/4K3/8/7P/8 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [36],
+      "to": [28]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pawn",
+   "mode": "classic",
+   "name": "tutorial.pawn.name",
+   "steps": [
+    {
+     "text": "tutorial.pawn.1.text",
+     "hint": "tutorial.pawn.1.hint",
+     "fen": "4k3/8/8/3p4/8/8/4P3/4K3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [52],
+      "to": [36]
+     },
+     "reply": {
+      "from": 4,
+      "to": 12
+     }
+    },
+    {
+     "text": "tutorial.pawn.2.text",
+     "hint": "tutorial.pawn.2.hint",
+     "wanted": {
+      "type": "move",
+      "from": [36],
+      "to": [27]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rook",
+   "mode": "classic",
+   "name": "tutorial.rook.name",
+   "steps": [
+    {
+     "text": "tutorial.rook.1.text",
+     "hint": "tutorial.rook.1.hint",
+     "fen": "8/8/4k3/8/8/8/8/R3K3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [56],
+      "to": [0]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bishop",
+   "mode": "classic",
+   "name": "tutorial.bishop.name",
+   "steps": [
+    {
+     "text": "tutorial.bishop.1.text",
+     "hint": "tutorial.bishop.1.hint",
+     "fen": "4k3/6r1/8/8/8/8/8/B3K3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [56],
+      "to": [14]
+     }
+    }
+   ]
+  },
+  {
+   "id": "queen",
+   "mode": "classic",
+   "name": "tutorial.queen.name",
+   "steps": [
+    {
+     "text": "tutorial.queen.1.text",
+     "hint": "tutorial.queen.1.hint",
+     "fen": "4k3/8/8/7n/8/8/8/3QK3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [59],
+      "to": [31]
+     }
+    }
+   ]
+  },
+  {
+   "id": "knight",
+   "mode": "classic",
+   "name": "tutorial.knight.name",
+   "steps": [
+    {
+     "text": "tutorial.knight.1.text",
+     "hint": "tutorial.knight.1.hint",
+     "fen": "4k3/8/8/4p3/8/8/5PPP/4K1N1 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [62],
+      "to": [45]
+     },
+     "reply": {
+      "from": 4,
+      "to": 11
+     }
+    },
+    {
+     "text": "tutorial.knight.2.text",
+     "hint": "tutorial.knight.2.hint",
+     "wanted": {
+      "type": "move",
+      "from": [45],
+      "to": [28]
+     }
+    }
+   ]
+  },
+  {
+   "id": "capture",
+   "mode": "classic",
+   "name": "tutorial.capture.name",
+   "steps": [
+    {
+     "text": "tutorial.capture.1.text",
+     "hint": "tutorial.capture.1.hint",
+     "fen": "4k3/8/2p2r2/3p4/4N3/8/8/4K3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [36],
+      "to": [21]
+     }
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "mode": "classic",
+   "name": "tutorial.check.name",
+   "steps": [
+    {
+     "text": "tutorial.check.1.text",
+     "hint": "tutorial.check.1.hint",
+     "fen": "4k3/8/8/8/8/8/8/R5K1 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [56],
+      "result": "check"
+     }
+    },
+    {
+     "text": "tutorial.check.2.text",
+     "hint": "tutorial.check.2.hint",
+     "fen": "4r1k1/8/8/1B6/8/8/5PPP/4K3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [25],
+      "to": [4]
+     }
+    }
+   ]
+  },
+  {
+   "id": "castling",
+   "mode": "classic",
+   "name": "tutorial.castling.name",
+   "steps": [
+    {
+     "text": "tutorial.castling.1.text",
+     "hint": "tutorial.castling.1.hint",
+     "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [60],
+      "to": [62],
+      "flag": "castle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en_passant",
+   "mode": "classic",
+   "name": "tutorial.en_passant.name",
+   "steps": [
+    {
+     "text": "tutorial.en_passant.1.text",
+     "hint": "tutorial.en_passant.1.hint",
+     "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [28],
+      "to": [19],
+      "flag": "ep"
+     }
+    }
+   ]
+  },
+  {
+   "id": "promotion",
+   "mode": "classic",
+   "name": "tutorial.promotion.name",
+   "steps": [
+    {
+     "text": "tutorial.promotion.1.text",
+     "hint": "tutorial.promotion.1.hint",
+     "fen": "8/1P4k1/8/8/8/8/8/4K3 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [9],
+      "to": [1],
+      "promotion": [5]
+     }
+    }
+   ]
+  },
+  {
+   "id": "checkmate",
+   "mode": "classic",
+   "name": "tutorial.checkmate.name",
+   "steps": [
+    {
+     "text": "tutorial.checkmate.1.text",
+     "hint": "tutorial.checkmate.1.hint",
+     "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+     "wanted": {
+      "type": "move",
+      "from": [57],
+      "to": [1],
+      "result": "checkmate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "strike",
+   "mode": "fantasy",
+   "name": "tutorial.strike.name",
+   "steps": [
+    {
+     "text": "tutorial.strike.1.text",
+     "hint": "tutorial.strike.1.hint",
+     "config": {
+      "board": [-6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6],
+      "turn": 1,
+      "seed": 1,
+      "hazards": []
+     },
+     "wanted": {
+      "type": "move",
+      "from": [43],
+      "to": [28]
+     },
+     "reply": {
+      "from": 0,
+      "to": 1
+     }
+    },
+    {
+     "text": "tutorial.strike.2.text",
+     "hint": "tutorial.strike.2.hint",
+     "wanted": {
+      "type": "move",
+      "from": [43],
+      "to": [28]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mana",
+   "mode": "fantasy",
+   "name": "tutorial.mana.name",
+   "steps": [
+    {
+     "text": "tutorial.mana.1.text",
+     "hint": "tutorial.mana.1.hint",
+     "config": {
+      "board": [-6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6],
+      "turn": 1,
+      "seed": 1,
+      "hazards": [],
+      "mana": {
+       "1": {
+        "start": 6
+       }
+      }
+     },
+     "wanted": {
+      "type": "ability",
+      "id": "arcane_bolt",
+      "target": [19]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hazard",
+   "mode": "fantasy",
+   "name": "tutorial.hazard.name",
+   "steps": [
+    {
+     "text": "tutorial.hazard.1.text",
+     "hint": "tutorial.hazard.1.hint",
+     "config": {
+      "board": [-6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6],
+      "turn": 1,
+      "seed": 1,
+      "hazards": [
+       {
+        "id": "lava",
+        "squares": [32,33,34,35,36,37,38,39]
+       }
+      ]
+     },
+     "wanted": {
+      "type": "move",
+      "from": [43],
+      "to": [26,28]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ultimate",
+   "mode": "fantasy",
+   "name": "tutorial.ultimate.name",
+   "steps": [
+    {
+     "text": "tutorial.ultimate.1.text",
+     "hint": "tutorial.ultimate.1.hint",
+     "config": {
+      "board": [-6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,6],
+      "turn": 1,
+      "seed": 1,
+      "hazards": [],
+      "mana": {
+       "1": {
+        "start": 10
+       }
+      }
+     },
+     "wanted": {
+      "type": "ability",
+      "id": "dawn_judgment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "mode": "fantasy",
+   "name": "tutorial.skills.name",
+   "steps": [
+    {
+     "text": "tutorial.skills.1.text",
+     "hint": "tutorial.skills.1.hint",
+     "wanted": {
+      "type": "buy_skill",
+      "class": "pawn",
+      "tier": 1
+     }
+    }
+   ]
+  }
+ ]
+}

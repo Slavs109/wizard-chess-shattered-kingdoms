@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c56i8y7tibhdn"
+
+[deps]
+
+files=["res://locale/campaign.en.translation", "res://locale/campaign.es.translation"]
+
+source_file="res://locale/campaign.csv"
+dest_files=["res://locale/campaign.en.translation", "res://locale/campaign.es.translation"]
+
+[params]
+
+compress=true
+delimiter=0

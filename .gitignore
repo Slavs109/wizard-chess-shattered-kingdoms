@@ -4,3 +4,8 @@
 *.keystore
 .env
 build/
+*.jks
+*.p12
+password.txt
+__pycache__/
+*.so

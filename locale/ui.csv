@@ -1,0 +1,127 @@
+keys,en,es
+army.legion,Royal Legion,Legión Real
+army.undead,Undead Dominion,Dominio No Muerto
+arena.royal,Royal Chamber,Cámara Real
+arena.crypt,Sunken Crypt,Cripta Hundida
+arena.forest,Elder Forest,Bosque Ancestral
+arena.volcano,Volcanic Fortress,Fortaleza Volcánica
+arena.temple,Ancient Temple,Templo Antiguo
+arena.citadel,Frozen Citadel,Ciudadela Helada
+piece.pawn,Pawn,Peón
+piece.knight,Knight,Caballo
+piece.bishop,Bishop,Alfil
+piece.rook,Rook,Torre
+piece.queen,Queen,Dama
+piece.king,King,Rey
+battle.block,Blocked,Bloqueado
+battle.check,Check! {side},¡Jaque! {side}
+battle.claim_draw,Claim draw,Reclamar tablas
+battle.hint_ability,Try the ability {name}.,Prueba la habilidad {name}.
+battle.over,The battle is over,La batalla terminó
+battle.promote,Choose a new form,Elige una nueva forma
+battle.thinking,{side} is thinking…,{side} está pensando…
+ui.subtitle,The Shattered Kingdoms,Los Reinos Quebrados
+ui.continue,Continue battle,Continuar batalla
+ui.campaign,Campaign,Campaña
+ui.quick,Quick battle,Batalla rápida
+ui.lessons,Lessons,Lecciones
+ui.lessons_help,"Short, hands-on lessons. Start here if chess is new to you.",Lecciones cortas y prácticas. Empieza aquí si el ajedrez es nuevo para ti.
+ui.armory,Armory,Armería
+ui.sagas,Sagas,Sagas
+ui.saga,Saga {n},Saga {n}
+ui.new_saga,Begin a new saga,Comenzar una saga nueva
+ui.need_saga,Begin a saga to track your achievements.,Comienza una saga para registrar tus logros.
+ui.delete_ask,Delete {name}? Its progress cannot be recovered.,¿Eliminar {name}? Su progreso no se podrá recuperar.
+ui.achievements,Achievements,Logros
+ui.achievement,Achievement,Logro
+ui.settings,Settings,Ajustes
+ui.credits,Credits and licenses,Créditos y licencias
+ui.loading,Raising the armies…,Reuniendo a los ejércitos…
+ui.close,Close,Cerrar
+ui.yes,Yes,Sí
+ui.sure,Are you sure?,¿Seguro?
+ui.quit_ask,Leave the game?,¿Salir del juego?
+ui.play,Play,Jugar
+ui.fight,To battle,A la batalla
+ui.next,Next chapter,Siguiente capítulo
+ui.again,Fight again,Luchar otra vez
+ui.leave,Leave,Salir
+ui.resume,Resume,Reanudar
+ui.restart,Restart,Reiniciar
+ui.restart_ask,Start this battle again from the beginning?,¿Empezar esta batalla desde el principio?
+ui.paused,Battle paused,Batalla en pausa
+ui.objectives,Objectives,Objetivos
+ui.hidden_objective,A hidden objective,Un objetivo oculto
+ui.mode,Rules,Reglas
+ui.mode_classic,Classic chess,Ajedrez clásico
+ui.mode_fantasy,Fantasy battle,Batalla de fantasía
+ui.rival,Opponent,Rival
+ui.side,Your army,Tu ejército
+ui.arena,Arena,Arena
+ui.board,Board,Tablero
+ui.board_auto,Matches the arena,Según la arena
+ui.quick_help,"Classic follows the full rules of chess. In a fantasy battle, statues have health, spend mana on abilities and must mind the ground they stand on.","El modo clásico sigue todas las reglas del ajedrez. En una batalla de fantasía, las estatuas tienen vida, gastan maná en habilidades y deben cuidar el suelo que pisan."
+ui.two_players,"Two players, one device","Dos jugadores, un dispositivo"
+ui.difficulty_0,Easy,Fácil
+ui.difficulty_1,Medium,Medio
+ui.difficulty_2,Hard,Difícil
+ui.skills,Skills,Talentos
+ui.gear,Gear,Equipo
+ui.look,Look,Aspecto
+ui.part_weapon,Weapons,Armas
+ui.part_armor,Armor,Armaduras
+ui.part_relic,Relics,Reliquias
+ui.refund,Refund,Devolver
+ui.wear,Equip,Equipar
+ui.take_off,Remove,Quitar
+ui.ransom,Ransom {name} ({n} lost): {gold} gold,Rescatar {name} ({n} caídos): {gold} de oro
+ui.on,On,Sí
+ui.off,Off,No
+set.language,Language,Idioma
+set.language_auto,Same as device,Igual que el dispositivo
+set.quality,Graphics,Gráficos
+set.quality_auto,Automatic,Automático
+set.quality_low,Low (30 FPS),Bajo (30 FPS)
+set.quality_medium,Medium,Medio
+set.quality_high,High,Alto
+set.animation_speed,Battle speed,Velocidad de batalla
+set.speed_slow,Slow,Lenta
+set.speed_normal,Normal,Normal
+set.speed_fast,Fast,Rápida
+set.speed_instant,Instant,Instantánea
+set.text_size,Text size,Tamaño del texto
+set.move_hints,Show legal moves,Mostrar jugadas legales
+set.drag,Drag pieces to move,Arrastrar piezas para mover
+set.board_rotation,Turn the board between players,Girar el tablero entre jugadores
+set.cinematic_camera,Cinematic captures,Capturas cinematográficas
+set.reduced_motion,Reduce motion and flashes,Reducir movimiento y destellos
+set.haptics,Vibration,Vibración
+set.colorblind_markers,Piece symbols over statues,Símbolos sobre las estatuas
+set.sound,Sound,Sonido
+set.volume_master,Everything,General
+set.volume_music,Music,Música
+set.volume_effects,Effects,Efectos
+set.volume_voice,Voices,Voces
+set.volume_ambient,Ambience,Ambiente
+set.reset,Restore defaults,Restablecer ajustes
+set.reset_ask,Restore all settings? Your sagas are not affected.,¿Restablecer todos los ajustes? Tus sagas no se verán afectadas.
+result.win,Victory,Victoria
+result.loss,Defeat,Derrota
+result.draw,Draw,Tablas
+result.side_wins,{side} wins,Gana: {side}
+result.hidden,Hidden objective found:,Objetivo oculto descubierto:
+result.easier,This one is tough. The enemy will play a little more gently next time.,Esta batalla es difícil. El enemigo jugará con un poco menos de fuerza la próxima vez.
+tutorial.done,Lesson complete,Lección completada
+tutorial.try_again,Not quite.,Todavía no.
+credits.made,"A Slavs109 game. Design, direction and testing by Slavs109. Code, models, animation, story and audio were created with Claude.","Un juego de Slavs109. Diseño, dirección y pruebas de Slavs109. Código, modelos, animación, historia y audio creados con Claude."
+credits.art_title,Statues and arenas,Estatuas y arenas
+credits.art,"Original models, textures and animation made for this game.","Modelos, texturas y animaciones originales hechos para este juego."
+credits.faces_title,Faces,Rostros
+credits.faces,"Based on the MakeHuman base mesh and targets, released under CC0 1.0.","Basados en la malla y los morfos de MakeHuman, publicados bajo CC0 1.0."
+credits.icons_title,Icons,Iconos
+credits.icons,"From game-icons.net by Lorc, Delapouite, Skoll, sbed, Willdabeast and HeavenlyDog, under CC BY 3.0 (creativecommons.org/licenses/by/3.0). Backgrounds removed.","De game-icons.net, por Lorc, Delapouite, Skoll, sbed, Willdabeast y HeavenlyDog, bajo CC BY 3.0 (creativecommons.org/licenses/by/3.0). Se quitaron los fondos."
+credits.fonts_title,Typefaces,Tipografías
+credits.fonts,"Cinzel by the Cinzel Project Authors and Alegreya Sans by Juan Pablo del Peral, Huerta Tipográfica. SIL Open Font License 1.1.","Cinzel, de The Cinzel Project Authors, y Alegreya Sans, de Juan Pablo del Peral, Huerta Tipográfica. SIL Open Font License 1.1."
+credits.sound_title,Music and sound,Música y sonido
+credits.sound,"Original, synthesized for this game.","Originales, sintetizados para este juego."
+credits.third_party,All third-party licenses,Todas las licencias de terceros

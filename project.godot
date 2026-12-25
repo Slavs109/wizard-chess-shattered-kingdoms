@@ -3,8 +3,13 @@ config_version=5
 [application]
 run/main_scene="res://scenes/main.tscn"
 config/name="Wizard Chess: The Shattered Kingdoms"
+config/version="1.0.0"
 config/icon="res://icon.svg"
 config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+Save="*res://scripts/core/save_game.gd"
+Sound="*res://scripts/core/sound.gd"
 
 [display]
 window/size/viewport_width=1280
@@ -12,6 +17,12 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
+
+[internationalization]
+locale/translations=PackedStringArray("res://locale/ui.en.translation", "res://locale/ui.es.translation", "res://locale/mechanics.en.translation", "res://locale/mechanics.es.translation", "res://locale/campaign.en.translation", "res://locale/campaign.es.translation")
+
+[input_devices]
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

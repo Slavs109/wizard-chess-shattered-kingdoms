@@ -1,0 +1,1199 @@
+{
+ "version": 1,
+ "skills": [
+  {
+   "id": "legion_pawn_tempered_shield",
+   "army": "legion",
+   "class": "pawn",
+   "branch": 0,
+   "branch_name": "skill.legion_pawn.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "shield": 5
+   },
+   "name": "skill.legion_pawn_tempered_shield.name",
+   "desc": "skill.legion_pawn_tempered_shield.desc"
+  },
+  {
+   "id": "legion_pawn_braced_line",
+   "army": "legion",
+   "class": "pawn",
+   "branch": 0,
+   "branch_name": "skill.legion_pawn.branch0",
+   "tier": 2,
+   "requires": [
+    "legion_pawn_tempered_shield"
+   ],
+   "xp": 250,
+   "mods": {
+    "hp": 5
+   },
+   "name": "skill.legion_pawn_braced_line.name",
+   "desc": "skill.legion_pawn_braced_line.desc"
+  },
+  {
+   "id": "legion_pawn_shield_captain",
+   "army": "legion",
+   "class": "pawn",
+   "branch": 0,
+   "branch_name": "skill.legion_pawn.branch0",
+   "tier": 3,
+   "requires": [
+    "legion_pawn_braced_line"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_power": 10,
+    "ability_cost": 1
+   },
+   "name": "skill.legion_pawn_shield_captain.name",
+   "desc": "skill.legion_pawn_shield_captain.desc"
+  },
+  {
+   "id": "legion_pawn_keen_spear",
+   "army": "legion",
+   "class": "pawn",
+   "branch": 1,
+   "branch_name": "skill.legion_pawn.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "vs_heavy": 5
+   },
+   "name": "skill.legion_pawn_keen_spear.name",
+   "desc": "skill.legion_pawn_keen_spear.desc"
+  },
+  {
+   "id": "legion_pawn_avenging_fall",
+   "army": "legion",
+   "class": "pawn",
+   "branch": 1,
+   "branch_name": "skill.legion_pawn.branch1",
+   "tier": 2,
+   "requires": [
+    "legion_pawn_keen_spear"
+   ],
+   "xp": 250,
+   "mods": {
+    "death_burst": 10
+   },
+   "name": "skill.legion_pawn_avenging_fall.name",
+   "desc": "skill.legion_pawn_avenging_fall.desc"
+  },
+  {
+   "id": "legion_pawn_chosen_vanguard",
+   "army": "legion",
+   "class": "pawn",
+   "branch": 1,
+   "branch_name": "skill.legion_pawn.branch1",
+   "tier": 3,
+   "requires": [
+    "legion_pawn_avenging_fall"
+   ],
+   "xp": 500,
+   "mods": {
+    "atk": 10
+   },
+   "name": "skill.legion_pawn_chosen_vanguard.name",
+   "desc": "skill.legion_pawn_chosen_vanguard.desc"
+  },
+  {
+   "id": "legion_knight_couched_lance",
+   "army": "legion",
+   "class": "knight",
+   "branch": 0,
+   "branch_name": "skill.legion_knight.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.legion_knight_couched_lance.name",
+   "desc": "skill.legion_knight_couched_lance.desc"
+  },
+  {
+   "id": "legion_knight_long_gallop",
+   "army": "legion",
+   "class": "knight",
+   "branch": 0,
+   "branch_name": "skill.legion_knight.branch0",
+   "tier": 2,
+   "requires": [
+    "legion_knight_couched_lance"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 2
+   },
+   "name": "skill.legion_knight_long_gallop.name",
+   "desc": "skill.legion_knight_long_gallop.desc"
+  },
+  {
+   "id": "legion_knight_breaker_charge",
+   "army": "legion",
+   "class": "knight",
+   "branch": 0,
+   "branch_name": "skill.legion_knight.branch0",
+   "tier": 3,
+   "requires": [
+    "legion_knight_long_gallop"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_power": 10,
+    "ability_cooldown": 1
+   },
+   "name": "skill.legion_knight_breaker_charge.name",
+   "desc": "skill.legion_knight_breaker_charge.desc"
+  },
+  {
+   "id": "legion_knight_sidestep",
+   "army": "legion",
+   "class": "knight",
+   "branch": 1,
+   "branch_name": "skill.legion_knight.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "step": 1
+   },
+   "name": "skill.legion_knight_sidestep.name",
+   "desc": "skill.legion_knight_sidestep.desc"
+  },
+  {
+   "id": "legion_knight_light_barding",
+   "army": "legion",
+   "class": "knight",
+   "branch": 1,
+   "branch_name": "skill.legion_knight.branch1",
+   "tier": 2,
+   "requires": [
+    "legion_knight_sidestep"
+   ],
+   "xp": 250,
+   "mods": {
+    "hp": 5
+   },
+   "name": "skill.legion_knight_light_barding.name",
+   "desc": "skill.legion_knight_light_barding.desc"
+  },
+  {
+   "id": "legion_knight_trample",
+   "army": "legion",
+   "class": "knight",
+   "branch": 1,
+   "branch_name": "skill.legion_knight.branch1",
+   "tier": 3,
+   "requires": [
+    "legion_knight_light_barding"
+   ],
+   "xp": 500,
+   "mods": {
+    "cleave": 10
+   },
+   "name": "skill.legion_knight_trample.name",
+   "desc": "skill.legion_knight_trample.desc"
+  },
+  {
+   "id": "legion_bishop_gentle_hands",
+   "army": "legion",
+   "class": "bishop",
+   "branch": 0,
+   "branch_name": "skill.legion_bishop.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 10
+   },
+   "name": "skill.legion_bishop_gentle_hands.name",
+   "desc": "skill.legion_bishop_gentle_hands.desc"
+  },
+  {
+   "id": "legion_bishop_far_blessing",
+   "army": "legion",
+   "class": "bishop",
+   "branch": 0,
+   "branch_name": "skill.legion_bishop.branch0",
+   "tier": 2,
+   "requires": [
+    "legion_bishop_gentle_hands"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 3
+   },
+   "name": "skill.legion_bishop_far_blessing.name",
+   "desc": "skill.legion_bishop_far_blessing.desc"
+  },
+  {
+   "id": "legion_bishop_tireless_prayer",
+   "army": "legion",
+   "class": "bishop",
+   "branch": 0,
+   "branch_name": "skill.legion_bishop.branch0",
+   "tier": 3,
+   "requires": [
+    "legion_bishop_far_blessing"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_cost": 1,
+    "ability_cooldown": 1
+   },
+   "name": "skill.legion_bishop_tireless_prayer.name",
+   "desc": "skill.legion_bishop_tireless_prayer.desc"
+  },
+  {
+   "id": "legion_bishop_blessed_robes",
+   "army": "legion",
+   "class": "bishop",
+   "branch": 1,
+   "branch_name": "skill.legion_bishop.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "status_res": 1
+   },
+   "name": "skill.legion_bishop_blessed_robes.name",
+   "desc": "skill.legion_bishop_blessed_robes.desc"
+  },
+  {
+   "id": "legion_bishop_searing_staff",
+   "army": "legion",
+   "class": "bishop",
+   "branch": 1,
+   "branch_name": "skill.legion_bishop.branch1",
+   "tier": 2,
+   "requires": [
+    "legion_bishop_blessed_robes"
+   ],
+   "xp": 250,
+   "mods": {
+    "hit_burn": 2
+   },
+   "name": "skill.legion_bishop_searing_staff.name",
+   "desc": "skill.legion_bishop_searing_staff.desc"
+  },
+  {
+   "id": "legion_bishop_holy_ward",
+   "army": "legion",
+   "class": "bishop",
+   "branch": 1,
+   "branch_name": "skill.legion_bishop.branch1",
+   "tier": 3,
+   "requires": [
+    "legion_bishop_searing_staff"
+   ],
+   "xp": 500,
+   "mods": {
+    "ward": 1
+   },
+   "name": "skill.legion_bishop_holy_ward.name",
+   "desc": "skill.legion_bishop_holy_ward.desc"
+  },
+  {
+   "id": "legion_rook_thick_walls",
+   "army": "legion",
+   "class": "rook",
+   "branch": 0,
+   "branch_name": "skill.legion_rook.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "hp": 5
+   },
+   "name": "skill.legion_rook_thick_walls.name",
+   "desc": "skill.legion_rook_thick_walls.desc"
+  },
+  {
+   "id": "legion_rook_spiked_ramparts",
+   "army": "legion",
+   "class": "rook",
+   "branch": 0,
+   "branch_name": "skill.legion_rook.branch0",
+   "tier": 2,
+   "requires": [
+    "legion_rook_thick_walls"
+   ],
+   "xp": 250,
+   "mods": {
+    "thorns": 10
+   },
+   "name": "skill.legion_rook_spiked_ramparts.name",
+   "desc": "skill.legion_rook_spiked_ramparts.desc"
+  },
+  {
+   "id": "legion_rook_stone_heart",
+   "army": "legion",
+   "class": "rook",
+   "branch": 0,
+   "branch_name": "skill.legion_rook.branch0",
+   "tier": 3,
+   "requires": [
+    "legion_rook_spiked_ramparts"
+   ],
+   "xp": 500,
+   "mods": {
+    "armor": 5
+   },
+   "name": "skill.legion_rook_stone_heart.name",
+   "desc": "skill.legion_rook_stone_heart.desc"
+  },
+  {
+   "id": "legion_rook_heavy_hammer",
+   "army": "legion",
+   "class": "rook",
+   "branch": 1,
+   "branch_name": "skill.legion_rook.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.legion_rook_heavy_hammer.name",
+   "desc": "skill.legion_rook_heavy_hammer.desc"
+  },
+  {
+   "id": "legion_rook_aftershock",
+   "army": "legion",
+   "class": "rook",
+   "branch": 1,
+   "branch_name": "skill.legion_rook.branch1",
+   "tier": 2,
+   "requires": [
+    "legion_rook_heavy_hammer"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_shield": 10
+   },
+   "name": "skill.legion_rook_aftershock.name",
+   "desc": "skill.legion_rook_aftershock.desc"
+  },
+  {
+   "id": "legion_rook_worldbreaker",
+   "army": "legion",
+   "class": "rook",
+   "branch": 1,
+   "branch_name": "skill.legion_rook.branch1",
+   "tier": 3,
+   "requires": [
+    "legion_rook_aftershock"
+   ],
+   "xp": 500,
+   "mods": {
+    "vs_heavy": 10,
+    "ability_cost": 1
+   },
+   "name": "skill.legion_rook_worldbreaker.name",
+   "desc": "skill.legion_rook_worldbreaker.desc"
+  },
+  {
+   "id": "legion_queen_focused_bolt",
+   "army": "legion",
+   "class": "queen",
+   "branch": 0,
+   "branch_name": "skill.legion_queen.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.legion_queen_focused_bolt.name",
+   "desc": "skill.legion_queen_focused_bolt.desc"
+  },
+  {
+   "id": "legion_queen_deep_reserves",
+   "army": "legion",
+   "class": "queen",
+   "branch": 0,
+   "branch_name": "skill.legion_queen.branch0",
+   "tier": 2,
+   "requires": [
+    "legion_queen_focused_bolt"
+   ],
+   "xp": 250,
+   "mods": {
+    "max_mana": 2
+   },
+   "name": "skill.legion_queen_deep_reserves.name",
+   "desc": "skill.legion_queen_deep_reserves.desc"
+  },
+  {
+   "id": "legion_queen_lingering_flame",
+   "army": "legion",
+   "class": "queen",
+   "branch": 0,
+   "branch_name": "skill.legion_queen.branch0",
+   "tier": 3,
+   "requires": [
+    "legion_queen_deep_reserves"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_turns": 1,
+    "ability_cost": 1
+   },
+   "name": "skill.legion_queen_lingering_flame.name",
+   "desc": "skill.legion_queen_lingering_flame.desc"
+  },
+  {
+   "id": "legion_queen_light_mantle",
+   "army": "legion",
+   "class": "queen",
+   "branch": 1,
+   "branch_name": "skill.legion_queen.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "shield": 10
+   },
+   "name": "skill.legion_queen_light_mantle.name",
+   "desc": "skill.legion_queen_light_mantle.desc"
+  },
+  {
+   "id": "legion_queen_piercing_ray",
+   "army": "legion",
+   "class": "queen",
+   "branch": 1,
+   "branch_name": "skill.legion_queen.branch1",
+   "tier": 2,
+   "requires": [
+    "legion_queen_light_mantle"
+   ],
+   "xp": 250,
+   "mods": {
+    "pierce": 15
+   },
+   "name": "skill.legion_queen_piercing_ray.name",
+   "desc": "skill.legion_queen_piercing_ray.desc"
+  },
+  {
+   "id": "legion_queen_glorious_dawn",
+   "army": "legion",
+   "class": "queen",
+   "branch": 1,
+   "branch_name": "skill.legion_queen.branch1",
+   "tier": 3,
+   "requires": [
+    "legion_queen_piercing_ray"
+   ],
+   "xp": 500,
+   "mods": {
+    "ult_power": 10,
+    "ult_cost": 1
+   },
+   "name": "skill.legion_queen_glorious_dawn.name",
+   "desc": "skill.legion_queen_glorious_dawn.desc"
+  },
+  {
+   "id": "legion_king_war_chest",
+   "army": "legion",
+   "class": "king",
+   "branch": 0,
+   "branch_name": "skill.legion_king.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "start_mana": 1
+   },
+   "name": "skill.legion_king_war_chest.name",
+   "desc": "skill.legion_king_war_chest.desc"
+  },
+  {
+   "id": "legion_king_long_speech",
+   "army": "legion",
+   "class": "king",
+   "branch": 0,
+   "branch_name": "skill.legion_king.branch0",
+   "tier": 2,
+   "requires": [
+    "legion_king_war_chest"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_turns": 1
+   },
+   "name": "skill.legion_king_long_speech.name",
+   "desc": "skill.legion_king_long_speech.desc"
+  },
+  {
+   "id": "legion_king_endless_resolve",
+   "army": "legion",
+   "class": "king",
+   "branch": 0,
+   "branch_name": "skill.legion_king.branch0",
+   "tier": 3,
+   "requires": [
+    "legion_king_long_speech"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_cooldown": 1,
+    "ability_shield": 10
+   },
+   "name": "skill.legion_king_endless_resolve.name",
+   "desc": "skill.legion_king_endless_resolve.desc"
+  },
+  {
+   "id": "legion_king_royal_plate",
+   "army": "legion",
+   "class": "king",
+   "branch": 1,
+   "branch_name": "skill.legion_king.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "hp": 10
+   },
+   "name": "skill.legion_king_royal_plate.name",
+   "desc": "skill.legion_king_royal_plate.desc"
+  },
+  {
+   "id": "legion_king_sworn_blade",
+   "army": "legion",
+   "class": "king",
+   "branch": 1,
+   "branch_name": "skill.legion_king.branch1",
+   "tier": 2,
+   "requires": [
+    "legion_king_royal_plate"
+   ],
+   "xp": 250,
+   "mods": {
+    "atk": 5
+   },
+   "name": "skill.legion_king_sworn_blade.name",
+   "desc": "skill.legion_king_sworn_blade.desc"
+  },
+  {
+   "id": "legion_king_unbroken_crown",
+   "army": "legion",
+   "class": "king",
+   "branch": 1,
+   "branch_name": "skill.legion_king.branch1",
+   "tier": 3,
+   "requires": [
+    "legion_king_sworn_blade"
+   ],
+   "xp": 500,
+   "mods": {
+    "regen": 5,
+    "armor": 5
+   },
+   "name": "skill.legion_king_unbroken_crown.name",
+   "desc": "skill.legion_king_unbroken_crown.desc"
+  },
+  {
+   "id": "undead_pawn_brittle_shrapnel",
+   "army": "undead",
+   "class": "pawn",
+   "branch": 0,
+   "branch_name": "skill.undead_pawn.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "death_burst": 10
+   },
+   "name": "skill.undead_pawn_brittle_shrapnel.name",
+   "desc": "skill.undead_pawn_brittle_shrapnel.desc"
+  },
+  {
+   "id": "undead_pawn_gnawing_teeth",
+   "army": "undead",
+   "class": "pawn",
+   "branch": 0,
+   "branch_name": "skill.undead_pawn.branch0",
+   "tier": 2,
+   "requires": [
+    "undead_pawn_brittle_shrapnel"
+   ],
+   "xp": 250,
+   "mods": {
+    "vs_light": 5
+   },
+   "name": "skill.undead_pawn_gnawing_teeth.name",
+   "desc": "skill.undead_pawn_gnawing_teeth.desc"
+  },
+  {
+   "id": "undead_pawn_endless_ranks",
+   "army": "undead",
+   "class": "pawn",
+   "branch": 0,
+   "branch_name": "skill.undead_pawn.branch0",
+   "tier": 3,
+   "requires": [
+    "undead_pawn_gnawing_teeth"
+   ],
+   "xp": 500,
+   "mods": {
+    "atk": 5,
+    "kill_mana": 1
+   },
+   "name": "skill.undead_pawn_endless_ranks.name",
+   "desc": "skill.undead_pawn_endless_ranks.desc"
+  },
+  {
+   "id": "undead_pawn_cold_hands",
+   "army": "undead",
+   "class": "pawn",
+   "branch": 1,
+   "branch_name": "skill.undead_pawn.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.undead_pawn_cold_hands.name",
+   "desc": "skill.undead_pawn_cold_hands.desc"
+  },
+  {
+   "id": "undead_pawn_long_reach",
+   "army": "undead",
+   "class": "pawn",
+   "branch": 1,
+   "branch_name": "skill.undead_pawn.branch1",
+   "tier": 2,
+   "requires": [
+    "undead_pawn_cold_hands"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 1
+   },
+   "name": "skill.undead_pawn_long_reach.name",
+   "desc": "skill.undead_pawn_long_reach.desc"
+  },
+  {
+   "id": "undead_pawn_grave_oath",
+   "army": "undead",
+   "class": "pawn",
+   "branch": 1,
+   "branch_name": "skill.undead_pawn.branch1",
+   "tier": 3,
+   "requires": [
+    "undead_pawn_long_reach"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_turns": 1,
+    "shield": 5
+   },
+   "name": "skill.undead_pawn_grave_oath.name",
+   "desc": "skill.undead_pawn_grave_oath.desc"
+  },
+  {
+   "id": "undead_knight_chill_wake",
+   "army": "undead",
+   "class": "knight",
+   "branch": 0,
+   "branch_name": "skill.undead_knight.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.undead_knight_chill_wake.name",
+   "desc": "skill.undead_knight_chill_wake.desc"
+  },
+  {
+   "id": "undead_knight_far_haunting",
+   "army": "undead",
+   "class": "knight",
+   "branch": 0,
+   "branch_name": "skill.undead_knight.branch0",
+   "tier": 2,
+   "requires": [
+    "undead_knight_chill_wake"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 1
+   },
+   "name": "skill.undead_knight_far_haunting.name",
+   "desc": "skill.undead_knight_far_haunting.desc"
+  },
+  {
+   "id": "undead_knight_veil_rider",
+   "army": "undead",
+   "class": "knight",
+   "branch": 0,
+   "branch_name": "skill.undead_knight.branch0",
+   "tier": 3,
+   "requires": [
+    "undead_knight_far_haunting"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_cost": 1,
+    "ability_shield": 10
+   },
+   "name": "skill.undead_knight_veil_rider.name",
+   "desc": "skill.undead_knight_veil_rider.desc"
+  },
+  {
+   "id": "undead_knight_cruel_lance",
+   "army": "undead",
+   "class": "knight",
+   "branch": 1,
+   "branch_name": "skill.undead_knight.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "hit_weaken": 2
+   },
+   "name": "skill.undead_knight_cruel_lance.name",
+   "desc": "skill.undead_knight_cruel_lance.desc"
+  },
+  {
+   "id": "undead_knight_blood_scent",
+   "army": "undead",
+   "class": "knight",
+   "branch": 1,
+   "branch_name": "skill.undead_knight.branch1",
+   "tier": 2,
+   "requires": [
+    "undead_knight_cruel_lance"
+   ],
+   "xp": 250,
+   "mods": {
+    "lifesteal": 10
+   },
+   "name": "skill.undead_knight_blood_scent.name",
+   "desc": "skill.undead_knight_blood_scent.desc"
+  },
+  {
+   "id": "undead_knight_relentless_hunt",
+   "army": "undead",
+   "class": "knight",
+   "branch": 1,
+   "branch_name": "skill.undead_knight.branch1",
+   "tier": 3,
+   "requires": [
+    "undead_knight_blood_scent"
+   ],
+   "xp": 500,
+   "mods": {
+    "kill_empower": 2
+   },
+   "name": "skill.undead_knight_relentless_hunt.name",
+   "desc": "skill.undead_knight_relentless_hunt.desc"
+  },
+  {
+   "id": "undead_bishop_deep_draught",
+   "army": "undead",
+   "class": "bishop",
+   "branch": 0,
+   "branch_name": "skill.undead_bishop.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.undead_bishop_deep_draught.name",
+   "desc": "skill.undead_bishop_deep_draught.desc"
+  },
+  {
+   "id": "undead_bishop_long_shadow",
+   "army": "undead",
+   "class": "bishop",
+   "branch": 0,
+   "branch_name": "skill.undead_bishop.branch0",
+   "tier": 2,
+   "requires": [
+    "undead_bishop_deep_draught"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 2
+   },
+   "name": "skill.undead_bishop_long_shadow.name",
+   "desc": "skill.undead_bishop_long_shadow.desc"
+  },
+  {
+   "id": "undead_bishop_soul_glutton",
+   "army": "undead",
+   "class": "bishop",
+   "branch": 0,
+   "branch_name": "skill.undead_bishop.branch0",
+   "tier": 3,
+   "requires": [
+    "undead_bishop_long_shadow"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_power": 5,
+    "ability_cost": 1
+   },
+   "name": "skill.undead_bishop_soul_glutton.name",
+   "desc": "skill.undead_bishop_soul_glutton.desc"
+  },
+  {
+   "id": "undead_bishop_withering_touch",
+   "army": "undead",
+   "class": "bishop",
+   "branch": 1,
+   "branch_name": "skill.undead_bishop.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "hit_curse": 2
+   },
+   "name": "skill.undead_bishop_withering_touch.name",
+   "desc": "skill.undead_bishop_withering_touch.desc"
+  },
+  {
+   "id": "undead_bishop_bone_charm",
+   "army": "undead",
+   "class": "bishop",
+   "branch": 1,
+   "branch_name": "skill.undead_bishop.branch1",
+   "tier": 2,
+   "requires": [
+    "undead_bishop_withering_touch"
+   ],
+   "xp": 250,
+   "mods": {
+    "shield": 5
+   },
+   "name": "skill.undead_bishop_bone_charm.name",
+   "desc": "skill.undead_bishop_bone_charm.desc"
+  },
+  {
+   "id": "undead_bishop_black_litany",
+   "army": "undead",
+   "class": "bishop",
+   "branch": 1,
+   "branch_name": "skill.undead_bishop.branch1",
+   "tier": 3,
+   "requires": [
+    "undead_bishop_bone_charm"
+   ],
+   "xp": 500,
+   "mods": {
+    "hit_silence": 2,
+    "ability_turns": 1
+   },
+   "name": "skill.undead_bishop_black_litany.name",
+   "desc": "skill.undead_bishop_black_litany.desc"
+  },
+  {
+   "id": "undead_rook_rusted_links",
+   "army": "undead",
+   "class": "rook",
+   "branch": 0,
+   "branch_name": "skill.undead_rook.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.undead_rook_rusted_links.name",
+   "desc": "skill.undead_rook_rusted_links.desc"
+  },
+  {
+   "id": "undead_rook_long_chain",
+   "army": "undead",
+   "class": "rook",
+   "branch": 0,
+   "branch_name": "skill.undead_rook.branch0",
+   "tier": 2,
+   "requires": [
+    "undead_rook_rusted_links"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 2
+   },
+   "name": "skill.undead_rook_long_chain.name",
+   "desc": "skill.undead_rook_long_chain.desc"
+  },
+  {
+   "id": "undead_rook_iron_shackles",
+   "army": "undead",
+   "class": "rook",
+   "branch": 0,
+   "branch_name": "skill.undead_rook.branch0",
+   "tier": 3,
+   "requires": [
+    "undead_rook_long_chain"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_turns": 1,
+    "ability_cooldown": 1
+   },
+   "name": "skill.undead_rook_iron_shackles.name",
+   "desc": "skill.undead_rook_iron_shackles.desc"
+  },
+  {
+   "id": "undead_rook_tomb_masonry",
+   "army": "undead",
+   "class": "rook",
+   "branch": 1,
+   "branch_name": "skill.undead_rook.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "hp": 5
+   },
+   "name": "skill.undead_rook_tomb_masonry.name",
+   "desc": "skill.undead_rook_tomb_masonry.desc"
+  },
+  {
+   "id": "undead_rook_crushing_blow",
+   "army": "undead",
+   "class": "rook",
+   "branch": 1,
+   "branch_name": "skill.undead_rook.branch1",
+   "tier": 2,
+   "requires": [
+    "undead_rook_tomb_masonry"
+   ],
+   "xp": 250,
+   "mods": {
+    "hit_root": 1
+   },
+   "name": "skill.undead_rook_crushing_blow.name",
+   "desc": "skill.undead_rook_crushing_blow.desc"
+  },
+  {
+   "id": "undead_rook_gravestone_wall",
+   "army": "undead",
+   "class": "rook",
+   "branch": 1,
+   "branch_name": "skill.undead_rook.branch1",
+   "tier": 3,
+   "requires": [
+    "undead_rook_crushing_blow"
+   ],
+   "xp": 500,
+   "mods": {
+    "armor": 5,
+    "hazard_res": 5
+   },
+   "name": "skill.undead_rook_gravestone_wall.name",
+   "desc": "skill.undead_rook_gravestone_wall.desc"
+  },
+  {
+   "id": "undead_queen_virulence",
+   "army": "undead",
+   "class": "queen",
+   "branch": 0,
+   "branch_name": "skill.undead_queen.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "ability_power": 5
+   },
+   "name": "skill.undead_queen_virulence.name",
+   "desc": "skill.undead_queen_virulence.desc"
+  },
+  {
+   "id": "undead_queen_drifting_spores",
+   "army": "undead",
+   "class": "queen",
+   "branch": 0,
+   "branch_name": "skill.undead_queen.branch0",
+   "tier": 2,
+   "requires": [
+    "undead_queen_virulence"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_range": 2
+   },
+   "name": "skill.undead_queen_drifting_spores.name",
+   "desc": "skill.undead_queen_drifting_spores.desc"
+  },
+  {
+   "id": "undead_queen_pandemic",
+   "army": "undead",
+   "class": "queen",
+   "branch": 0,
+   "branch_name": "skill.undead_queen.branch0",
+   "tier": 3,
+   "requires": [
+    "undead_queen_drifting_spores"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_turns": 1,
+    "ability_cost": 1
+   },
+   "name": "skill.undead_queen_pandemic.name",
+   "desc": "skill.undead_queen_pandemic.desc"
+  },
+  {
+   "id": "undead_queen_blood_pact",
+   "army": "undead",
+   "class": "queen",
+   "branch": 1,
+   "branch_name": "skill.undead_queen.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "lifesteal": 10
+   },
+   "name": "skill.undead_queen_blood_pact.name",
+   "desc": "skill.undead_queen_blood_pact.desc"
+  },
+  {
+   "id": "undead_queen_dark_mantle",
+   "army": "undead",
+   "class": "queen",
+   "branch": 1,
+   "branch_name": "skill.undead_queen.branch1",
+   "tier": 2,
+   "requires": [
+    "undead_queen_blood_pact"
+   ],
+   "xp": 250,
+   "mods": {
+    "kill_shield": 15
+   },
+   "name": "skill.undead_queen_dark_mantle.name",
+   "desc": "skill.undead_queen_dark_mantle.desc"
+  },
+  {
+   "id": "undead_queen_queen_of_ruin",
+   "army": "undead",
+   "class": "queen",
+   "branch": 1,
+   "branch_name": "skill.undead_queen.branch1",
+   "tier": 3,
+   "requires": [
+    "undead_queen_dark_mantle"
+   ],
+   "xp": 500,
+   "mods": {
+    "vs_heavy": 10
+   },
+   "name": "skill.undead_queen_queen_of_ruin.name",
+   "desc": "skill.undead_queen_queen_of_ruin.desc"
+  },
+  {
+   "id": "undead_king_soul_cache",
+   "army": "undead",
+   "class": "king",
+   "branch": 0,
+   "branch_name": "skill.undead_king.branch0",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "start_mana": 1
+   },
+   "name": "skill.undead_king_soul_cache.name",
+   "desc": "skill.undead_king_soul_cache.desc"
+  },
+  {
+   "id": "undead_king_swift_burial",
+   "army": "undead",
+   "class": "king",
+   "branch": 0,
+   "branch_name": "skill.undead_king.branch0",
+   "tier": 2,
+   "requires": [
+    "undead_king_soul_cache"
+   ],
+   "xp": 250,
+   "mods": {
+    "ability_cooldown": 1
+   },
+   "name": "skill.undead_king_swift_burial.name",
+   "desc": "skill.undead_king_swift_burial.desc"
+  },
+  {
+   "id": "undead_king_master_of_graves",
+   "army": "undead",
+   "class": "king",
+   "branch": 0,
+   "branch_name": "skill.undead_king.branch0",
+   "tier": 3,
+   "requires": [
+    "undead_king_swift_burial"
+   ],
+   "xp": 500,
+   "mods": {
+    "ability_cost": 1,
+    "ult_cost": 1
+   },
+   "name": "skill.undead_king_master_of_graves.name",
+   "desc": "skill.undead_king_master_of_graves.desc"
+  },
+  {
+   "id": "undead_king_death_plate",
+   "army": "undead",
+   "class": "king",
+   "branch": 1,
+   "branch_name": "skill.undead_king.branch1",
+   "tier": 1,
+   "requires": [],
+   "xp": 100,
+   "mods": {
+    "hp": 10
+   },
+   "name": "skill.undead_king_death_plate.name",
+   "desc": "skill.undead_king_death_plate.desc"
+  },
+  {
+   "id": "undead_king_hungering_sword",
+   "army": "undead",
+   "class": "king",
+   "branch": 1,
+   "branch_name": "skill.undead_king.branch1",
+   "tier": 2,
+   "requires": [
+    "undead_king_death_plate"
+   ],
+   "xp": 250,
+   "mods": {
+    "lifesteal": 10
+   },
+   "name": "skill.undead_king_hungering_sword.name",
+   "desc": "skill.undead_king_hungering_sword.desc"
+  },
+  {
+   "id": "undead_king_lord_of_ruin",
+   "army": "undead",
+   "class": "king",
+   "branch": 1,
+   "branch_name": "skill.undead_king.branch1",
+   "tier": 3,
+   "requires": [
+    "undead_king_hungering_sword"
+   ],
+   "xp": 500,
+   "mods": {
+    "armor": 5,
+    "ult_power": 10
+   },
+   "name": "skill.undead_king_lord_of_ruin.name",
+   "desc": "skill.undead_king_lord_of_ruin.desc"
+  }
+ ]
+}

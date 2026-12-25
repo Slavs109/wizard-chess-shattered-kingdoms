@@ -1,0 +1,213 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "stone",
+   "type": "material",
+   "gold": 0,
+   "free": true,
+   "name": "cosmetic.stone.name"
+  },
+  {
+   "id": "crystal",
+   "type": "material",
+   "gold": 400,
+   "needs": "legion_05",
+   "name": "cosmetic.crystal.name"
+  },
+  {
+   "id": "metal",
+   "type": "material",
+   "gold": 400,
+   "needs": "undead_05",
+   "name": "cosmetic.metal.name"
+  },
+  {
+   "id": "magic",
+   "type": "material",
+   "gold": 900,
+   "needs": "legion_10",
+   "name": "cosmetic.magic.name"
+  },
+  {
+   "id": "weapon_plain",
+   "type": "weapon_style",
+   "gold": 0,
+   "free": true,
+   "color": "#c9ccd2",
+   "glow": 0,
+   "name": "cosmetic.weapon_plain.name"
+  },
+  {
+   "id": "weapon_gilded",
+   "type": "weapon_style",
+   "gold": 150,
+   "color": "#e6b44c",
+   "glow": 0,
+   "name": "cosmetic.weapon_gilded.name"
+  },
+  {
+   "id": "weapon_runed",
+   "type": "weapon_style",
+   "gold": 250,
+   "color": "#8fb7ff",
+   "glow": 0.5,
+   "name": "cosmetic.weapon_runed.name"
+  },
+  {
+   "id": "weapon_ember",
+   "type": "weapon_style",
+   "gold": 350,
+   "color": "#ff7a33",
+   "glow": 0.8,
+   "needs": "undead_08",
+   "name": "cosmetic.weapon_ember.name"
+  },
+  {
+   "id": "weapon_frost",
+   "type": "weapon_style",
+   "gold": 350,
+   "color": "#9fe8ff",
+   "glow": 0.7,
+   "needs": "legion_14",
+   "name": "cosmetic.weapon_frost.name"
+  },
+  {
+   "id": "trim_gold",
+   "type": "armor_trim",
+   "gold": 0,
+   "free": true,
+   "color": "#d9a441",
+   "name": "cosmetic.trim_gold.name"
+  },
+  {
+   "id": "trim_silver",
+   "type": "armor_trim",
+   "gold": 120,
+   "color": "#cfd6e0",
+   "name": "cosmetic.trim_silver.name"
+  },
+  {
+   "id": "trim_bronze",
+   "type": "armor_trim",
+   "gold": 120,
+   "color": "#a9713a",
+   "name": "cosmetic.trim_bronze.name"
+  },
+  {
+   "id": "trim_crimson",
+   "type": "armor_trim",
+   "gold": 200,
+   "color": "#a8232f",
+   "name": "cosmetic.trim_crimson.name"
+  },
+  {
+   "id": "trim_verdant",
+   "type": "armor_trim",
+   "gold": 200,
+   "color": "#2f8f5b",
+   "name": "cosmetic.trim_verdant.name"
+  },
+  {
+   "id": "trim_midnight",
+   "type": "armor_trim",
+   "gold": 300,
+   "color": "#2b3570",
+   "name": "cosmetic.trim_midnight.name"
+  },
+  {
+   "id": "effect_dawn",
+   "type": "effect",
+   "gold": 0,
+   "free": true,
+   "army": "legion",
+   "color": "#ffd27a",
+   "name": "cosmetic.effect_dawn.name"
+  },
+  {
+   "id": "effect_ghost",
+   "type": "effect",
+   "gold": 0,
+   "free": true,
+   "army": "undead",
+   "color": "#63f0c0",
+   "name": "cosmetic.effect_ghost.name"
+  },
+  {
+   "id": "effect_azure",
+   "type": "effect",
+   "gold": 150,
+   "color": "#4aa8ff",
+   "name": "cosmetic.effect_azure.name"
+  },
+  {
+   "id": "effect_violet",
+   "type": "effect",
+   "gold": 150,
+   "color": "#a765ff",
+   "name": "cosmetic.effect_violet.name"
+  },
+  {
+   "id": "effect_crimson",
+   "type": "effect",
+   "gold": 200,
+   "color": "#ff4a4a",
+   "name": "cosmetic.effect_crimson.name"
+  },
+  {
+   "id": "effect_rose",
+   "type": "effect",
+   "gold": 200,
+   "color": "#ff8fc4",
+   "name": "cosmetic.effect_rose.name"
+  },
+  {
+   "id": "effect_white",
+   "type": "effect",
+   "gold": 300,
+   "color": "#f2f6ff",
+   "needs": "legion_15",
+   "name": "cosmetic.effect_white.name"
+  },
+  {
+   "id": "marble",
+   "type": "board",
+   "gold": 0,
+   "free": true,
+   "name": "cosmetic.marble.name"
+  },
+  {
+   "id": "wood",
+   "type": "board",
+   "gold": 100,
+   "name": "cosmetic.wood.name"
+  },
+  {
+   "id": "sandstone",
+   "type": "board",
+   "gold": 150,
+   "name": "cosmetic.sandstone.name"
+  },
+  {
+   "id": "obsidian_gold",
+   "type": "board",
+   "gold": 250,
+   "name": "cosmetic.obsidian_gold.name"
+  },
+  {
+   "id": "runes",
+   "type": "board",
+   "gold": 300,
+   "needs": "undead_10",
+   "name": "cosmetic.runes.name"
+  },
+  {
+   "id": "board_crystal",
+   "type": "board",
+   "gold": 400,
+   "needs": "undead_15",
+   "asset": "crystal",
+   "name": "cosmetic.board_crystal.name"
+  }
+ ]
+}

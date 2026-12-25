@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "hazards": [
+  {
+   "id": "falling_masonry",
+   "arena": "royal",
+   "on": [
+    "pulse"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 15
+    }
+   ],
+   "default": [
+    34,
+    37,
+    26,
+    29
+   ],
+   "period": 3,
+   "name": "hazard.falling_masonry.name",
+   "desc": "hazard.falling_masonry.desc"
+  },
+  {
+   "id": "grave_mist",
+   "arena": "crypt",
+   "on": [
+    "turn"
+   ],
+   "effects": [
+    {
+     "op": "status",
+     "status": "poison",
+     "turns": 1
+    },
+    {
+     "op": "status",
+     "status": "weaken",
+     "turns": 1
+    }
+   ],
+   "default": [
+    33,
+    38,
+    25,
+    30
+   ],
+   "name": "hazard.grave_mist.name",
+   "desc": "hazard.grave_mist.desc"
+  },
+  {
+   "id": "strangling_vines",
+   "arena": "forest",
+   "on": [
+    "enter"
+   ],
+   "effects": [
+    {
+     "op": "status",
+     "status": "root",
+     "turns": 1
+    }
+   ],
+   "default": [
+    32,
+    35,
+    28,
+    31
+   ],
+   "name": "hazard.strangling_vines.name",
+   "desc": "hazard.strangling_vines.desc"
+  },
+  {
+   "id": "lava",
+   "arena": "volcano",
+   "on": [
+    "enter",
+    "turn"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "status",
+     "status": "burn",
+     "turns": 1
+    }
+   ],
+   "default": [
+    24,
+    39
+   ],
+   "spread": {
+    "period": 4,
+    "turns": 2
+   },
+   "name": "hazard.lava.name",
+   "desc": "hazard.lava.desc"
+  },
+  {
+   "id": "ancient_rune",
+   "arena": "temple",
+   "on": [
+    "enter"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "status",
+     "status": "silence",
+     "turns": 2
+    }
+   ],
+   "default": [
+    34,
+    36,
+    27,
+    29
+   ],
+   "once": true,
+   "name": "hazard.ancient_rune.name",
+   "desc": "hazard.ancient_rune.desc"
+  },
+  {
+   "id": "black_ice",
+   "arena": "citadel",
+   "on": [
+    "slide"
+   ],
+   "effects": [],
+   "default": [
+    33,
+    36,
+    27,
+    30
+   ],
+   "name": "hazard.black_ice.name",
+   "desc": "hazard.black_ice.desc"
+  },
+  {
+   "id": "rubble",
+   "arena": "",
+   "on": [
+    "wall"
+   ],
+   "effects": [],
+   "default": [],
+   "name": "hazard.rubble.name",
+   "desc": "hazard.rubble.desc"
+  },
+  {
+   "id": "spike_trap",
+   "arena": "",
+   "on": [
+    "pulse"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 20
+    }
+   ],
+   "default": [],
+   "period": 2,
+   "name": "hazard.spike_trap.name",
+   "desc": "hazard.spike_trap.desc"
+  },
+  {
+   "id": "sanctuary",
+   "arena": "",
+   "on": [
+    "turn"
+   ],
+   "effects": [
+    {
+     "op": "heal",
+     "amount": 10
+    }
+   ],
+   "default": [],
+   "name": "hazard.sanctuary.name",
+   "desc": "hazard.sanctuary.desc"
+  },
+  {
+   "id": "mana_well",
+   "arena": "",
+   "on": [
+    "turn"
+   ],
+   "effects": [
+    {
+     "op": "mana",
+     "amount": 1
+    }
+   ],
+   "default": [],
+   "name": "hazard.mana_well.name",
+   "desc": "hazard.mana_well.desc"
+  }
+ ]
+}

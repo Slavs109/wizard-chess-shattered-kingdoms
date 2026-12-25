@@ -1,0 +1,3431 @@
+{
+ "version": 1,
+ "campaigns": [
+  {
+   "army": "legion",
+   "name": "campaign.legion.name",
+   "desc": "campaign.legion.desc",
+   "chapters": [
+    "chapter.legion.1",
+    "chapter.legion.2",
+    "chapter.legion.3"
+   ]
+  },
+  {
+   "army": "undead",
+   "name": "campaign.undead.name",
+   "desc": "campaign.undead.desc",
+   "chapters": [
+    "chapter.undead.1",
+    "chapter.undead.2",
+    "chapter.undead.3"
+   ]
+  }
+ ],
+ "epilogue": {
+  "name": "campaign.epilogue",
+  "text": "campaign.epilogue_text"
+ },
+ "levels": [
+  {
+   "id": "legion_01",
+   "army": "legion",
+   "index": 1,
+   "chapter": 1,
+   "name": "level.legion_01.name",
+   "intro": "level.legion_01.intro",
+   "outro": "level.legion_01.outro",
+   "map": [0.1,0.9],
+   "arena": "royal",
+   "fantasy": false,
+   "config": {
+    "fen": "4k3/3p1p2/8/8/8/8/3PPP2/R2QK2R w KQ - 0 1",
+    "victory": {
+     "type": "checkmate"
+    }
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.checkmate"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 12,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 0,
+     "text": "objective.lossless"
+    }
+   ],
+   "hidden": {
+    "type": "castle",
+    "text": "objective.castle"
+   },
+   "rewards": {
+    "gold": 80,
+    "xp": 100,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "royal",
+    "camera": {
+     "from": [-4.5,2.6,6.5],
+     "look": [0.5,1,0],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 52,
+      "pose": "idle",
+      "yaw": -20
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 43,
+      "pose": "idle",
+      "yaw": 15
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 4,
+      "pose": "hit",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 21,
+      "pose": "attack",
+      "yaw": -20
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 18,
+      "pose": "walk",
+      "yaw": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_02",
+   "army": "legion",
+   "index": 2,
+   "chapter": 1,
+   "name": "level.legion_02.name",
+   "intro": "level.legion_02.intro",
+   "outro": "level.legion_02.outro",
+   "map": [0.21,0.8],
+   "arena": "royal",
+   "fantasy": false,
+   "config": {
+    "fen": "3r2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+    "victory": {
+     "type": "checkmate",
+     "limit": 5
+    }
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.checkmate_limit",
+    "n": 5
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 2,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "rook",
+    "text": "objective.finish_rook"
+   },
+   "rewards": {
+    "gold": 80,
+    "xp": 100,
+    "item": "padded_mail"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "royal",
+    "camera": {
+     "from": [5.5,3.2,4],
+     "look": [0,0.8,-2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 4,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 60,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 6,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 3,
+      "pose": "attack",
+      "yaw": -80
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 13,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 14,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 15,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_03",
+   "army": "legion",
+   "index": 3,
+   "chapter": 1,
+   "name": "level.legion_03.name",
+   "intro": "level.legion_03.intro",
+   "outro": "level.legion_03.outro",
+   "map": [0.11,0.68],
+   "arena": "royal",
+   "fantasy": true,
+   "config": {
+    "arena": "royal",
+    "board": [-4,0,-3,0,-5,0,-2,-4,-1,-1,-1,0,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 102,
+    "victory": {
+     "1": {
+      "type": "survive",
+      "turns": 8
+     },
+     "-1": {
+      "type": "king"
+     }
+    }
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.survive",
+    "n": 8
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "keep",
+     "kind": "queen",
+     "text": "objective.keep_queen"
+    },
+    {
+     "type": "losses",
+     "n": 4,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "abilities",
+    "n": 4,
+    "text": "objective.abilities"
+   },
+   "rewards": {
+    "gold": 100,
+    "xp": 120,
+    "item": "mana_shard"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "royal",
+    "camera": {
+     "from": [0,3.4,8.5],
+     "look": [0,0.8,-1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 59,
+      "pose": "attack",
+      "yaw": 10
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 60,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 42,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 43,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 44,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 45,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "knight",
+      "square": 18,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 13,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 19,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 20,
+      "pose": "walk",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_04",
+   "army": "legion",
+   "index": 4,
+   "chapter": 1,
+   "name": "level.legion_04.name",
+   "intro": "level.legion_04.intro",
+   "outro": "level.legion_04.outro",
+   "map": [0.27,0.63],
+   "arena": "forest",
+   "fantasy": true,
+   "config": {
+    "arena": "forest",
+    "board": [-4,0,0,0,0,0,-4,0,0,-1,-1,0,0,-1,-1,0,0,0,-3,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,2,3,5,6,0,2,0],
+    "turn": 1,
+    "seed": 103,
+    "victory": {
+     "1": {
+      "type": "reach",
+      "squares": [0,1,2,3,4,5,6,7],
+      "kind": "knight"
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "turn_limit": 14,
+    "turn_limit_winner": -1,
+    "hazards": [
+     {
+      "id": "strangling_vines",
+      "squares": [26,27,37,30,20]
+     }
+    ]
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.reach_knight",
+    "n": 14
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 7,
+     "text": "objective.turns"
+    },
+    {
+     "type": "keep",
+     "kind": "knight",
+     "text": "objective.keep_knight"
+    }
+   ],
+   "hidden": {
+    "type": "visit",
+    "squares": [24,32],
+    "text": "objective.visit_shrine"
+   },
+   "rewards": {
+    "gold": 100,
+    "xp": 120,
+    "item": "ashwalker_boots"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "forest",
+    "camera": {
+     "from": [-6,2.2,3],
+     "look": [1,1,-1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 27,
+      "pose": "walk",
+      "yaw": 20
+     },
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 41,
+      "pose": "walk",
+      "yaw": 10
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 11,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 6,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_05",
+   "army": "legion",
+   "index": 5,
+   "chapter": 1,
+   "name": "level.legion_05.name",
+   "intro": "level.legion_05.intro",
+   "outro": "level.legion_05.outro",
+   "map": [0.39,0.72],
+   "arena": "forest",
+   "fantasy": true,
+   "config": {
+    "arena": "forest",
+    "board": [-4,0,0,-5,0,0,0,-4,-1,-1,0,0,0,-1,-1,-1,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 104,
+    "victory": {
+     "1": {
+      "type": "capture_special",
+      "special": "bone_colossus"
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "bone_colossus",
+      "at": 3
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.boss"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 26,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 5,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "knight",
+    "text": "objective.finish_knight"
+   },
+   "rewards": {
+    "gold": 180,
+    "xp": 200,
+    "item": "tempered_edge"
+   },
+   "boss": true,
+   "illustration": {
+    "arena": "forest",
+    "camera": {
+     "from": [5,2,5.5],
+     "look": [-0.5,1.3,-1.5],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 44,
+      "pose": "walk",
+      "yaw": -10
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 19,
+      "pose": "idle",
+      "yaw": 10
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 42,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 13,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_06",
+   "army": "legion",
+   "index": 6,
+   "chapter": 2,
+   "name": "level.legion_06.name",
+   "intro": "level.legion_06.intro",
+   "outro": "level.legion_06.outro",
+   "map": [0.42,0.54],
+   "arena": "temple",
+   "fantasy": false,
+   "config": {
+    "fen": "3r3k/6pp/7N/8/2Q5/8/5PPP/6K1 w - - 0 1",
+    "victory": {
+     "type": "checkmate",
+     "limit": 5
+    }
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.checkmate_limit",
+    "n": 5
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 2,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "knight",
+    "text": "objective.finish_knight"
+   },
+   "rewards": {
+    "gold": 110,
+    "xp": 140,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "temple",
+    "camera": {
+     "from": [-4,4.5,4.5],
+     "look": [2,0.4,-2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 60,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 34,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 23,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 7,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 3,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 14,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 15,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_07",
+   "army": "legion",
+   "index": 7,
+   "chapter": 2,
+   "name": "level.legion_07.name",
+   "intro": "level.legion_07.intro",
+   "outro": "level.legion_07.outro",
+   "map": [0.52,0.42],
+   "arena": "temple",
+   "fantasy": true,
+   "config": {
+    "arena": "temple",
+    "board": [-4,0,-3,-5,0,0,-2,-4,-1,0,-1,-1,-1,-1,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,3,0,4],
+    "turn": 1,
+    "seed": 106,
+    "victory": {
+     "1": {
+      "type": "hold",
+      "squares": [27,28,35,36],
+      "need": 2,
+      "turns": 5
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "turn_limit": 30,
+    "turn_limit_winner": -1,
+    "hazards": [
+     {
+      "id": "ancient_rune",
+      "squares": [26,29,34,37]
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.hold",
+    "need": 2,
+    "n": 5
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 12,
+     "text": "objective.turns"
+    },
+    {
+     "type": "keep",
+     "kind": "bishop",
+     "text": "objective.keep_bishop"
+    }
+   ],
+   "hidden": {
+    "type": "slayer",
+    "kind": "bishop",
+    "text": "objective.slayer_bishop"
+   },
+   "rewards": {
+    "gold": 130,
+    "xp": 160,
+    "item": "clear_mind_charm"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "temple",
+    "camera": {
+     "from": [0,5,7],
+     "look": [0,0.5,0],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 35,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 36,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 26,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 29,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "knight",
+      "square": 9,
+      "pose": "walk",
+      "yaw": 40
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 14,
+      "pose": "walk",
+      "yaw": -30
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_08",
+   "army": "legion",
+   "index": 8,
+   "chapter": 2,
+   "name": "level.legion_08.name",
+   "intro": "level.legion_08.intro",
+   "outro": "level.legion_08.outro",
+   "map": [0.4,0.31],
+   "arena": "temple",
+   "fantasy": true,
+   "config": {
+    "arena": "temple",
+    "board": [-4,0,-5,0,-3,0,0,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 107,
+    "victory": {
+     "1": {
+      "type": "capture_special",
+      "special": "banshee"
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "banshee",
+      "at": 2
+     },
+     {
+      "id": "wraith",
+      "at": 18
+     },
+     {
+      "id": "plague_bearer",
+      "at": 9
+     },
+     {
+      "id": "plague_bearer",
+      "at": 14
+     }
+    ],
+    "loadouts": {
+     "-1": {
+      "army": "undead",
+      "skills": {
+       "pawn": []
+      }
+     }
+    },
+    "hazards": [
+     {
+      "id": "ancient_rune",
+      "squares": [25,30,34,37]
+     },
+     {
+      "id": "mana_well",
+      "squares": [27,36]
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.caller"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 16,
+     "text": "objective.turns"
+    },
+    {
+     "type": "king_unhurt",
+     "text": "objective.king_unhurt"
+    }
+   ],
+   "hidden": {
+    "type": "mercy",
+    "n": 4,
+    "text": "objective.mercy"
+   },
+   "rewards": {
+    "gold": 140,
+    "xp": 170,
+    "item": "siege_maul"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "temple",
+    "camera": {
+     "from": [4.5,2.2,5],
+     "look": [-0.5,1,-2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 36,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 51,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 10,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 17,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 19,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_09",
+   "army": "legion",
+   "index": 9,
+   "chapter": 2,
+   "name": "level.legion_09.name",
+   "intro": "level.legion_09.intro",
+   "outro": "level.legion_09.outro",
+   "map": [0.6,0.27],
+   "arena": "volcano",
+   "fantasy": false,
+   "config": {
+    "fen": "3R1qk1/p3rppp/1pr1B3/3Q4/8/8/1PP2PPP/6K1 w - - 0 1",
+    "victory": {
+     "type": "checkmate",
+     "limit": 6
+    }
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.checkmate_limit",
+    "n": 6
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 3,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "losses",
+    "n": 0,
+    "text": "objective.lossless"
+   },
+   "rewards": {
+    "gold": 140,
+    "xp": 180,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "volcano",
+    "camera": {
+     "from": [-5.5,2.8,2],
+     "look": [1.5,0.8,-2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 20,
+      "pose": "attack",
+      "yaw": 30
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 27,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 3,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 6,
+      "pose": "hit",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 5,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_10",
+   "army": "legion",
+   "index": 10,
+   "chapter": 2,
+   "name": "level.legion_10.name",
+   "intro": "level.legion_10.intro",
+   "outro": "level.legion_10.outro",
+   "map": [0.76,0.36],
+   "arena": "volcano",
+   "fantasy": true,
+   "config": {
+    "arena": "volcano",
+    "board": [-4,0,0,-5,0,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 109,
+    "victory": {
+     "1": {
+      "type": "capture_special",
+      "special": "gravewarden"
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "gravewarden",
+      "at": 0
+     }
+    ],
+    "loadouts": {
+     "-1": {
+      "army": "undead",
+      "skills": {
+       "pawn": [],
+       "king": []
+      }
+     }
+    }
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.boss"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 20,
+     "text": "objective.turns"
+    },
+    {
+     "type": "keep",
+     "kind": "queen",
+     "text": "objective.keep_queen"
+    }
+   ],
+   "hidden": {
+    "type": "slayer",
+    "kind": "rook",
+    "text": "objective.slayer_rook"
+   },
+   "rewards": {
+    "gold": 240,
+    "xp": 280,
+    "item": "heart_of_the_mountain"
+   },
+   "boss": true,
+   "illustration": {
+    "arena": "volcano",
+    "camera": {
+     "from": [-4,1.8,5.5],
+     "look": [0.5,1.2,-1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 42,
+      "pose": "attack",
+      "yaw": 20
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 28,
+      "pose": "attack",
+      "yaw": 10
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 49,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 22,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_11",
+   "army": "legion",
+   "index": 11,
+   "chapter": 3,
+   "name": "level.legion_11.name",
+   "intro": "level.legion_11.intro",
+   "outro": "level.legion_11.outro",
+   "map": [0.7,0.54],
+   "arena": "crypt",
+   "fantasy": true,
+   "config": {
+    "arena": "crypt",
+    "board": [0,0,-3,-5,0,0,0,-4,-1,-1,0,0,0,0,-1,-1,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,3,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 110,
+    "victory": {
+     "1": {
+      "type": "escort",
+      "special": "royal_envoy",
+      "squares": [0,1,2,3,4,5,6,7]
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "royal_envoy",
+      "at": 51
+     }
+    ],
+    "turn_limit": 36,
+    "turn_limit_winner": -1,
+    "hazards": [
+     {
+      "id": "grave_mist",
+      "squares": [33,38,17,22]
+     },
+     {
+      "id": "sanctuary",
+      "squares": [27]
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.escort_tam"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 16,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 4,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "visit",
+    "squares": [39,31],
+    "text": "objective.visit_grave"
+   },
+   "rewards": {
+    "gold": 160,
+    "xp": 200,
+    "item": "rune_shield"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "crypt",
+    "camera": {
+     "from": [-4.5,2,4.5],
+     "look": [0.5,0.9,-1.5],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 35,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 42,
+      "pose": "idle",
+      "yaw": 20
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 45,
+      "pose": "idle",
+      "yaw": -20
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 2,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 4,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_12",
+   "army": "legion",
+   "index": 12,
+   "chapter": 3,
+   "name": "level.legion_12.name",
+   "intro": "level.legion_12.intro",
+   "outro": "level.legion_12.outro",
+   "map": [0.82,0.66],
+   "arena": "crypt",
+   "fantasy": false,
+   "config": {
+    "fen": "8/3k4/1p6/8/1PP5/3K4/8/8 w - - 0 1",
+    "victory": {
+     "type": "promote"
+    }
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.classic_promote"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 16,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "losses",
+    "n": 0,
+    "text": "objective.lossless"
+   },
+   "rewards": {
+    "gold": 160,
+    "xp": 200,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "crypt",
+    "camera": {
+     "from": [3.5,3,4.5],
+     "look": [0,0.5,-1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 26,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 35,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 11,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 6,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_13",
+   "army": "legion",
+   "index": 13,
+   "chapter": 3,
+   "name": "level.legion_13.name",
+   "intro": "level.legion_13.intro",
+   "outro": "level.legion_13.outro",
+   "map": [0.92,0.52],
+   "arena": "crypt",
+   "fantasy": true,
+   "config": {
+    "arena": "crypt",
+    "board": [-4,0,0,-5,0,0,-4,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-3,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 112,
+    "victory": {
+     "1": {
+      "type": "annihilate"
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "plague_bearer",
+      "at": 10
+     },
+     {
+      "id": "plague_bearer",
+      "at": 13
+     }
+    ],
+    "hazards": [
+     {
+      "id": "grave_mist",
+      "squares": [25,30,33,38]
+     }
+    ]
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.annihilate"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 34,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 7,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "ultimate",
+    "text": "objective.ultimate"
+   },
+   "rewards": {
+    "gold": 180,
+    "xp": 230,
+    "item": "thorn_plate"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "crypt",
+    "camera": {
+     "from": [0,3.2,7.5],
+     "look": [0,0.9,-1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 52,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 51,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 41,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 26,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 27,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 28,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 29,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 12,
+      "pose": "walk",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_14",
+   "army": "legion",
+   "index": 14,
+   "chapter": 3,
+   "name": "level.legion_14.name",
+   "intro": "level.legion_14.intro",
+   "outro": "level.legion_14.outro",
+   "map": [0.89,0.2],
+   "arena": "citadel",
+   "fantasy": true,
+   "config": {
+    "arena": "citadel",
+    "board": [0,-4,0,-5,0,0,-4,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-2,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 113,
+    "victory": {
+     "1": {
+      "type": "capture_kind",
+      "kind": "rook",
+      "count": 2
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "loadouts": {
+     "-1": {
+      "army": "undead",
+      "skills": {
+       "rook": []
+      }
+     }
+    }
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.rooks"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 16,
+     "text": "objective.turns"
+    },
+    {
+     "type": "keep",
+     "kind": "rook",
+     "text": "objective.keep_rook"
+    }
+   ],
+   "hidden": {
+    "type": "no_abilities",
+    "text": "objective.no_abilities"
+   },
+   "rewards": {
+    "gold": 200,
+    "xp": 240,
+    "item": "swift_hourglass"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "citadel",
+    "camera": {
+     "from": [-3,1.4,6],
+     "look": [0,2,-3],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 51,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 45,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 50,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 1,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 6,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 11,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "legion_15",
+   "army": "legion",
+   "index": 15,
+   "chapter": 3,
+   "name": "level.legion_15.name",
+   "intro": "level.legion_15.intro",
+   "outro": "level.legion_15.outro",
+   "map": [0.7,0.08],
+   "arena": "citadel",
+   "fantasy": true,
+   "config": {
+    "arena": "citadel",
+    "board": [-4,0,0,0,-6,-3,-2,0,-1,-1,0,-1,-1,0,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,5,6,0,2,4],
+    "turn": 1,
+    "seed": 114,
+    "victory": {
+     "1": {
+      "type": "king"
+     },
+     "-1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "lich_sovereign",
+      "at": 4
+     }
+    ]
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.boss"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 26,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 6,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "king",
+    "text": "objective.finish_king"
+   },
+   "rewards": {
+    "gold": 400,
+    "xp": 400,
+    "item": "kingsbane"
+   },
+   "boss": true,
+   "illustration": {
+    "arena": "citadel",
+    "camera": {
+     "from": [0,1.7,7],
+     "look": [0,1.4,-2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 44,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 20,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 50,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 53,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 2,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 6,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_01",
+   "army": "undead",
+   "index": 1,
+   "chapter": 1,
+   "name": "level.undead_01.name",
+   "intro": "level.undead_01.intro",
+   "outro": "level.undead_01.outro",
+   "map": [0.9,0.68],
+   "arena": "crypt",
+   "fantasy": false,
+   "config": {
+    "fen": "r3k2r/2pp4/8/8/8/8/3PP3/4K3 b kq - 0 1",
+    "victory": {
+     "type": "checkmate"
+    }
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.checkmate"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 12,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 0,
+     "text": "objective.lossless"
+    }
+   ],
+   "hidden": {
+    "type": "promote",
+    "text": "objective.promote"
+   },
+   "rewards": {
+    "gold": 80,
+    "xp": 100,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "crypt",
+    "camera": {
+     "from": [4.5,2.6,-6.5],
+     "look": [-0.5,1,0],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 19,
+      "pose": "idle",
+      "yaw": 20
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 60,
+      "pose": "hit",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 51,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_02",
+   "army": "undead",
+   "index": 2,
+   "chapter": 1,
+   "name": "level.undead_02.name",
+   "intro": "level.undead_02.intro",
+   "outro": "level.undead_02.outro",
+   "map": [0.8,0.78],
+   "arena": "crypt",
+   "fantasy": false,
+   "config": {
+    "fen": "6k1/pQ3ppp/4r3/8/7q/2P5/PP2nPPP/R4R1K b - - 0 1",
+    "victory": {
+     "type": "checkmate",
+     "limit": 5
+    }
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.checkmate_limit",
+    "n": 5
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 2,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "rook",
+    "text": "objective.finish_rook"
+   },
+   "rewards": {
+    "gold": 80,
+    "xp": 100,
+    "item": "padded_mail"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "crypt",
+    "camera": {
+     "from": [-5.5,3.2,-4],
+     "look": [1.5,0.8,2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 39,
+      "pose": "attack",
+      "yaw": -20
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 20,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "knight",
+      "square": 52,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 63,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 54,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 55,
+      "pose": "hit",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 61,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_03",
+   "army": "undead",
+   "index": 3,
+   "chapter": 1,
+   "name": "level.undead_03.name",
+   "intro": "level.undead_03.intro",
+   "outro": "level.undead_03.outro",
+   "map": [0.71,0.66],
+   "arena": "crypt",
+   "fantasy": true,
+   "config": {
+    "arena": "crypt",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1,0,4,0,3,5,0,3,0,4],
+    "turn": -1,
+    "seed": 117,
+    "victory": {
+     "-1": {
+      "type": "survive",
+      "turns": 8
+     },
+     "1": {
+      "type": "king"
+     }
+    }
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.survive",
+    "n": 8
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "keep",
+     "kind": "queen",
+     "text": "objective.keep_queen"
+    },
+    {
+     "type": "losses",
+     "n": 4,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "abilities",
+    "n": 4,
+    "text": "objective.abilities"
+   },
+   "rewards": {
+    "gold": 100,
+    "xp": 120,
+    "item": "mana_shard"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "crypt",
+    "camera": {
+     "from": [0,3.4,-8.5],
+     "look": [0,0.8,1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 3,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 4,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 18,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 19,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 20,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 21,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 42,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 45,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 43,
+      "pose": "walk",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_04",
+   "army": "undead",
+   "index": 4,
+   "chapter": 1,
+   "name": "level.undead_04.name",
+   "intro": "level.undead_04.intro",
+   "outro": "level.undead_04.outro",
+   "map": [0.55,0.7],
+   "arena": "forest",
+   "fantasy": true,
+   "config": {
+    "arena": "forest",
+    "board": [0,-2,-3,-5,-6,0,-2,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,3,0,0,0,1,1,0,0,1,1,0,0,4,0,0,0,0,4,0],
+    "turn": -1,
+    "seed": 118,
+    "victory": {
+     "-1": {
+      "type": "reach",
+      "squares": [56,57,58,59,60,61,62,63]
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "turn_limit": 14,
+    "turn_limit_winner": 1,
+    "hazards": [
+     {
+      "id": "strangling_vines",
+      "squares": [34,35,29,38,44]
+     }
+    ]
+   },
+   "difficulty": 0,
+   "goal": {
+    "text": "goal.reach_any",
+    "n": 14
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 6,
+     "text": "objective.turns"
+    },
+    {
+     "type": "mercy",
+     "n": 2,
+     "text": "objective.mercy"
+    }
+   ],
+   "hidden": {
+    "type": "visit",
+    "squares": [31,39],
+    "text": "objective.visit_shrine"
+   },
+   "rewards": {
+    "gold": 100,
+    "xp": 120,
+    "item": "ashwalker_boots"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "forest",
+    "camera": {
+     "from": [6,2.2,-3],
+     "look": [-1,1,1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 35,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 26,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 20,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 51,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 52,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 46,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_05",
+   "army": "undead",
+   "index": 5,
+   "chapter": 1,
+   "name": "level.undead_05.name",
+   "intro": "level.undead_05.intro",
+   "outro": "level.undead_05.outro",
+   "map": [0.44,0.6],
+   "arena": "forest",
+   "fantasy": true,
+   "config": {
+    "arena": "forest",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,1,1,1,0,1,1,1,4,0,0,5,0,0,2,4],
+    "turn": -1,
+    "seed": 119,
+    "victory": {
+     "-1": {
+      "type": "capture_special",
+      "special": "griffon_marshal"
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "griffon_marshal",
+      "at": 62
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.boss"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 18,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 5,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "pawn",
+    "text": "objective.finish_pawn"
+   },
+   "rewards": {
+    "gold": 180,
+    "xp": 200,
+    "item": "tempered_edge"
+   },
+   "boss": true,
+   "illustration": {
+    "arena": "forest",
+    "camera": {
+     "from": [-5,2,-5.5],
+     "look": [0.5,1.2,1.5],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 43,
+      "pose": "attack",
+      "yaw": 10
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 20,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 18,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 21,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_06",
+   "army": "undead",
+   "index": 6,
+   "chapter": 2,
+   "name": "level.undead_06.name",
+   "intro": "level.undead_06.intro",
+   "outro": "level.undead_06.outro",
+   "map": [0.6,0.5],
+   "arena": "volcano",
+   "fantasy": true,
+   "config": {
+    "arena": "volcano",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,4,2,3,0,4,0,0],
+    "turn": -1,
+    "seed": 120,
+    "victory": {
+     "-1": {
+      "type": "annihilate"
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "hazards": [
+     {
+      "id": "lava",
+      "squares": [24,39]
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.annihilate"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 26,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 6,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "visit",
+    "squares": [60],
+    "text": "objective.visit_anvil"
+   },
+   "rewards": {
+    "gold": 130,
+    "xp": 160,
+    "item": "venom_fang"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "volcano",
+    "camera": {
+     "from": [0,3.6,-7.5],
+     "look": [0,0.8,1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 11,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 20,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 41,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 42,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 43,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 44,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 45,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 59,
+      "pose": "walk",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_07",
+   "army": "undead",
+   "index": 7,
+   "chapter": 2,
+   "name": "level.undead_07.name",
+   "intro": "level.undead_07.intro",
+   "outro": "level.undead_07.outro",
+   "map": [0.76,0.44],
+   "arena": "volcano",
+   "fantasy": false,
+   "config": {
+    "fen": "2r3k1/p4ppp/1p3n2/8/8/2P2N2/PP3PPP/3QR1K1 b - - 0 1",
+    "victory": {
+     "type": "survive",
+     "turns": 14
+    }
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.classic_survive",
+    "n": 14
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    },
+    {
+     "type": "kill",
+     "n": 3,
+     "text": "objective.kill_any"
+    }
+   ],
+   "hidden": {
+    "type": "king_still",
+    "text": "objective.king_still"
+   },
+   "rewards": {
+    "gold": 130,
+    "xp": 160,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "volcano",
+    "camera": {
+     "from": [-4,3.5,-4.5],
+     "look": [1,0.6,1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 10,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 6,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 51,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 62,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 60,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_08",
+   "army": "undead",
+   "index": 8,
+   "chapter": 2,
+   "name": "level.undead_08.name",
+   "intro": "level.undead_08.intro",
+   "outro": "level.undead_08.outro",
+   "map": [0.8,0.28],
+   "arena": "volcano",
+   "fantasy": true,
+   "config": {
+    "arena": "volcano",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-3,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,3,5,0,0,0,4],
+    "turn": -1,
+    "seed": 122,
+    "victory": {
+     "-1": {
+      "type": "escort",
+      "special": "soul_reliquary",
+      "squares": [56,57,58,59,60,61,62,63]
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "soul_reliquary",
+      "at": 12
+     }
+    ],
+    "turn_limit": 36,
+    "turn_limit_winner": 1,
+    "hazards": [
+     {
+      "id": "lava",
+      "squares": [33,30]
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.escort_nobody"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 16,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 4,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "kill",
+    "kind": "knight",
+    "text": "objective.kill_knight"
+   },
+   "rewards": {
+    "gold": 150,
+    "xp": 180,
+    "item": "rune_shield"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "volcano",
+    "camera": {
+     "from": [4.5,2,-4.5],
+     "look": [-0.5,0.9,1.5],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 27,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 21,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 18,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 50,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 60,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_09",
+   "army": "undead",
+   "index": 9,
+   "chapter": 2,
+   "name": "level.undead_09.name",
+   "intro": "level.undead_09.intro",
+   "outro": "level.undead_09.outro",
+   "map": [0.62,0.3],
+   "arena": "temple",
+   "fantasy": false,
+   "config": {
+    "fen": "2kr3r/pppb1pp1/3q3p/4N3/4Q3/2P5/PP3PPP/RNB1KB1R b KQ - 0 1",
+    "victory": {
+     "type": "checkmate",
+     "limit": 6
+    }
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.checkmate_limit",
+    "n": 6
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 3,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "finish",
+    "kind": "bishop",
+    "text": "objective.finish_bishop"
+   },
+   "rewards": {
+    "gold": 140,
+    "xp": 180,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "temple",
+    "camera": {
+     "from": [4,4.5,-4.5],
+     "look": [-1,0.4,2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 19,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 11,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 3,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 60,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 36,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "knight",
+      "square": 28,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_10",
+   "army": "undead",
+   "index": 10,
+   "chapter": 2,
+   "name": "level.undead_10.name",
+   "intro": "level.undead_10.intro",
+   "outro": "level.undead_10.outro",
+   "map": [0.45,0.4],
+   "arena": "temple",
+   "fantasy": true,
+   "config": {
+    "arena": "temple",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,1,1,0,0,1,1,1,4,0,3,0,0,0,2,0],
+    "turn": -1,
+    "seed": 124,
+    "victory": {
+     "-1": {
+      "type": "capture_special",
+      "special": "iron_castellan"
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "iron_castellan",
+      "at": 56
+     }
+    ],
+    "hazards": [
+     {
+      "id": "ancient_rune",
+      "squares": [26,29,34,37]
+     }
+    ]
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.boss"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 24,
+     "text": "objective.turns"
+    },
+    {
+     "type": "keep",
+     "kind": "queen",
+     "text": "objective.keep_queen"
+    }
+   ],
+   "hidden": {
+    "type": "slayer",
+    "kind": "rook",
+    "text": "objective.slayer_rook"
+   },
+   "rewards": {
+    "gold": 240,
+    "xp": 280,
+    "item": "heart_of_the_mountain"
+   },
+   "boss": true,
+   "illustration": {
+    "arena": "temple",
+    "camera": {
+     "from": [4,1.8,-5.5],
+     "look": [-0.5,1.2,1],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 35,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 18,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 21,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_11",
+   "army": "undead",
+   "index": 11,
+   "chapter": 3,
+   "name": "level.undead_11.name",
+   "intro": "level.undead_11.intro",
+   "outro": "level.undead_11.outro",
+   "map": [0.27,0.62],
+   "arena": "royal",
+   "fantasy": true,
+   "config": {
+    "arena": "royal",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,2,3,0,0,3,2,4],
+    "turn": -1,
+    "seed": 125,
+    "victory": {
+     "-1": {
+      "type": "capture_kind",
+      "kind": "bishop",
+      "count": 2
+     },
+     "1": {
+      "type": "king"
+     }
+    }
+   },
+   "difficulty": 1,
+   "goal": {
+    "text": "goal.bishops"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 22,
+     "text": "objective.turns"
+    },
+    {
+     "type": "king_unhurt",
+     "text": "objective.king_unhurt"
+    }
+   ],
+   "hidden": {
+    "type": "mercy",
+    "n": 4,
+    "text": "objective.mercy"
+   },
+   "rewards": {
+    "gold": 160,
+    "xp": 200,
+    "item": "soul_reaver"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "royal",
+    "camera": {
+     "from": [-4.5,2.2,-5],
+     "look": [0.5,1,2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 19,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 18,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 20,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 58,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "bishop",
+      "square": 61,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 56,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_12",
+   "army": "undead",
+   "index": 12,
+   "chapter": 3,
+   "name": "level.undead_12.name",
+   "intro": "level.undead_12.intro",
+   "outro": "level.undead_12.outro",
+   "map": [0.15,0.78],
+   "arena": "royal",
+   "fantasy": false,
+   "config": {
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 1",
+    "victory": {
+     "type": "checkmate"
+    }
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.checkmate"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 40,
+     "text": "objective.turns"
+    },
+    {
+     "type": "no_undo",
+     "text": "objective.no_undo"
+    }
+   ],
+   "hidden": {
+    "type": "keep",
+    "kind": "queen",
+    "text": "objective.keep_queen"
+   },
+   "rewards": {
+    "gold": 180,
+    "xp": 220,
+    "item": ""
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "royal",
+    "camera": {
+     "from": [3.5,2.8,-4.5],
+     "look": [0,0.8,1.5],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 52,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 11,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "king",
+      "square": 4,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 62,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 27,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_13",
+   "army": "undead",
+   "index": 13,
+   "chapter": 3,
+   "name": "level.undead_13.name",
+   "intro": "level.undead_13.intro",
+   "outro": "level.undead_13.outro",
+   "map": [0.09,0.58],
+   "arena": "royal",
+   "fantasy": true,
+   "config": {
+    "arena": "royal",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,4,0,3,5,0,3,2,4],
+    "turn": -1,
+    "seed": 127,
+    "victory": {
+     "-1": {
+      "type": "hold",
+      "squares": [27,28,35,36],
+      "need": 2,
+      "turns": 6
+     },
+     "1": {
+      "type": "annihilate"
+     }
+    },
+    "specials": [
+     {
+      "id": "pike_captain",
+      "at": 51
+     },
+     {
+      "id": "pike_captain",
+      "at": 52
+     }
+    ],
+    "turn_limit": 30,
+    "turn_limit_winner": 1
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.hold",
+    "need": 2,
+    "n": 6
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 14,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 4,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "visit",
+    "squares": [59,60],
+    "text": "objective.visit_throne"
+   },
+   "rewards": {
+    "gold": 190,
+    "xp": 240,
+    "item": "swift_hourglass"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "royal",
+    "camera": {
+     "from": [0,5,-7],
+     "look": [0,0.5,0],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 27,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "bishop",
+      "square": 28,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 34,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 37,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "queen",
+      "square": 12,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 49,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 54,
+      "pose": "walk",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_14",
+   "army": "undead",
+   "index": 14,
+   "chapter": 3,
+   "name": "level.undead_14.name",
+   "intro": "level.undead_14.intro",
+   "outro": "level.undead_14.outro",
+   "map": [0.3,0.18],
+   "arena": "citadel",
+   "fantasy": true,
+   "config": {
+    "arena": "citadel",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,1,1,1,0,0,1,1,1,0,0,3,4,0,3,0,0],
+    "turn": -1,
+    "seed": 128,
+    "victory": {
+     "-1": {
+      "type": "capture_special",
+      "special": "frost_sentinel"
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "frost_sentinel",
+      "at": 59
+     },
+     {
+      "id": "battle_cleric",
+      "at": 61
+     }
+    ]
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.keeper"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 22,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 5,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "ultimate",
+    "text": "objective.ultimate"
+   },
+   "rewards": {
+    "gold": 210,
+    "xp": 250,
+    "item": "dragonscale"
+   },
+   "boss": false,
+   "illustration": {
+    "arena": "citadel",
+    "camera": {
+     "from": [3,1.4,-6],
+     "look": [0,1.8,3],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "undead",
+      "class": "knight",
+      "square": 26,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 20,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 19,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 59,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 50,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "pawn",
+      "square": 52,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "undead_15",
+   "army": "undead",
+   "index": 15,
+   "chapter": 3,
+   "name": "level.undead_15.name",
+   "intro": "level.undead_15.intro",
+   "outro": "level.undead_15.outro",
+   "map": [0.56,0.08],
+   "arena": "citadel",
+   "fantasy": true,
+   "config": {
+    "arena": "citadel",
+    "board": [-4,-2,-3,-5,-6,0,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,0,6,3,2,0],
+    "turn": -1,
+    "seed": 129,
+    "victory": {
+     "-1": {
+      "type": "king"
+     },
+     "1": {
+      "type": "king"
+     }
+    },
+    "specials": [
+     {
+      "id": "sun_sovereign",
+      "at": 60
+     }
+    ]
+   },
+   "difficulty": 2,
+   "goal": {
+    "text": "goal.boss"
+   },
+   "stars": [
+    {
+     "type": "win",
+     "text": "objective.win"
+    },
+    {
+     "type": "turns",
+     "n": 26,
+     "text": "objective.turns"
+    },
+    {
+     "type": "losses",
+     "n": 7,
+     "text": "objective.losses"
+    }
+   ],
+   "hidden": {
+    "type": "slayer",
+    "kind": "pawn",
+    "text": "objective.slayer_pawn"
+   },
+   "rewards": {
+    "gold": 400,
+    "xp": 400,
+    "item": "kingsbane"
+   },
+   "boss": true,
+   "illustration": {
+    "arena": "citadel",
+    "camera": {
+     "from": [0,1.7,-7],
+     "look": [0,1.4,2],
+     "fov": 40
+    },
+    "pieces": [
+     {
+      "army": "legion",
+      "class": "king",
+      "square": 44,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "pawn",
+      "square": 20,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "queen",
+      "square": 10,
+      "pose": "attack",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "knight",
+      "square": 14,
+      "pose": "walk",
+      "yaw": 0
+     },
+     {
+      "army": "undead",
+      "class": "rook",
+      "square": 1,
+      "pose": "idle",
+      "yaw": 0
+     },
+     {
+      "army": "legion",
+      "class": "rook",
+      "square": 58,
+      "pose": "idle",
+      "yaw": 0
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "specials": [
+  {
+   "id": "gravewarden",
+   "army": "undead",
+   "role": "boss",
+   "boss": true,
+   "kind": "rook",
+   "move": "rook",
+   "hp": 120,
+   "atk": 45,
+   "shield": 0,
+   "ability": "bone_ring",
+   "mods": {
+    "armor": 5
+   },
+   "immune": [
+    "stun",
+    "freeze",
+    "root"
+   ],
+   "mate_immune": false,
+   "value": 1100,
+   "name": "special.gravewarden.name",
+   "desc": "special.gravewarden.desc"
+  },
+  {
+   "id": "bone_colossus",
+   "army": "undead",
+   "role": "boss",
+   "boss": true,
+   "kind": "queen",
+   "move": "king",
+   "hp": 160,
+   "atk": 60,
+   "shield": 0,
+   "ability": "colossus_slam",
+   "mods": {
+    "cleave": 10,
+    "death_burst": 20
+   },
+   "immune": [
+    "stun",
+    "freeze",
+    "root"
+   ],
+   "mate_immune": false,
+   "value": 1200,
+   "name": "special.bone_colossus.name",
+   "desc": "special.bone_colossus.desc"
+  },
+  {
+   "id": "lich_sovereign",
+   "army": "undead",
+   "role": "boss",
+   "boss": true,
+   "kind": "king",
+   "move": "king",
+   "hp": 140,
+   "atk": 45,
+   "shield": 0,
+   "ability": "soul_storm",
+   "mods": {
+    "hit_curse": 2,
+    "regen": 5
+   },
+   "immune": [
+    "stun",
+    "freeze",
+    "root"
+   ],
+   "mate_immune": true,
+   "value": 2000,
+   "name": "special.lich_sovereign.name",
+   "desc": "special.lich_sovereign.desc"
+  },
+  {
+   "id": "iron_castellan",
+   "army": "legion",
+   "role": "boss",
+   "boss": true,
+   "kind": "rook",
+   "move": "rook",
+   "hp": 130,
+   "atk": 45,
+   "shield": 0,
+   "ability": "iron_bastion",
+   "mods": {
+    "armor": 10,
+    "thorns": 10
+   },
+   "immune": [
+    "stun",
+    "freeze",
+    "root"
+   ],
+   "mate_immune": false,
+   "value": 1100,
+   "name": "special.iron_castellan.name",
+   "desc": "special.iron_castellan.desc"
+  },
+  {
+   "id": "griffon_marshal",
+   "army": "legion",
+   "role": "boss",
+   "boss": true,
+   "kind": "knight",
+   "move": "knight",
+   "hp": 110,
+   "atk": 50,
+   "shield": 0,
+   "ability": "griffon_dive",
+   "mods": {
+    "step": 1,
+    "charge": 10,
+    "lifesteal": 10
+   },
+   "immune": [
+    "stun",
+    "freeze",
+    "root"
+   ],
+   "mate_immune": false,
+   "value": 1000,
+   "name": "special.griffon_marshal.name",
+   "desc": "special.griffon_marshal.desc"
+  },
+  {
+   "id": "sun_sovereign",
+   "army": "legion",
+   "role": "boss",
+   "boss": true,
+   "kind": "king",
+   "move": "king",
+   "hp": 140,
+   "atk": 45,
+   "shield": 0,
+   "ability": "sunfire",
+   "mods": {
+    "hit_burn": 2,
+    "regen": 5
+   },
+   "immune": [
+    "stun",
+    "freeze",
+    "root"
+   ],
+   "mate_immune": true,
+   "value": 2000,
+   "name": "special.sun_sovereign.name",
+   "desc": "special.sun_sovereign.desc"
+  },
+  {
+   "id": "wraith",
+   "army": "undead",
+   "role": "unit",
+   "boss": false,
+   "kind": "bishop",
+   "move": "bishop",
+   "hp": 25,
+   "atk": 40,
+   "shield": 0,
+   "ability": "phantom_ride",
+   "mods": {
+    "ward": 1
+   },
+   "immune": [
+    "root"
+   ],
+   "mate_immune": false,
+   "value": 380,
+   "name": "special.wraith.name",
+   "desc": "special.wraith.desc"
+  },
+  {
+   "id": "plague_bearer",
+   "army": "undead",
+   "role": "unit",
+   "boss": false,
+   "kind": "pawn",
+   "move": "pawn",
+   "hp": 30,
+   "atk": 30,
+   "shield": 0,
+   "ability": "",
+   "mods": {
+    "hit_poison": 2,
+    "death_burst": 15
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 170,
+   "name": "special.plague_bearer.name",
+   "desc": "special.plague_bearer.desc"
+  },
+  {
+   "id": "banshee",
+   "army": "undead",
+   "role": "unit",
+   "boss": false,
+   "kind": "queen",
+   "move": "king",
+   "hp": 35,
+   "atk": 35,
+   "shield": 0,
+   "ability": "banshee_wail",
+   "mods": {
+    "hit_silence": 2
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 420,
+   "name": "special.banshee.name",
+   "desc": "special.banshee.desc"
+  },
+  {
+   "id": "pike_captain",
+   "army": "legion",
+   "role": "unit",
+   "boss": false,
+   "kind": "pawn",
+   "move": "pawn",
+   "hp": 35,
+   "atk": 35,
+   "shield": 0,
+   "ability": "shield_wall",
+   "mods": {
+    "thorns": 15
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 190,
+   "name": "special.pike_captain.name",
+   "desc": "special.pike_captain.desc"
+  },
+  {
+   "id": "battle_cleric",
+   "army": "legion",
+   "role": "unit",
+   "boss": false,
+   "kind": "bishop",
+   "move": "bishop",
+   "hp": 40,
+   "atk": 35,
+   "shield": 0,
+   "ability": "holy_light",
+   "mods": {
+    "regen": 5,
+    "ability_power": 10
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 420,
+   "name": "special.battle_cleric.name",
+   "desc": "special.battle_cleric.desc"
+  },
+  {
+   "id": "frost_sentinel",
+   "army": "legion",
+   "role": "unit",
+   "boss": false,
+   "kind": "rook",
+   "move": "rook",
+   "hp": 50,
+   "atk": 45,
+   "shield": 0,
+   "ability": "frost_lock",
+   "mods": {
+    "armor": 5,
+    "hazard_res": 10
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 600,
+   "name": "special.frost_sentinel.name",
+   "desc": "special.frost_sentinel.desc"
+  },
+  {
+   "id": "royal_envoy",
+   "army": "legion",
+   "role": "escort",
+   "boss": false,
+   "kind": "bishop",
+   "move": "king",
+   "hp": 45,
+   "atk": 20,
+   "shield": 0,
+   "ability": "",
+   "mods": {
+    "ward": 1
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 700,
+   "name": "special.royal_envoy.name",
+   "desc": "special.royal_envoy.desc"
+  },
+  {
+   "id": "soul_reliquary",
+   "army": "undead",
+   "role": "escort",
+   "boss": false,
+   "kind": "bishop",
+   "move": "king",
+   "hp": 45,
+   "atk": 20,
+   "shield": 0,
+   "ability": "",
+   "mods": {
+    "shield": 20
+   },
+   "immune": [],
+   "mate_immune": false,
+   "value": 700,
+   "name": "special.soul_reliquary.name",
+   "desc": "special.soul_reliquary.desc"
+  }
+ ]
+}

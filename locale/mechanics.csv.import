@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ca8p3ddryeyjx"
+
+[deps]
+
+files=["res://locale/mechanics.en.translation", "res://locale/mechanics.es.translation"]
+
+source_file="res://locale/mechanics.csv"
+dest_files=["res://locale/mechanics.en.translation", "res://locale/mechanics.es.translation"]
+
+[params]
+
+compress=true
+delimiter=0

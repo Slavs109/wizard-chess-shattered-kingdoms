@@ -1,0 +1,353 @@
+keys,en,es
+ability.shield_wall.name,Shield Wall,Muro de Escudos
+ability.shield_wall.desc,Gives a shield of 15 to this pawn and every adjacent ally.,Da un escudo de 15 a este peón y a cada aliado adyacente.
+ability.lance_charge.name,Lance Charge,Carga de Lanza
+ability.lance_charge.desc,"Gallops up to 4 squares in a straight line, deals 30 damage to the first enemy and knocks it back.","Galopa hasta 4 casillas en línea recta, inflige 30 de daño al primer enemigo y lo hace retroceder."
+ability.holy_light.name,Holy Light,Luz Sagrada
+ability.holy_light.desc,Restores 30 health to an ally within 4 squares and removes its harmful effects.,Restaura 30 de salud a un aliado a 4 casillas o menos y elimina sus efectos dañinos.
+ability.hammer_quake.name,Hammer Quake,Terremoto del Martillo
+ability.hammer_quake.desc,"Strikes the ground, dealing 20 damage to every adjacent enemy and stunning it for 1 turn.","Golpea el suelo, inflige 20 de daño a cada enemigo adyacente y lo aturde durante 1 turno."
+ability.arcane_bolt.name,Arcane Bolt,Rayo Arcano
+ability.arcane_bolt.desc,Hits the first enemy in a line up to 5 squares away for 25 damage and burns it for 2 turns.,Inflige 25 de daño al primer enemigo en línea a 5 casillas o menos y lo quema durante 2 turnos.
+ability.rally.name,Rally,Arenga
+ability.rally.desc,Empowers every ally within 2 squares for 2 turns and restores 10 health to each.,Potencia durante 2 turnos a cada aliado a 2 casillas o menos y restaura 10 de salud a cada uno.
+ability.dawn_judgment.name,Dawn Judgment,Juicio del Alba
+ability.dawn_judgment.desc,"Once per battle, a pillar of light deals 30 damage to enemies in a 3 by 3 area and restores 20 health to allies there.","Una vez por batalla, un pilar de luz inflige 30 de daño a los enemigos en un área de 3 por 3 y restaura 20 de salud a los aliados en ella."
+ability.grave_grasp.name,Grave Grasp,Garra Sepulcral
+ability.grave_grasp.desc,Bony hands deal 5 damage to an enemy within 2 squares and root it for 2 turns.,Manos de hueso infligen 5 de daño a un enemigo a 2 casillas o menos y lo inmovilizan durante 2 turnos.
+ability.phantom_ride.name,Phantom Ride,Cabalgata Fantasma
+ability.phantom_ride.desc,"Passes through anything to an empty square within 3, becomes ethereal for 1 turn, and deals 10 damage to adjacent enemies while weakening them.","Atraviesa todo hasta una casilla vacía a 3 o menos, se vuelve etéreo durante 1 turno, inflige 10 de daño a los enemigos adyacentes y los debilita."
+ability.life_drain.name,Life Drain,Drenaje Vital
+ability.life_drain.desc,Drains 20 health from the first enemy on a diagonal up to 4 squares away and curses it for 2 turns.,Drena 20 de salud al primer enemigo en diagonal a 4 casillas o menos y lo maldice durante 2 turnos.
+ability.grave_chain.name,Grave Chain,Cadena Sepulcral
+ability.grave_chain.desc,"Drags the first enemy in a straight line up to 5 squares away next to this rook, deals 15 damage and weakens it for 2 turns.","Arrastra junto a esta torre al primer enemigo en línea recta a 5 casillas o menos, le inflige 15 de daño y lo debilita durante 2 turnos."
+ability.plague_cloud.name,Plague Cloud,Nube de Plaga
+ability.plague_cloud.desc,Deals 10 damage to enemies in a 3 by 3 area within 5 squares and poisons them for 2 turns.,Inflige 10 de daño a los enemigos en un área de 3 por 3 a 5 casillas o menos y los envenena durante 2 turnos.
+ability.raise_dead.name,Raise Dead,Alzar a los Muertos
+ability.raise_dead.desc,Raises a skeleton pawn on an adjacent empty square.,Alza un peón esqueleto en una casilla vacía adyacente.
+ability.army_of_dead.name,Army of the Dead,Ejército de los Muertos
+ability.army_of_dead.desc,"Once per battle, raises up to 2 skeleton pawns around the king and deals 20 damage to enemies within 2 squares.","Una vez por batalla, alza hasta 2 peones esqueleto alrededor del rey e inflige 20 de daño a los enemigos a 2 casillas o menos."
+ability.bone_ring.name,Bone Ring,Anillo de Huesos
+ability.bone_ring.desc,Raises up to 2 skeleton pawns next to the caster.,Alza hasta 2 peones esqueleto junto a quien la usa.
+ability.colossus_slam.name,Colossus Slam,Golpe del Coloso
+ability.colossus_slam.desc,Deals 25 damage to every adjacent enemy and throws it back one square.,Inflige 25 de daño a cada enemigo adyacente y lo lanza una casilla hacia atrás.
+ability.soul_storm.name,Soul Storm,Tormenta de Almas
+ability.soul_storm.desc,Deals 15 damage to every enemy within 3 squares and silences it for 2 turns.,Inflige 15 de daño a cada enemigo a 3 casillas o menos y lo silencia durante 2 turnos.
+ability.banshee_wail.name,Banshee Wail,Lamento de la Banshee
+ability.banshee_wail.desc,Deals 10 damage to every enemy within 2 squares and weakens it for 2 turns.,Inflige 10 de daño a cada enemigo a 2 casillas o menos y lo debilita durante 2 turnos.
+ability.iron_bastion.name,Iron Bastion,Bastión de Hierro
+ability.iron_bastion.desc,Gives a shield of 20 to every ally within 2 squares and wards the caster for 2 turns.,Da un escudo de 20 a cada aliado a 2 casillas o menos y protege a quien la usa durante 2 turnos.
+ability.griffon_dive.name,Griffon Dive,Picada del Grifo
+ability.griffon_dive.desc,Flies to an empty square within 4 and deals 20 damage to every enemy next to it.,Vuela a una casilla vacía a 4 o menos e inflige 20 de daño a cada enemigo junto a ella.
+ability.sunfire.name,Sunfire,Fuego Solar
+ability.sunfire.desc,Deals 25 damage to any enemy on the board and burns it for 2 turns.,Inflige 25 de daño a cualquier enemigo del tablero y lo quema durante 2 turnos.
+ability.frost_lock.name,Frost Lock,Cerrojo de Escarcha
+ability.frost_lock.desc,Deals 5 damage to an enemy within 3 squares and freezes it for 1 turn.,Inflige 5 de daño a un enemigo a 3 casillas o menos y lo congela durante 1 turno.
+passive.formation.name,Formation,Formación
+passive.formation.desc,Units next to an allied pawn take 5 less damage from every hit.,Las unidades junto a un peón aliado reciben 5 menos de daño por cada impacto.
+passive.devotion.name,Devotion,Devoción
+passive.devotion.desc,The king recovers 5 health at the start of each of its turns.,El rey recupera 5 de salud al comienzo de cada uno de sus turnos.
+passive.soul_harvest.name,Soul Harvest,Cosecha de Almas
+passive.soul_harvest.desc,Destroying an enemy with a strike gives 1 mana and restores 10 health to the attacker.,Destruir a un enemigo de un golpe otorga 1 de maná y restaura 10 de salud al atacante.
+passive.dead_flesh.name,Dead Flesh,Carne Muerta
+passive.dead_flesh.desc,The undead cannot be poisoned.,Los muertos vivientes no pueden ser envenenados.
+status.stun.name,Stunned,Aturdido
+status.stun.desc,"Cannot move, strike or use abilities.","No puede moverse, golpear ni usar habilidades."
+status.freeze.name,Frozen,Congelado
+status.freeze.desc,"Cannot act, and the ice breaks as soon as a hit wounds the unit.","No puede actuar, y el hielo se rompe en cuanto un impacto hiere a la unidad."
+status.root.name,Rooted,Inmovilizado
+status.root.desc,Cannot move or strike but can still use abilities.,"No puede moverse ni golpear, pero aún puede usar habilidades."
+status.silence.name,Silenced,Silenciado
+status.silence.desc,Cannot use abilities.,No puede usar habilidades.
+status.poison.name,Poisoned,Envenenado
+status.poison.desc,"Loses 10 health at the start of its turn, ignoring shields.",Pierde 10 de salud al comienzo de su turno e ignora los escudos.
+status.burn.name,Burning,En llamas
+status.burn.desc,Takes 10 damage at the start of its turn.,Recibe 10 de daño al comienzo de su turno.
+status.weaken.name,Weakened,Debilitado
+status.weaken.desc,Strikes deal 15 less damage.,Sus golpes infligen 15 menos de daño.
+status.curse.name,Cursed,Maldito
+status.curse.desc,Takes 10 more damage from every strike and ability.,Recibe 10 más de daño de cada golpe y habilidad.
+status.empower.name,Empowered,Potenciado
+status.empower.desc,Strikes deal 15 more damage.,Sus golpes infligen 15 más de daño.
+status.ward.name,Warded,Protegido
+status.ward.desc,Blocks the next strike or ability hit completely.,Bloquea por completo el próximo golpe o impacto de habilidad.
+status.regen.name,Regenerating,Regenerando
+status.regen.desc,Recovers 10 health at the start of its turn.,Recupera 10 de salud al comienzo de su turno.
+status.ethereal.name,Ethereal,Etéreo
+status.ethereal.desc,Cannot be struck or targeted.,No puede ser golpeado ni elegido como objetivo.
+skill.legion_pawn.branch0,Phalanx,Falange
+skill.legion_pawn_tempered_shield.name,Tempered Shield,Escudo Templado
+skill.legion_pawn_tempered_shield.desc,Grants a shield of 5 at the start of battle.,Otorga un escudo de 5 al comenzar la batalla.
+skill.legion_pawn_braced_line.name,Braced Line,Línea Firme
+skill.legion_pawn_braced_line.desc,Grants +5 maximum health.,Otorga +5 de salud máxima.
+skill.legion_pawn_shield_captain.name,Shield Captain,Capitán de Escudos
+skill.legion_pawn_shield_captain.desc,Grants a class ability that is 10 points stronger and a class ability that costs 1 less mana.,Otorga una habilidad de clase 10 puntos más fuerte y una habilidad de clase que cuesta 1 menos de maná.
+skill.legion_pawn.branch1,Vanguard,Vanguardia
+skill.legion_pawn_keen_spear.name,Keen Spear,Lanza Afilada
+skill.legion_pawn_keen_spear.desc,"Grants +5 damage against rooks, queens and kings.","Otorga +5 de daño contra torres, reinas y reyes."
+skill.legion_pawn_avenging_fall.name,Avenging Fall,Caída Vengadora
+skill.legion_pawn_avenging_fall.desc,Grants 10 damage to adjacent enemies when it falls.,Otorga 10 de daño a los enemigos adyacentes al caer.
+skill.legion_pawn_chosen_vanguard.name,Chosen Vanguard,Vanguardia Elegida
+skill.legion_pawn_chosen_vanguard.desc,Grants +10 strike damage.,Otorga +10 de daño de golpe.
+skill.legion_knight.branch0,Lancer,Lancero
+skill.legion_knight_couched_lance.name,Couched Lance,Lanza en Ristre
+skill.legion_knight_couched_lance.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.legion_knight_long_gallop.name,Long Gallop,Galope Largo
+skill.legion_knight_long_gallop.desc,Grants +2 range for its class ability.,Otorga +2 de alcance para su habilidad de clase.
+skill.legion_knight_breaker_charge.name,Breaker Charge,Carga Demoledora
+skill.legion_knight_breaker_charge.desc,Grants a class ability that is 10 points stronger and a class ability that recharges 1 turn sooner.,Otorga una habilidad de clase 10 puntos más fuerte y una habilidad de clase que se recarga 1 turno antes.
+skill.legion_knight.branch1,Outrider,Explorador
+skill.legion_knight_sidestep.name,Sidestep,Paso Lateral
+skill.legion_knight_sidestep.desc,"Grants a one-square step in any direction, without striking.","Otorga un paso de una casilla en cualquier dirección, sin golpear."
+skill.legion_knight_light_barding.name,Light Barding,Barda Ligera
+skill.legion_knight_light_barding.desc,Grants +5 maximum health.,Otorga +5 de salud máxima.
+skill.legion_knight_trample.name,Trample,Atropello
+skill.legion_knight_trample.desc,Grants 10 damage to other enemies next to its target.,Otorga 10 de daño a los demás enemigos junto a su objetivo.
+skill.legion_bishop.branch0,Healer,Sanador
+skill.legion_bishop_gentle_hands.name,Gentle Hands,Manos Gentiles
+skill.legion_bishop_gentle_hands.desc,Grants a class ability that is 10 points stronger.,Otorga una habilidad de clase 10 puntos más fuerte.
+skill.legion_bishop_far_blessing.name,Far Blessing,Bendición Lejana
+skill.legion_bishop_far_blessing.desc,Grants +3 range for its class ability.,Otorga +3 de alcance para su habilidad de clase.
+skill.legion_bishop_tireless_prayer.name,Tireless Prayer,Plegaria Incansable
+skill.legion_bishop_tireless_prayer.desc,Grants a class ability that costs 1 less mana and a class ability that recharges 1 turn sooner.,Otorga una habilidad de clase que cuesta 1 menos de maná y una habilidad de clase que se recarga 1 turno antes.
+skill.legion_bishop.branch1,Zealot,Celador
+skill.legion_bishop_blessed_robes.name,Blessed Robes,Túnica Bendita
+skill.legion_bishop_blessed_robes.desc,Grants harmful effects that end 1 turn sooner.,Otorga efectos dañinos que terminan 1 turno antes.
+skill.legion_bishop_searing_staff.name,Searing Staff,Báculo Abrasador
+skill.legion_bishop_searing_staff.desc,Grants strikes that burn for 2 turns.,Otorga golpes que queman durante 2 turnos.
+skill.legion_bishop_holy_ward.name,Holy Ward,Protección Divina
+skill.legion_bishop_holy_ward.desc,Grants a ward that blocks the first hit.,Otorga una protección que bloquea el primer impacto.
+skill.legion_rook.branch0,Bulwark,Baluarte
+skill.legion_rook_thick_walls.name,Thick Walls,Muros Gruesos
+skill.legion_rook_thick_walls.desc,Grants +5 maximum health.,Otorga +5 de salud máxima.
+skill.legion_rook_spiked_ramparts.name,Spiked Ramparts,Almenas con Púas
+skill.legion_rook_spiked_ramparts.desc,Grants 10 damage returned to any attacker it survives.,Otorga 10 de daño devuelto a todo atacante al que sobreviva.
+skill.legion_rook_stone_heart.name,Stone Heart,Corazón de Piedra
+skill.legion_rook_stone_heart.desc,Grants 5 less damage from every hit.,Otorga 5 menos de daño por cada impacto.
+skill.legion_rook.branch1,Earthshaker,Sacudetierra
+skill.legion_rook_heavy_hammer.name,Heavy Hammer,Martillo Pesado
+skill.legion_rook_heavy_hammer.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.legion_rook_aftershock.name,Aftershock,Réplica
+skill.legion_rook_aftershock.desc,Grants a shield of 10 after using its class ability.,Otorga un escudo de 10 tras usar su habilidad de clase.
+skill.legion_rook_worldbreaker.name,Worldbreaker,Rompemundos
+skill.legion_rook_worldbreaker.desc,"Grants +10 damage against rooks, queens and kings and a class ability that costs 1 less mana.","Otorga +10 de daño contra torres, reinas y reyes y una habilidad de clase que cuesta 1 menos de maná."
+skill.legion_queen.branch0,Archmage,Archimaga
+skill.legion_queen_focused_bolt.name,Focused Bolt,Rayo Concentrado
+skill.legion_queen_focused_bolt.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.legion_queen_deep_reserves.name,Deep Reserves,Reservas Profundas
+skill.legion_queen_deep_reserves.desc,Grants +2 maximum mana.,Otorga +2 de maná máximo.
+skill.legion_queen_lingering_flame.name,Lingering Flame,Llama Persistente
+skill.legion_queen_lingering_flame.desc,Grants class ability effects that last 1 more turn and a class ability that costs 1 less mana.,Otorga efectos de su habilidad de clase que duran 1 turno más y una habilidad de clase que cuesta 1 menos de maná.
+skill.legion_queen.branch1,Radiance,Resplandor
+skill.legion_queen_light_mantle.name,Mantle of Light,Manto de Luz
+skill.legion_queen_light_mantle.desc,Grants a shield of 10 at the start of battle.,Otorga un escudo de 10 al comenzar la batalla.
+skill.legion_queen_piercing_ray.name,Piercing Ray,Rayo Perforante
+skill.legion_queen_piercing_ray.desc,Grants strikes that ignore 15 points of shield.,Otorga golpes que ignoran 15 puntos de escudo.
+skill.legion_queen_glorious_dawn.name,Glorious Dawn,Alba Gloriosa
+skill.legion_queen_glorious_dawn.desc,Grants an ultimate that is 10 points stronger and an ultimate that costs 1 less mana.,Otorga una habilidad suprema 10 puntos más fuerte y una habilidad suprema que cuesta 1 menos de maná.
+skill.legion_king.branch0,Commander,Comandante
+skill.legion_king_war_chest.name,War Chest,Arcas de Guerra
+skill.legion_king_war_chest.desc,Grants +1 mana at the start of battle.,Otorga +1 de maná al comenzar la batalla.
+skill.legion_king_long_speech.name,Rousing Speech,Discurso Vibrante
+skill.legion_king_long_speech.desc,Grants class ability effects that last 1 more turn.,Otorga efectos de su habilidad de clase que duran 1 turno más.
+skill.legion_king_endless_resolve.name,Endless Resolve,Determinación sin Fin
+skill.legion_king_endless_resolve.desc,Grants a class ability that recharges 1 turn sooner and a shield of 10 after using its class ability.,Otorga una habilidad de clase que se recarga 1 turno antes y un escudo de 10 tras usar su habilidad de clase.
+skill.legion_king.branch1,Paladin,Paladín
+skill.legion_king_royal_plate.name,Royal Plate,Armadura Real
+skill.legion_king_royal_plate.desc,Grants +10 maximum health.,Otorga +10 de salud máxima.
+skill.legion_king_sworn_blade.name,Sworn Blade,Espada Jurada
+skill.legion_king_sworn_blade.desc,Grants +5 strike damage.,Otorga +5 de daño de golpe.
+skill.legion_king_unbroken_crown.name,Unbroken Crown,Corona Inquebrantable
+skill.legion_king_unbroken_crown.desc,Grants 5 health recovered each turn and 5 less damage from every hit.,Otorga 5 de salud recuperada cada turno y 5 menos de daño por cada impacto.
+skill.undead_pawn.branch0,Horde,Horda
+skill.undead_pawn_brittle_shrapnel.name,Brittle Shrapnel,Metralla de Hueso
+skill.undead_pawn_brittle_shrapnel.desc,Grants 10 damage to adjacent enemies when it falls.,Otorga 10 de daño a los enemigos adyacentes al caer.
+skill.undead_pawn_gnawing_teeth.name,Gnawing Teeth,Dientes Voraces
+skill.undead_pawn_gnawing_teeth.desc,"Grants +5 damage against pawns, knights and bishops.","Otorga +5 de daño contra peones, caballos y alfiles."
+skill.undead_pawn_endless_ranks.name,Endless Ranks,Filas Interminables
+skill.undead_pawn_endless_ranks.desc,Grants +5 strike damage and 1 extra mana for each enemy destroyed.,Otorga +5 de daño de golpe y 1 de maná adicional por cada enemigo destruido.
+skill.undead_pawn.branch1,Graveborn,Hijos de la Tumba
+skill.undead_pawn_cold_hands.name,Cold Hands,Manos Heladas
+skill.undead_pawn_cold_hands.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.undead_pawn_long_reach.name,Long Reach,Largo Alcance
+skill.undead_pawn_long_reach.desc,Grants +1 range for its class ability.,Otorga +1 de alcance para su habilidad de clase.
+skill.undead_pawn_grave_oath.name,Grave Oath,Juramento Sepulcral
+skill.undead_pawn_grave_oath.desc,Grants class ability effects that last 1 more turn and a shield of 5 at the start of battle.,Otorga efectos de su habilidad de clase que duran 1 turno más y un escudo de 5 al comenzar la batalla.
+skill.undead_knight.branch0,Phantom,Fantasma
+skill.undead_knight_chill_wake.name,Chill Wake,Estela Gélida
+skill.undead_knight_chill_wake.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.undead_knight_far_haunting.name,Far Haunting,Acecho Lejano
+skill.undead_knight_far_haunting.desc,Grants +1 range for its class ability.,Otorga +1 de alcance para su habilidad de clase.
+skill.undead_knight_veil_rider.name,Veil Rider,Jinete del Velo
+skill.undead_knight_veil_rider.desc,Grants a class ability that costs 1 less mana and a shield of 10 after using its class ability.,Otorga una habilidad de clase que cuesta 1 menos de maná y un escudo de 10 tras usar su habilidad de clase.
+skill.undead_knight.branch1,Reaver,Saqueador
+skill.undead_knight_cruel_lance.name,Cruel Lance,Lanza Cruel
+skill.undead_knight_cruel_lance.desc,Grants strikes that weaken for 2 turns.,Otorga golpes que debilitan durante 2 turnos.
+skill.undead_knight_blood_scent.name,Blood Scent,Olor a Sangre
+skill.undead_knight_blood_scent.desc,Grants 10 health recovered with every wounding strike.,Otorga 10 de salud recuperada con cada golpe que hiere.
+skill.undead_knight_relentless_hunt.name,Relentless Hunt,Cacería Implacable
+skill.undead_knight_relentless_hunt.desc,Grants Empowered for 2 turns after destroying an enemy.,Otorga Potenciado durante 2 turnos tras destruir a un enemigo.
+skill.undead_bishop.branch0,Leech,Sanguijuela
+skill.undead_bishop_deep_draught.name,Deep Draught,Trago Profundo
+skill.undead_bishop_deep_draught.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.undead_bishop_long_shadow.name,Long Shadow,Sombra Alargada
+skill.undead_bishop_long_shadow.desc,Grants +2 range for its class ability.,Otorga +2 de alcance para su habilidad de clase.
+skill.undead_bishop_soul_glutton.name,Soul Glutton,Glotón de Almas
+skill.undead_bishop_soul_glutton.desc,Grants a class ability that is 5 points stronger and a class ability that costs 1 less mana.,Otorga una habilidad de clase 5 puntos más fuerte y una habilidad de clase que cuesta 1 menos de maná.
+skill.undead_bishop.branch1,Hexer,Hechicero
+skill.undead_bishop_withering_touch.name,Withering Touch,Toque Marchito
+skill.undead_bishop_withering_touch.desc,Grants strikes that curse for 2 turns.,Otorga golpes que maldicen durante 2 turnos.
+skill.undead_bishop_bone_charm.name,Bone Charm,Amuleto de Hueso
+skill.undead_bishop_bone_charm.desc,Grants a shield of 5 at the start of battle.,Otorga un escudo de 5 al comenzar la batalla.
+skill.undead_bishop_black_litany.name,Black Litany,Letanía Negra
+skill.undead_bishop_black_litany.desc,Grants strikes that silence for 2 turns and class ability effects that last 1 more turn.,Otorga golpes que silencian durante 2 turnos y efectos de su habilidad de clase que duran 1 turno más.
+skill.undead_rook.branch0,Warden,Carcelero
+skill.undead_rook_rusted_links.name,Rusted Links,Eslabones Oxidados
+skill.undead_rook_rusted_links.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.undead_rook_long_chain.name,Long Chain,Cadena Larga
+skill.undead_rook_long_chain.desc,Grants +2 range for its class ability.,Otorga +2 de alcance para su habilidad de clase.
+skill.undead_rook_iron_shackles.name,Iron Shackles,Grilletes de Hierro
+skill.undead_rook_iron_shackles.desc,Grants class ability effects that last 1 more turn and a class ability that recharges 1 turn sooner.,Otorga efectos de su habilidad de clase que duran 1 turno más y una habilidad de clase que se recarga 1 turno antes.
+skill.undead_rook.branch1,Executioner,Verdugo
+skill.undead_rook_tomb_masonry.name,Tomb Masonry,Sillares de Tumba
+skill.undead_rook_tomb_masonry.desc,Grants +5 maximum health.,Otorga +5 de salud máxima.
+skill.undead_rook_crushing_blow.name,Crushing Blow,Golpe Aplastante
+skill.undead_rook_crushing_blow.desc,Grants strikes that root for 1 turn.,Otorga golpes que inmovilizan durante 1 turno.
+skill.undead_rook_gravestone_wall.name,Gravestone Wall,Muro de Lápidas
+skill.undead_rook_gravestone_wall.desc,Grants 5 less damage from every hit and 5 less damage from terrain.,Otorga 5 menos de daño por cada impacto y 5 menos de daño del terreno.
+skill.undead_queen.branch0,Plague,Plaga
+skill.undead_queen_virulence.name,Virulence,Virulencia
+skill.undead_queen_virulence.desc,Grants a class ability that is 5 points stronger.,Otorga una habilidad de clase 5 puntos más fuerte.
+skill.undead_queen_drifting_spores.name,Drifting Spores,Esporas Errantes
+skill.undead_queen_drifting_spores.desc,Grants +2 range for its class ability.,Otorga +2 de alcance para su habilidad de clase.
+skill.undead_queen_pandemic.name,Pandemic,Pandemia
+skill.undead_queen_pandemic.desc,Grants class ability effects that last 1 more turn and a class ability that costs 1 less mana.,Otorga efectos de su habilidad de clase que duran 1 turno más y una habilidad de clase que cuesta 1 menos de maná.
+skill.undead_queen.branch1,Nightshade,Belladona
+skill.undead_queen_blood_pact.name,Blood Pact,Pacto de Sangre
+skill.undead_queen_blood_pact.desc,Grants 10 health recovered with every wounding strike.,Otorga 10 de salud recuperada con cada golpe que hiere.
+skill.undead_queen_dark_mantle.name,Dark Mantle,Manto Oscuro
+skill.undead_queen_dark_mantle.desc,Grants a shield of 15 after destroying an enemy.,Otorga un escudo de 15 tras destruir a un enemigo.
+skill.undead_queen_queen_of_ruin.name,Queen of Ruin,Reina de la Ruina
+skill.undead_queen_queen_of_ruin.desc,"Grants +10 damage against rooks, queens and kings.","Otorga +10 de daño contra torres, reinas y reyes."
+skill.undead_king.branch0,Necromancer,Nigromante
+skill.undead_king_soul_cache.name,Soul Cache,Reserva de Almas
+skill.undead_king_soul_cache.desc,Grants +1 mana at the start of battle.,Otorga +1 de maná al comenzar la batalla.
+skill.undead_king_swift_burial.name,Swift Burial,Entierro Veloz
+skill.undead_king_swift_burial.desc,Grants a class ability that recharges 1 turn sooner.,Otorga una habilidad de clase que se recarga 1 turno antes.
+skill.undead_king_master_of_graves.name,Master of Graves,Amo de las Tumbas
+skill.undead_king_master_of_graves.desc,Grants a class ability that costs 1 less mana and an ultimate that costs 1 less mana.,Otorga una habilidad de clase que cuesta 1 menos de maná y una habilidad suprema que cuesta 1 menos de maná.
+skill.undead_king.branch1,Death Knight,Caballero de la Muerte
+skill.undead_king_death_plate.name,Death Plate,Armadura de la Muerte
+skill.undead_king_death_plate.desc,Grants +10 maximum health.,Otorga +10 de salud máxima.
+skill.undead_king_hungering_sword.name,Hungering Sword,Espada Hambrienta
+skill.undead_king_hungering_sword.desc,Grants 10 health recovered with every wounding strike.,Otorga 10 de salud recuperada con cada golpe que hiere.
+skill.undead_king_lord_of_ruin.name,Lord of Ruin,Señor de la Ruina
+skill.undead_king_lord_of_ruin.desc,Grants 5 less damage from every hit and an ultimate that is 10 points stronger.,Otorga 5 menos de daño por cada impacto y una habilidad suprema 10 puntos más fuerte.
+equipment.tempered_edge.name,Tempered Edge,Filo Templado
+equipment.tempered_edge.desc,"Grants +5 damage against pawns, knights and bishops.","Otorga +5 de daño contra peones, caballos y alfiles."
+equipment.siege_maul.name,Siege Maul,Maza de Asedio
+equipment.siege_maul.desc,"Grants +5 damage against rooks, queens and kings.","Otorga +5 de daño contra torres, reinas y reyes."
+equipment.ember_blade.name,Ember Blade,Hoja de Brasas
+equipment.ember_blade.desc,Grants strikes that burn for 2 turns.,Otorga golpes que queman durante 2 turnos.
+equipment.venom_fang.name,Venom Fang,Colmillo Venenoso
+equipment.venom_fang.desc,Grants strikes that poison for 2 turns.,Otorga golpes que envenenan durante 2 turnos.
+equipment.soul_reaver.name,Soul Reaver,Segadora de Almas
+equipment.soul_reaver.desc,Grants 10 health recovered with every wounding strike and strikes that ignore 10 points of shield.,Otorga 10 de salud recuperada con cada golpe que hiere y golpes que ignoran 10 puntos de escudo.
+equipment.sunsteel_lance.name,Sunsteel Lance,Lanza de Acero Solar
+equipment.sunsteel_lance.desc,Grants +10 damage when striking from three or more squares away and strikes that ignore 10 points of shield.,Otorga +10 de daño al golpear desde tres o más casillas y golpes que ignoran 10 puntos de escudo.
+equipment.kingsbane.name,Kingsbane,Matarreyes
+equipment.kingsbane.desc,"Grants +5 strike damage and +5 damage against rooks, queens and kings.","Otorga +5 de daño de golpe y +5 de daño contra torres, reinas y reyes."
+equipment.padded_mail.name,Padded Mail,Malla Acolchada
+equipment.padded_mail.desc,Grants +5 maximum health.,Otorga +5 de salud máxima.
+equipment.thorn_plate.name,Thorn Plate,Coraza de Espinas
+equipment.thorn_plate.desc,Grants 10 damage returned to any attacker it survives.,Otorga 10 de daño devuelto a todo atacante al que sobreviva.
+equipment.ashwalker_boots.name,Ashwalker Boots,Botas del Caminante de Ceniza
+equipment.ashwalker_boots.desc,Grants 10 less damage from terrain.,Otorga 10 menos de daño del terreno.
+equipment.rune_shield.name,Rune Shield,Escudo Rúnico
+equipment.rune_shield.desc,Grants a shield of 10 at the start of battle.,Otorga un escudo de 10 al comenzar la batalla.
+equipment.dragonscale.name,Dragonscale,Escamas de Dragón
+equipment.dragonscale.desc,Grants +5 maximum health and 5 less damage from every hit.,Otorga +5 de salud máxima y 5 menos de daño por cada impacto.
+equipment.mana_shard.name,Mana Shard,Fragmento de Maná
+equipment.mana_shard.desc,Grants +1 mana at the start of battle.,Otorga +1 de maná al comenzar la batalla.
+equipment.swift_hourglass.name,Swift Hourglass,Reloj de Arena Veloz
+equipment.swift_hourglass.desc,Grants a class ability that recharges 1 turn sooner.,Otorga una habilidad de clase que se recarga 1 turno antes.
+equipment.clear_mind_charm.name,Clear Mind Charm,Amuleto de Mente Clara
+equipment.clear_mind_charm.desc,Grants harmful effects that end 1 turn sooner.,Otorga efectos dañinos que terminan 1 turno antes.
+equipment.heart_of_the_mountain.name,Heart of the Mountain,Corazón de la Montaña
+equipment.heart_of_the_mountain.desc,Grants 5 health recovered each turn.,Otorga 5 de salud recuperada cada turno.
+equipment.warding_seal.name,Warding Seal,Sello Protector
+equipment.warding_seal.desc,Grants a ward that blocks the first hit.,Otorga una protección que bloquea el primer impacto.
+equipment.crown_of_echoes.name,Crown of Echoes,Corona de los Ecos
+equipment.crown_of_echoes.desc,Grants an ultimate that costs 2 less mana and +2 maximum mana.,Otorga una habilidad suprema que cuesta 2 menos de maná y +2 de maná máximo.
+special.gravewarden.name,The Gravewarden,El Guardián de las Tumbas
+special.gravewarden.desc,"A tomb keeper that moves like a rook, shrugs off part of every hit and keeps raising skeletons.","Un guardián de tumbas que se mueve como una torre, resiste parte de cada impacto y no deja de alzar esqueletos."
+special.bone_colossus.name,Bone Colossus,Coloso de Huesos
+special.bone_colossus.desc,"A slow giant that moves one square at a time, crushes everything beside its target and shatters violently when it falls.","Un gigante lento que avanza de casilla en casilla, aplasta todo lo que rodea a su objetivo y estalla con violencia al caer."
+special.lich_sovereign.name,The Lich Sovereign,El Soberano Liche
+special.lich_sovereign.desc,The undead king cannot be checkmated and must be worn down until his phylactery breaks.,El rey de los muertos no puede recibir jaque mate y hay que desgastarlo hasta que se rompa su filacteria.
+special.iron_castellan.name,The Iron Castellan,El Castellano de Hierro
+special.iron_castellan.desc,A walking fortress that returns pain to its attackers and shields the soldiers around it.,Una fortaleza andante que devuelve el dolor a sus atacantes y escuda a los soldados que la rodean.
+special.griffon_marshal.name,The Griffon Marshal,El Mariscal del Grifo
+special.griffon_marshal.desc,"A winged commander that leaps like a knight, sidesteps danger and dives across the field.","Un comandante alado que salta como un caballo, esquiva el peligro y se lanza en picada por el campo."
+special.sun_sovereign.name,The Sun Sovereign,El Soberano Solar
+special.sun_sovereign.desc,The radiant king cannot be checkmated and burns enemies anywhere on the board.,El rey radiante no puede recibir jaque mate y quema a sus enemigos en cualquier lugar del tablero.
+special.wraith.name,Wraith,Espectro
+special.wraith.desc,A drifting spirit that passes through walls and ignores the first hit.,Un espíritu errante que atraviesa muros e ignora el primer impacto.
+special.plague_bearer.name,Plague Bearer,Portador de la Plaga
+special.plague_bearer.desc,A bloated pawn that poisons what it strikes and bursts over its neighbors when it falls.,Un peón hinchado que envenena lo que golpea y revienta sobre sus vecinos al caer.
+special.banshee.name,Banshee,Banshee
+special.banshee.desc,A wailing spirit that weakens crowds and silences whoever it touches.,Un espíritu plañidero que debilita a las multitudes y silencia a quien toca.
+special.pike_captain.name,Pike Captain,Capitán de Picas
+special.pike_captain.desc,A veteran pawn that wounds its attackers and shields the line beside it.,Un peón veterano que hiere a sus atacantes y escuda la línea a su lado.
+special.battle_cleric.name,Battle Cleric,Clérigo de Batalla
+special.battle_cleric.desc,A sturdy healer that recovers on its own and mends allies better than any bishop.,Un sanador resistente que se recupera solo y cura a sus aliados mejor que cualquier alfil.
+special.frost_sentinel.name,Frost Sentinel,Centinela de Escarcha
+special.frost_sentinel.desc,An enchanted tower that locks enemies in ice and hardly feels the terrain.,Una torre encantada que encierra a los enemigos en hielo y apenas siente el terreno.
+special.royal_envoy.name,Royal Envoy,Enviado Real
+special.royal_envoy.desc,An unarmed messenger that moves one square at a time and must reach safety alive.,Un mensajero desarmado que avanza de casilla en casilla y debe llegar a salvo con vida.
+special.soul_reliquary.name,Soul Reliquary,Relicario de Almas
+special.soul_reliquary.desc,A walking casket of stolen souls that moves one square at a time and must be delivered intact.,Un cofre andante de almas robadas que avanza de casilla en casilla y debe entregarse intacto.
+hazard.falling_masonry.name,Falling Masonry,Mampostería Desprendida
+hazard.falling_masonry.desc,"Every 3 rounds, stones crash down on these squares for 15 damage.",Cada 3 rondas caen piedras sobre estas casillas e infligen 15 de daño.
+hazard.grave_mist.name,Grave Mist,Niebla Sepulcral
+hazard.grave_mist.desc,Units that begin their turn in the mist are poisoned and weakened for 1 turn.,Las unidades que comienzan su turno en la niebla quedan envenenadas y debilitadas durante 1 turno.
+hazard.strangling_vines.name,Strangling Vines,Enredaderas Estranguladoras
+hazard.strangling_vines.desc,A unit that enters the vines is rooted for 1 turn.,La unidad que entra en las enredaderas queda inmovilizada durante 1 turno.
+hazard.lava.name,Lava,Lava
+hazard.lava.desc,"Deals 10 damage and burns any unit that enters or begins its turn here, and every 4 rounds it spills onto a nearby square.","Inflige 10 de daño y quema a toda unidad que entre o comience su turno aquí, y cada 4 rondas se derrama sobre una casilla cercana."
+hazard.ancient_rune.name,Ancient Rune,Runa Antigua
+hazard.ancient_rune.desc,The first unit to step on the rune takes 10 damage and is silenced for 2 turns.,La primera unidad que pisa la runa recibe 10 de daño y queda silenciada durante 2 turnos.
+hazard.black_ice.name,Black Ice,Hielo Negro
+hazard.black_ice.desc,A unit that glides onto the ice keeps sliding in the same direction until something stops it or the ice ends.,La unidad que se desliza sobre el hielo sigue en la misma dirección hasta que algo la detiene o el hielo termina.
+hazard.rubble.name,Rubble,Escombros
+hazard.rubble.desc,Blocks movement and lines of attack until it is cleared.,Bloquea el movimiento y las líneas de ataque hasta que se despeja.
+hazard.spike_trap.name,Spike Trap,Trampa de Púas
+hazard.spike_trap.desc,"Every 2 rounds, spikes rise from these squares for 20 damage.",Cada 2 rondas surgen púas de estas casillas e infligen 20 de daño.
+hazard.sanctuary.name,Sanctuary,Santuario
+hazard.sanctuary.desc,Restores 10 health to any unit that begins its turn here.,Restaura 10 de salud a toda unidad que comience su turno aquí.
+hazard.mana_well.name,Mana Well,Pozo de Maná
+hazard.mana_well.desc,Gives 1 extra mana to the army whose unit begins its turn here.,Da 1 de maná adicional al ejército cuya unidad comienza su turno aquí.
+reason.checkmate,Checkmate,Jaque mate
+reason.king_slain,The king has fallen,El rey ha caído
+reason.annihilated,The enemy army was destroyed,El ejército enemigo fue destruido
+reason.survived,The line held,La línea resistió
+reason.captured,The target was captured,El objetivo fue capturado
+reason.reached,The goal was reached,Se alcanzó la meta
+reason.held,The ground was held,Se mantuvo la posición
+reason.escorted,The escort arrived safely,La escolta llegó a salvo
+reason.escort_lost,The escort was lost,Se perdió la escolta
+reason.turn_limit,The turn limit was reached,Se alcanzó el límite de turnos
+reason.no_progress,Neither army could make progress,Ningún ejército logró avanzar
+reason.stalemate,Stalemate,Rey ahogado
+reason.draw_75_move,Draw by the 75-move rule,Tablas por la regla de los 75 movimientos
+reason.draw_insufficient,Draw: not enough pieces to win,Tablas: no hay piezas suficientes para ganar
+reason.draw_repetition,Draw by repetition,Tablas por repetición
+reason.draw_claimed,Draw claimed,Tablas reclamadas
+victory.king,Defeat the enemy king.,Derrota al rey enemigo.
+victory.survive,Survive until the time runs out.,Sobrevive hasta que se acabe el tiempo.
+victory.capture_kind,Capture the required pieces.,Captura las piezas indicadas.
+victory.capture_special,Destroy the marked enemy.,Destruye al enemigo marcado.
+victory.reach,Reach the marked squares.,Llega a las casillas marcadas.
+victory.hold,Hold the marked squares.,Mantén las casillas marcadas.
+victory.annihilate,Destroy the whole enemy army.,Destruye a todo el ejército enemigo.
+victory.escort,Bring the escort to the marked squares.,Lleva a la escolta a las casillas marcadas.

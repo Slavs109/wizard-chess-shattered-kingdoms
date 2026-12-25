@@ -1,0 +1,285 @@
+{
+ "version": 1,
+ "achievements": [
+  {
+   "id": "first_victory",
+   "stat": "wins",
+   "goal": 1,
+   "gold": 25,
+   "name": "achievement.first_victory.name",
+   "desc": "achievement.first_victory.desc"
+  },
+  {
+   "id": "veteran",
+   "stat": "wins",
+   "goal": 25,
+   "gold": 100,
+   "name": "achievement.veteran.name",
+   "desc": "achievement.veteran.desc"
+  },
+  {
+   "id": "legend",
+   "stat": "wins",
+   "goal": 100,
+   "gold": 300,
+   "name": "achievement.legend.name",
+   "desc": "achievement.legend.desc"
+  },
+  {
+   "id": "classicist",
+   "stat": "wins_classic",
+   "goal": 10,
+   "gold": 75,
+   "name": "achievement.classicist.name",
+   "desc": "achievement.classicist.desc"
+  },
+  {
+   "id": "spellbound",
+   "stat": "wins_fantasy",
+   "goal": 10,
+   "gold": 75,
+   "name": "achievement.spellbound.name",
+   "desc": "achievement.spellbound.desc"
+  },
+  {
+   "id": "giant_slayer",
+   "stat": "wins_hard",
+   "goal": 5,
+   "gold": 150,
+   "name": "achievement.giant_slayer.name",
+   "desc": "achievement.giant_slayer.desc"
+  },
+  {
+   "id": "not_a_scratch",
+   "stat": "wins_flawless",
+   "goal": 1,
+   "gold": 75,
+   "name": "achievement.not_a_scratch.name",
+   "desc": "achievement.not_a_scratch.desc"
+  },
+  {
+   "id": "untouchable",
+   "stat": "wins_flawless",
+   "goal": 10,
+   "gold": 200,
+   "name": "achievement.untouchable.name",
+   "desc": "achievement.untouchable.desc"
+  },
+  {
+   "id": "stonebreaker",
+   "stat": "captures",
+   "goal": 50,
+   "gold": 50,
+   "name": "achievement.stonebreaker.name",
+   "desc": "achievement.stonebreaker.desc"
+  },
+  {
+   "id": "quarry",
+   "stat": "captures",
+   "goal": 500,
+   "gold": 250,
+   "name": "achievement.quarry.name",
+   "desc": "achievement.quarry.desc"
+  },
+  {
+   "id": "apprentice_mage",
+   "stat": "abilities",
+   "goal": 25,
+   "gold": 50,
+   "name": "achievement.apprentice_mage.name",
+   "desc": "achievement.apprentice_mage.desc"
+  },
+  {
+   "id": "archmage",
+   "stat": "abilities",
+   "goal": 250,
+   "gold": 200,
+   "name": "achievement.archmage.name",
+   "desc": "achievement.archmage.desc"
+  },
+  {
+   "id": "grand_finale",
+   "stat": "ultimates",
+   "goal": 10,
+   "gold": 100,
+   "name": "achievement.grand_finale.name",
+   "desc": "achievement.grand_finale.desc"
+  },
+  {
+   "id": "promoted",
+   "stat": "promotions",
+   "goal": 1,
+   "gold": 25,
+   "name": "achievement.promoted.name",
+   "desc": "achievement.promoted.desc"
+  },
+  {
+   "id": "dynasty",
+   "stat": "promotions",
+   "goal": 15,
+   "gold": 125,
+   "name": "achievement.dynasty.name",
+   "desc": "achievement.dynasty.desc"
+  },
+  {
+   "id": "castled",
+   "stat": "castles",
+   "goal": 5,
+   "gold": 50,
+   "name": "achievement.castled.name",
+   "desc": "achievement.castled.desc"
+  },
+  {
+   "id": "in_passing",
+   "stat": "en_passant",
+   "goal": 1,
+   "gold": 75,
+   "name": "achievement.in_passing.name",
+   "desc": "achievement.in_passing.desc"
+  },
+  {
+   "id": "checkmates",
+   "stat": "checkmates",
+   "goal": 10,
+   "gold": 100,
+   "name": "achievement.checkmates.name",
+   "desc": "achievement.checkmates.desc"
+  },
+  {
+   "id": "kingslayer",
+   "stat": "kings_slain",
+   "goal": 5,
+   "gold": 100,
+   "name": "achievement.kingslayer.name",
+   "desc": "achievement.kingslayer.desc"
+  },
+  {
+   "id": "boss_first",
+   "stat": "bosses",
+   "goal": 1,
+   "gold": 75,
+   "name": "achievement.boss_first.name",
+   "desc": "achievement.boss_first.desc"
+  },
+  {
+   "id": "boss_all",
+   "stat": "bosses",
+   "goal": 6,
+   "gold": 300,
+   "name": "achievement.boss_all.name",
+   "desc": "achievement.boss_all.desc"
+  },
+  {
+   "id": "oath_kept",
+   "stat": "levels_legion",
+   "goal": 15,
+   "gold": 250,
+   "name": "achievement.oath_kept.name",
+   "desc": "achievement.oath_kept.desc"
+  },
+  {
+   "id": "name_remembered",
+   "stat": "levels_undead",
+   "goal": 15,
+   "gold": 250,
+   "name": "achievement.name_remembered.name",
+   "desc": "achievement.name_remembered.desc"
+  },
+  {
+   "id": "both_verses",
+   "stat": "campaigns",
+   "goal": 2,
+   "gold": 400,
+   "name": "achievement.both_verses.name",
+   "desc": "achievement.both_verses.desc"
+  },
+  {
+   "id": "stargazer",
+   "stat": "stars",
+   "goal": 30,
+   "gold": 100,
+   "name": "achievement.stargazer.name",
+   "desc": "achievement.stargazer.desc"
+  },
+  {
+   "id": "constellation",
+   "stat": "stars",
+   "goal": 90,
+   "gold": 500,
+   "name": "achievement.constellation.name",
+   "desc": "achievement.constellation.desc"
+  },
+  {
+   "id": "curious",
+   "stat": "hidden",
+   "goal": 5,
+   "gold": 100,
+   "name": "achievement.curious.name",
+   "desc": "achievement.curious.desc"
+  },
+  {
+   "id": "nothing_hidden",
+   "stat": "hidden",
+   "goal": 30,
+   "gold": 400,
+   "name": "achievement.nothing_hidden.name",
+   "desc": "achievement.nothing_hidden.desc"
+  },
+  {
+   "id": "perfectionist",
+   "stat": "perfect_levels",
+   "goal": 10,
+   "gold": 250,
+   "name": "achievement.perfectionist.name",
+   "desc": "achievement.perfectionist.desc"
+  },
+  {
+   "id": "scholar",
+   "stat": "skills",
+   "goal": 12,
+   "gold": 100,
+   "name": "achievement.scholar.name",
+   "desc": "achievement.scholar.desc"
+  },
+  {
+   "id": "armorer",
+   "stat": "equipment",
+   "goal": 6,
+   "gold": 75,
+   "name": "achievement.armorer.name",
+   "desc": "achievement.armorer.desc"
+  },
+  {
+   "id": "best_dressed",
+   "stat": "cosmetics",
+   "goal": 5,
+   "gold": 75,
+   "name": "achievement.best_dressed.name",
+   "desc": "achievement.best_dressed.desc"
+  },
+  {
+   "id": "no_one_left",
+   "stat": "ransoms",
+   "goal": 3,
+   "gold": 75,
+   "name": "achievement.no_one_left.name",
+   "desc": "achievement.no_one_left.desc"
+  },
+  {
+   "id": "hard_road",
+   "stat": "hardcore_levels",
+   "goal": 10,
+   "gold": 300,
+   "name": "achievement.hard_road.name",
+   "desc": "achievement.hard_road.desc"
+  },
+  {
+   "id": "graduate",
+   "stat": "tutorials",
+   "goal": 17,
+   "gold": 100,
+   "name": "achievement.graduate.name",
+   "desc": "achievement.graduate.desc"
+  }
+ ]
+}
