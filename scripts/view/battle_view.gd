@@ -193,7 +193,7 @@ func perform(events: Array):
 			"death": await do_death(e)
 			"promote": await do_promote(e)
 			"ability": await do_ability(e)
-			"damage", "block", "heal", "status": await do_effect(e)
+			"damage", "block", "heal", "status", "shield": await do_effect(e)
 			"summon": await do_summon(e)
 			"push": await do_push(e)
 			"hazard", "hazard_end": await do_hazard(e)
@@ -252,14 +252,19 @@ func settle():
 		if not a.player.current_animation in ["idle"]:
 			a.idle()
 
-func turn(a: PieceActor, yaw: float, time := 0.16):
+func start_turn(a: PieceActor, yaw: float, time := 0.16) -> Tween:
 	var from = a.rotation.y
 	var to = from + wrapf(yaw - from, -PI, PI)
 	if absf(to - from) < 0.05:
-		return
-	var t = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+		return null
+	var t = a.create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	t.tween_property(a, "rotation:y", to, time / speed)
-	await t.finished
+	return t
+
+func turn(a: PieceActor, yaw: float, time := 0.16):
+	var t = start_turn(a, yaw, time)
+	if t:
+		await t.finished
 
 func travel(a: PieceActor, to: Vector3, run := false):
 	var from = a.position
@@ -286,12 +291,15 @@ func travel(a: PieceActor, to: Vector3, run := false):
 func footsteps(a: PieceActor, time: float):
 	var key = "gallop" if a.cls == "knight" else ("step_heavy" if a.cls == "rook" else "step")
 	var n = maxi(1, int(time / (0.5 if a.cls == "knight" else 0.24)))
+	var t = a.create_tween()
 	for i in n:
-		if is_instance_valid(a):
-			Sound.cue_at(key, a.position, 0.55)
-			if a.cls == "rook":
-				fx.dust(a.position, 0.35)
-		await get_tree().create_timer(time / n).timeout
+		t.tween_callback(footfall.bind(a, key))
+		t.tween_interval(time / n)
+
+func footfall(a: PieceActor, key: String):
+	Sound.cue_at(key, a.position, 0.55)
+	if a.cls == "rook":
+		fx.dust(a.position, 0.35)
 
 ## Close-up with a clear line of sight: statues right in front of the lens step out of the picture.
 func film_duel(a: Vector3, b: Vector3, tall: float, stars: Array):
@@ -339,7 +347,7 @@ func do_attack(e: Dictionary, rest: Array):
 		await travel(a, stand, true)
 	a.player.play("idle", 0.1)
 	if v:
-		turn(v, atan2(stand.x - goal.x, stand.z - goal.z), 0.2)
+		start_turn(v, atan2(stand.x - goal.x, stand.z - goal.z), 0.2)
 	await turn(a, atan2(goal.x - a.position.x, goal.z - a.position.z), 0.12)
 	Sound.voice(a.army, a.cls, "cry" if kills else "grunt")
 	if SWING_SOUND[a.cls] != "":
@@ -372,10 +380,21 @@ func cut_back(time := 0.4):
 	for a in actors.values():
 		a.visible = true
 
+## Counted in real time by _process, so it can never outlive the scene.
+var slow_until = 0
+
 func slow_motion():
 	Engine.time_scale = 0.28
-	await get_tree().create_timer(0.42, true, false, true).timeout
-	Engine.time_scale = 30.0 if skipping else 1.0
+	slow_until = Time.get_ticks_msec() + 420
+
+func _process(_dt):
+	if slow_until > 0 and Time.get_ticks_msec() >= slow_until:
+		slow_until = 0
+		if Engine.time_scale < 1.0:
+			Engine.time_scale = 30.0 if skipping else 1.0
+
+func _exit_tree():
+	Engine.time_scale = 1.0
 
 func do_death(e: Dictionary):
 	var v: PieceActor = actors.get(e.at)
@@ -420,7 +439,7 @@ func do_ability(e: Dictionary):
 	var ops = info.get("effects", []).map(func(q): return q.op)
 	var c: Color = a.look.glow if a else Color.WHITE
 	if a:
-		turn(a, a.face_to(square_pos(e.target)) if e.target != e.from and e.target >= 0 else home_yaw(a))
+		start_turn(a, a.face_to(square_pos(e.target)) if e.target != e.from and e.target >= 0 else home_yaw(a))
 		Sound.voice(a.army, a.cls, "cry")
 		fx.ring(a.position, c, 0.9, 0.6)
 		fx.burst(a.position, c, 30, {"size": 0.12, "speed": 1.8, "life": 0.8, "gravity": 1.8, "radius": 0.35, "spread": 20.0})
@@ -474,8 +493,8 @@ func do_effect(e: Dictionary):
 			fx.glow(a.position + Vector3(0, 0.7, 0), Color(0.5, 0.8, 1.0), 1.4)
 			Sound.cue_at("shield_block", a.position)
 			await wait(0.3)
-		"heal":
-			fx.burst(a.position, Color(0.5, 1.0, 0.6), 22, {"size": 0.12, "speed": 1.5, "gravity": 1.2, "life": 1.0, "radius": 0.3, "spread": 15.0})
+		"heal", "shield":
+			fx.burst(a.position, Color(0.5, 1.0, 0.6) if e.t == "heal" else Color(0.45, 0.75, 1.0), 22, {"size": 0.12, "speed": 1.5, "gravity": 1.2, "life": 1.0, "radius": 0.3, "spread": 15.0})
 			Sound.cue_at("heal", a.position)
 			await wait(0.16)
 		"status":

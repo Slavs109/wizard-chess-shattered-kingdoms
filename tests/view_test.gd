@@ -1,4 +1,4 @@
-extends SceneTree
+extends Node
 ## Plays whole games through the real 3D view and checks that the picture always equals the rules.
 var failures = 0
 
@@ -23,15 +23,22 @@ func units_of(g) -> Array:
 			out.append({"square": i, "kind": u.kind, "color": u.color, "special": u.get("special", "")})
 	return out
 
-func _initialize():
-	await process_frame
+var root: Window
+
+func _ready():
+	root = get_tree().root
+	await get_tree().process_frame
 	var seen = {}
 	var random = RandomNumberGenerator.new()
 	random.seed = 11
-	for round_ in 6:
+	for round_ in 10:
 		var fantasy = round_ >= 2
-		var arena = ["royal", "crypt", "forest", "volcano", "temple", "citadel"][round_]
-		var g = FantasyMatch.create({"arena": arena, "seed": round_, "hazards": FantasyData.arena_hazards(arena), "mana": {"1": 10, "-1": 10}}) if fantasy else ChessMatch.new()
+		var arena = ["royal", "crypt", "forest", "volcano", "temple", "citadel"][round_ % 6]
+		var g
+		if fantasy:
+			g = FantasyMatch.create({"arena": arena, "seed": round_, "hazards": FantasyData.arena_hazards(arena), "mana": {"1": 5, "-1": 5}})
+		else:
+			g = ChessMatch.new()
 		if round_ == 1:
 			g = ChessMatch.from_fen("r3k2r/pPp2ppp/8/3pP3/8/8/P1P2PpP/R3K2R w KQkq d6 0 1")
 		var v = BattleView.new()
@@ -44,7 +51,7 @@ func _initialize():
 			if list.is_empty() or g.status() != "":
 				break
 			# prefer eventful actions so every kind of event is performed
-			var spicy = list.filter(func(a): return a.get("type") == "ability") if fantasy and n % 2 == 0 else list.filter(func(a): return v.actors.has(a.get("to", -1)) or a.get("flag", "") != "" or a.get("promotion", 0))
+			var spicy = list.filter(func(a): return a.get("type") == "ability" and not FantasyData.ability(a.id).get("ultimate", false)) if fantasy and n % 2 == 0 else list.filter(func(a): return v.actors.has(a.get("to", -1)) or a.get("flag", "") != "" or a.get("promotion", 0))
 			var pick = (spicy if spicy.size() else list)
 			var a = pick[random.randi() % pick.size()]
 			v.turn_color = g.s[FantasyMatch.TURN] if fantasy else g.position.turn
@@ -63,7 +70,7 @@ func _initialize():
 				v.show_hazards(g.hazards())
 			v.show_marks({"selected": 0, "moves": [1], "captures": [2], "targets": [3], "last": [4, 5], "check": 6})
 		v.queue_free()
-		await process_frame
+		await get_tree().process_frame
 	Engine.time_scale = 1.0
 	for t in ["move", "attack", "death", "castle", "promote", "ability", "damage", "status", "hazard"]:
 		expect(seen.get(t, 0) > 0, "event performed: " + t)
@@ -77,4 +84,4 @@ func _initialize():
 			for c in ["attack1", "attack2"]:
 				expect(info[c].contact < info[c].length and info[c].length <= 1.85, "%s %s length" % [cls, c])
 	print("view failures: ", failures)
-	quit(1 if failures else 0)
+	get_tree().quit(1 if failures else 0)

@@ -1,7 +1,10 @@
-extends SceneTree
+extends Node
 ## Renders each level's `illustration` scene from data/campaign.json. OUT=folder IDS=a,b godot --script tools/art/story/stage.gd
 const AT = {"idle": 0.8, "attack": -1.0, "walk": 0.2, "hit": 0.18, "cheer": 0.5, "death": 0.7, "block": 0.3, "cast": 0.7}
-func _initialize():
+var root: Window
+
+func _ready():
+	root = get_tree().root
 	var out = OS.get_environment("OUT")
 	var only = OS.get_environment("IDS")
 	var levels = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign.json")).levels
@@ -12,7 +15,7 @@ func _initialize():
 		var s = l.illustration
 		var v = BattleView.new()
 		root.add_child(v)
-		await process_frame
+		await get_tree().process_frame
 		v.setup(s.arena, "", {}, {"quality": 2})
 		var hero = Vector3.ZERO
 		for p in s.pieces:
@@ -36,9 +39,9 @@ func _initialize():
 		v.rig.cam.look_at_from_position(Vector3(c.from[0], c.from[1], c.from[2]), Vector3(c.look[0], c.look[1], c.look[2]))
 		v.rig.cam.h_offset = 0
 		for i in 14:
-			await process_frame
+			await get_tree().process_frame
 		root.get_texture().get_image().save_png("%s/%s.png" % [out, l.id])
 		print("stage ", l.id)
 		v.queue_free()
-		await process_frame
-	quit()
+		await get_tree().process_frame
+	get_tree().quit()

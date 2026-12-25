@@ -52,7 +52,10 @@ func start(a, s: Dictionary):
 	fantasy = spec.get("mode", "classic") == "fantasy"
 	player = int(spec.get("player", 1))
 	if spec.get("snapshot"):
-		game = FantasyMatch.restore(spec.snapshot) if fantasy else ChessMatch.restore(spec.snapshot)
+		if fantasy:
+			game = FantasyMatch.restore(spec.snapshot)
+		else:
+			game = ChessMatch.restore(spec.snapshot)
 	elif not lesson.is_empty():
 		load_step_game(lesson.steps[0])
 	elif not level.is_empty():
@@ -166,7 +169,7 @@ func think():
 	var is_fantasy = fantasy
 	thread = Thread.new()
 	thread.start(func():
-		return (FantasyAI.new() if is_fantasy else ChessAI.new()).choose(copy, difficulty, [500, 1200, 2600][difficulty]))
+		return ask(copy, is_fantasy, difficulty, [500, 1200, 2600][difficulty]))
 	while is_inside_tree() and thread.is_alive():
 		await get_tree().process_frame
 	var a = thread.wait_to_finish()
@@ -178,6 +181,12 @@ func think():
 		if not a.has("type"):
 			a.type = "move"
 		await play(a)
+
+## Written as a plain `if`: a ternary that mixes two script classes corrupts memory in Godot 4.3-4.5 (see tests/lint.py).
+static func ask(copy, is_fantasy: bool, difficulty: int, budget: int):
+	if is_fantasy:
+		return FantasyAI.new().choose(copy, difficulty, budget)
+	return ChessAI.new().choose(copy, difficulty, budget)
 
 func play(a: Dictionary):
 	var color = turn()
@@ -285,7 +294,7 @@ func show_hint():
 	var copy = game.copy()
 	var is_fantasy = fantasy
 	thread = Thread.new()
-	thread.start(func(): return (FantasyAI.new() if is_fantasy else ChessAI.new()).choose(copy, 2, 1500))
+	thread.start(func(): return ask(copy, is_fantasy, 2, 1500))
 	while is_inside_tree() and thread.is_alive():
 		await get_tree().process_frame
 	var a = thread.wait_to_finish()

@@ -67,8 +67,13 @@ func burst(at: Vector3, color: Color, count: int, o: Dictionary = {}) -> CPUPart
 	add_child(p)
 	p.emitting = true
 	if p.one_shot:
-		get_tree().create_timer(p.lifetime * 2.0 + 0.2).timeout.connect(func(): if is_instance_valid(p): p.queue_free())
+		expire(p, p.lifetime * 2.0 + 0.2)
 	return p
+
+func expire(n: Node, after: float):
+	var t = n.create_tween()
+	t.tween_interval(after)
+	t.tween_callback(n.queue_free)
 
 func dust(at: Vector3, power := 1.0):
 	burst(at + Vector3(0, 0.1, 0), Color(0.62, 0.57, 0.50, 0.42), int(16 * power), {"size": 0.55, "speed": 1.6 * power, "life": 1.1, "gravity": 0.25, "damp": 1.6, "radius": 0.25, "add": false, "grow": true, "spread": 80.0})
@@ -86,7 +91,7 @@ func glow(at: Vector3, color: Color, size: float, time := 0.35):
 	m.mesh = q
 	add_child(m)
 	m.position = at
-	var t = create_tween()
+	var t = m.create_tween()
 	t.tween_property(mat, "albedo_color:a", 0.0, time).from(0.75 if reduced else 1.0)
 	t.parallel().tween_property(m, "scale", Vector3.ONE * 1.5, time).from(Vector3.ONE * 0.5)
 	t.tween_callback(m.queue_free)
@@ -109,7 +114,7 @@ func ring(at: Vector3, color: Color, radius: float, time := 0.5):
 	add_child(m)
 	m.position = at + Vector3(0, 0.06, 0)
 	m.scale = Vector3(0.1, 0.15, 0.1)
-	var t = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	var t = m.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	t.tween_property(m, "scale", Vector3(radius, 0.12, radius), time)
 	t.parallel().tween_property(mat, "albedo_color:a", 0.0, time)
 	t.tween_callback(m.queue_free)
@@ -138,7 +143,7 @@ func pillar(at: Vector3, color: Color, height := 3.2, time := 0.8, width := 0.42
 	m.mesh = c
 	add_child(m)
 	m.position = at + Vector3(0, height / 2.0, 0)
-	var t = create_tween()
+	var t = m.create_tween()
 	t.tween_property(m, "scale", Vector3(1, 1, 1), time * 0.25).from(Vector3(0.1, 1, 0.1))
 	t.tween_property(mat, "albedo_color:a", 0.0, time * 0.75)
 	t.tween_callback(m.queue_free)
@@ -167,7 +172,7 @@ func bolt(from: Vector3, to: Vector3, color: Color, time := 0.3):
 	await t.finished
 	core.queue_free()
 	trail.emitting = false
-	get_tree().create_timer(0.8).timeout.connect(func(): if is_instance_valid(n): n.queue_free())
+	expire(n, 0.8)
 	glow(to, color, 1.7)
 	ring(Vector3(to.x, 0, to.z), color, 0.9, 0.4)
 	sparks(to, color, 1.3)
@@ -220,7 +225,7 @@ func _process(dt):
 			if c.stay:
 				rubble.append(n)
 				# resting pieces shrink a little so they never hide a living statue
-				var t = create_tween()
+				var t = n.create_tween()
 				t.tween_property(n, "scale", n.scale * 0.62, 0.5)
 				t.parallel().tween_property(n, "global_position:y", floor_y + c.r * 0.35, 0.5)
 				while rubble.size() > MAX_RUBBLE * (quality + 1) / 3:
@@ -228,7 +233,7 @@ func _process(dt):
 					if is_instance_valid(old):
 						old.queue_free()
 			else:
-				var t = create_tween()
+				var t = n.create_tween()
 				t.tween_property(n, "scale", Vector3.ONE * 0.01, 0.35)
 				t.tween_callback(n.queue_free)
 			chunks.remove_at(i)
