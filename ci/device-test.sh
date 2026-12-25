@@ -11,7 +11,16 @@ shot() { sleep 1; adb exec-out screencap -p > "$out/$1.png"; }
 tap() { adb shell input tap "${points[$1]%,*}" "${points[$1]#*,}"; sleep 0.7; }
 sq() { local f; f=$(printf '%d' "'${1:0:1}"); echo $(((8 - ${1:1:1}) * 8 + f - 97)); }
 move() { tap "$(sq "$1")"; tap "$(sq "$2")"; }
-last() { local got; got="$(events | tail -1 | sed 's/ *$//')"; [[ "$got" == "WCTEST $1" ]] || fail "expected '$1', got '$got'"; echo "ok: $1"; }
+last() {
+  local got
+  for _ in 1 2 3 4 5; do
+    got="$(events | tail -1 | sed 's/ *$//')"
+    [[ "$got" == "WCTEST $1" ]] && { echo "ok: $1"; return; }
+    sleep 1
+  done
+  adb shell dumpsys window windows | tr -d '\r' | grep -E 'Window #|mCurrentFocus' || true
+  fail "expected '$1', got '$got'"
+}
 count() { events | wc -l; }
 
 play() {
@@ -40,6 +49,10 @@ play() {
   shot "$name-checkmate"
 }
 
+# Android shows "Viewing full screen" over the top of the first full-screen app and it takes
+# every tap there until dismissed. Report it, then mark it as seen, as a player's "Got it" does.
+adb shell dumpsys window windows | tr -d '\r' | grep -i -m1 'ImmersiveModeConfirmation' && echo "full-screen notice was showing" || echo "no full-screen notice"
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd connectivity airplane-mode enable
 play portrait 0
 play landscape 1
