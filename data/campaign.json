@@ -35,7 +35,7 @@
    "name": "level.legion_01.name",
    "intro": "level.legion_01.intro",
    "outro": "level.legion_01.outro",
-   "map": [0.1,0.9],
+   "map": [0.094, 0.841],
    "arena": "royal",
    "fantasy": false,
    "config": {
@@ -128,7 +128,7 @@
    "name": "level.legion_02.name",
    "intro": "level.legion_02.intro",
    "outro": "level.legion_02.outro",
-   "map": [0.21,0.8],
+   "map": [0.181, 0.719],
    "arena": "royal",
    "fantasy": false,
    "config": {
@@ -237,7 +237,7 @@
    "name": "level.legion_03.name",
    "intro": "level.legion_03.intro",
    "outro": "level.legion_03.outro",
-   "map": [0.11,0.68],
+   "map": [0.119, 0.542],
    "arena": "royal",
    "fantasy": true,
    "config": {
@@ -376,7 +376,7 @@
    "name": "level.legion_04.name",
    "intro": "level.legion_04.intro",
    "outro": "level.legion_04.outro",
-   "map": [0.27,0.63],
+   "map": [0.213, 0.352],
    "arena": "forest",
    "fantasy": true,
    "config": {
@@ -489,7 +489,7 @@
    "name": "level.legion_05.name",
    "intro": "level.legion_05.intro",
    "outro": "level.legion_05.outro",
-   "map": [0.39,0.72],
+   "map": [0.319, 0.464],
    "arena": "forest",
    "fantasy": true,
    "config": {
@@ -591,7 +591,7 @@
    "name": "level.legion_06.name",
    "intro": "level.legion_06.intro",
    "outro": "level.legion_06.outro",
-   "map": [0.42,0.54],
+   "map": [0.306, 0.701],
    "arena": "temple",
    "fantasy": false,
    "config": {
@@ -700,7 +700,7 @@
    "name": "level.legion_07.name",
    "intro": "level.legion_07.intro",
    "outro": "level.legion_07.outro",
-   "map": [0.52,0.42],
+   "map": [0.431, 0.814],
    "arena": "temple",
    "fantasy": true,
    "config": {
@@ -822,7 +822,7 @@
    "name": "level.legion_08.name",
    "intro": "level.legion_08.intro",
    "outro": "level.legion_08.outro",
-   "map": [0.4,0.31],
+   "map": [0.512, 0.639],
    "arena": "temple",
    "fantasy": true,
    "config": {
@@ -967,7 +967,7 @@
    "name": "level.legion_09.name",
    "intro": "level.legion_09.intro",
    "outro": "level.legion_09.outro",
-   "map": [0.6,0.27],
+   "map": [0.45, 0.421],
    "arena": "volcano",
    "fantasy": false,
    "config": {
@@ -1069,7 +1069,7 @@
    "name": "level.legion_10.name",
    "intro": "level.legion_10.intro",
    "outro": "level.legion_10.outro",
-   "map": [0.76,0.36],
+   "map": [0.406, 0.201],
    "arena": "volcano",
    "fantasy": true,
    "config": {
@@ -1180,7 +1180,7 @@
    "name": "level.legion_11.name",
    "intro": "level.legion_11.intro",
    "outro": "level.legion_11.outro",
-   "map": [0.7,0.54],
+   "map": [0.562, 0.154],
    "arena": "crypt",
    "fantasy": true,
    "config": {
@@ -1302,7 +1302,7 @@
    "name": "level.legion_12.name",
    "intro": "level.legion_12.intro",
    "outro": "level.legion_12.outro",
-   "map": [0.82,0.66],
+   "map": [0.644, 0.359],
    "arena": "crypt",
    "fantasy": false,
    "config": {
@@ -1388,7 +1388,7 @@
    "name": "level.legion_13.name",
    "intro": "level.legion_13.intro",
    "outro": "level.legion_13.outro",
-   "map": [0.92,0.52],
+   "map": [0.694, 0.606],
    "arena": "crypt",
    "fantasy": true,
    "config": {
@@ -1531,7 +1531,7 @@
    "name": "level.legion_14.name",
    "intro": "level.legion_14.intro",
    "outro": "level.legion_14.outro",
-   "map": [0.89,0.2],
+   "map": [0.8, 0.743],
    "arena": "citadel",
    "fantasy": true,
    "config": {
@@ -1657,7 +1657,7 @@
    "name": "level.legion_15.name",
    "intro": "level.legion_15.intro",
    "outro": "level.legion_15.outro",
-   "map": [0.7,0.08],
+   "map": [0.887, 0.402],
    "arena": "citadel",
    "fantasy": true,
    "config": {
@@ -1772,7 +1772,7 @@
    "name": "level.undead_01.name",
    "intro": "level.undead_01.intro",
    "outro": "level.undead_01.outro",
-   "map": [0.9,0.68],
+   "map": [0.906, 0.823],
    "arena": "crypt",
    "fantasy": false,
    "config": {
@@ -1858,7 +1858,7 @@
    "name": "level.undead_02.name",
    "intro": "level.undead_02.intro",
    "outro": "level.undead_02.outro",
-   "map": [0.8,0.78],
+   "map": [0.8, 0.858],
    "arena": "crypt",
    "fantasy": false,
    "config": {
@@ -1967,7 +1967,7 @@
    "name": "level.undead_03.name",
    "intro": "level.undead_03.intro",
    "outro": "level.undead_03.outro",
-   "map": [0.71,0.66],
+   "map": [0.7, 0.719],
    "arena": "crypt",
    "fantasy": true,
    "config": {
@@ -2099,7 +2099,7 @@
    "name": "level.undead_04.name",
    "intro": "level.undead_04.intro",
    "outro": "level.undead_04.outro",
-   "map": [0.55,0.7],
+   "map": [0.825, 0.577],
    "arena": "forest",
    "fantasy": true,
    "config": {
@@ -2218,7 +2218,7 @@
    "name": "level.undead_05.name",
    "intro": "level.undead_05.intro",
    "outro": "level.undead_05.outro",
-   "map": [0.44,0.6],
+   "map": [0.894, 0.377],
    "arena": "forest",
    "fantasy": true,
    "config": {
@@ -2320,7 +2320,7 @@
    "name": "level.undead_06.name",
    "intro": "level.undead_06.intro",
    "outro": "level.undead_06.outro",
-   "map": [0.6,0.5],
+   "map": [0.769, 0.21],
    "arena": "volcano",
    "fantasy": true,
    "config": {
@@ -2449,7 +2449,7 @@
    "name": "level.undead_07.name",
    "intro": "level.undead_07.intro",
    "outro": "level.undead_07.outro",
-   "map": [0.76,0.44],
+   "map": [0.644, 0.341],
    "arena": "volcano",
    "fantasy": false,
    "config": {
@@ -2543,7 +2543,7 @@
    "name": "level.undead_08.name",
    "intro": "level.undead_08.intro",
    "outro": "level.undead_08.outro",
-   "map": [0.8,0.28],
+   "map": [0.569, 0.557],
    "arena": "volcano",
    "fantasy": true,
    "config": {
@@ -2661,7 +2661,7 @@
    "name": "level.undead_09.name",
    "intro": "level.undead_09.intro",
    "outro": "level.undead_09.outro",
-   "map": [0.62,0.3],
+   "map": [0.506, 0.788],
    "arena": "temple",
    "fantasy": false,
    "config": {
@@ -2763,7 +2763,7 @@
    "name": "level.undead_10.name",
    "intro": "level.undead_10.intro",
    "outro": "level.undead_10.outro",
-   "map": [0.45,0.4],
+   "map": [0.369, 0.823],
    "arena": "temple",
    "fantasy": true,
    "config": {
@@ -2871,7 +2871,7 @@
    "name": "level.undead_11.name",
    "intro": "level.undead_11.intro",
    "outro": "level.undead_11.outro",
-   "map": [0.27,0.62],
+   "map": [0.294, 0.63],
    "arena": "royal",
    "fantasy": true,
    "config": {
@@ -2981,7 +2981,7 @@
    "name": "level.undead_12.name",
    "intro": "level.undead_12.intro",
    "outro": "level.undead_12.outro",
-   "map": [0.15,0.78],
+   "map": [0.406, 0.456],
    "arena": "royal",
    "fantasy": false,
    "config": {
@@ -3074,7 +3074,7 @@
    "name": "level.undead_13.name",
    "intro": "level.undead_13.intro",
    "outro": "level.undead_13.outro",
-   "map": [0.09,0.58],
+   "map": [0.362, 0.225],
    "arena": "royal",
    "fantasy": true,
    "config": {
@@ -3207,7 +3207,7 @@
    "name": "level.undead_14.name",
    "intro": "level.undead_14.intro",
    "outro": "level.undead_14.outro",
-   "map": [0.3,0.18],
+   "map": [0.206, 0.246],
    "arena": "citadel",
    "fantasy": true,
    "config": {
@@ -3326,7 +3326,7 @@
    "name": "level.undead_15.name",
    "intro": "level.undead_15.intro",
    "outro": "level.undead_15.outro",
-   "map": [0.56,0.08],
+   "map": [0.119, 0.508],
    "arena": "citadel",
    "fantasy": true,
    "config": {

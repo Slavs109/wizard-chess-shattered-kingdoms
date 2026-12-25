@@ -2,6 +2,10 @@ class_name BattleScreen
 extends Control
 ## One battle from first move to result. Works for classic and fantasy, campaign, quick play, two players and lessons.
 signal finished(report: Dictionary)
+var layout_due = true
+var layout_points = PackedStringArray()
+var camera_seen = Transform3D()
+var still = 0
 var app
 var spec: Dictionary # {mode, level, arena, board, difficulty, player (1,-1,0 = both), snapshot, lesson, looks}
 var game
@@ -138,6 +142,7 @@ func mine() -> bool:
 	return not over and not thinking and not view.busy and (player == 0 or turn() == player)
 
 func reset_board():
+	log_layout()
 	view.populate(units())
 	if fantasy:
 		view.show_hazards(game.hazards())
@@ -732,6 +737,14 @@ func settings_changed():
 func _process(_dt):
 	if skip_button:
 		skip_button.visible = view.busy
+	var seen = view.rig.cam.global_transform
+	still = still + 1 if seen.is_equal_approx(camera_seen) else 0
+	camera_seen = seen
+	if still == 0:
+		layout_due = true
+	elif layout_due and still >= 4 and not view.rig.film and not view.busy:
+		layout_due = false
+		write_layout()
 
 func _exit_tree():
 	Engine.time_scale = 1.0
@@ -743,16 +756,12 @@ func touch_point(i: int) -> Vector2:
 	var a = view.actors.get(i)
 	return view.rig.cam.unproject_position(view.square_pos(i) + Vector3(0, a.height() * 0.62 if a else 0.0, 0))
 
-## Logs where every square and button is, for the emulator test.
+## Logs where every square and button is, for the emulator test, once the camera has come to rest.
 func log_layout():
-	if not is_inside_tree():
-		return
-	for i in 2:
-		await get_tree().process_frame
-		if not is_inside_tree():
-			return
-	if view.rig.film:
-		return
+	layout_due = true
+	still = 0
+
+func write_layout():
 	var to_screen = get_window().get_screen_transform()
 	var points = PackedStringArray()
 	for i in 64:
@@ -761,4 +770,5 @@ func log_layout():
 	for b in [undo_button, bar.get_node("Menu")]:
 		var p = to_screen * b.get_global_rect().get_center()
 		points.append("%d,%d" % [p.x, p.y])
+	layout_points = points
 	app.trace("layout %dx%d %s" % [get_window().size.x, get_window().size.y, " ".join(points)])

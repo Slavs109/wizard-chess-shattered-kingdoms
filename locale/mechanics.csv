@@ -1,6 +1,6 @@
 keys,en,es
 ability.shield_wall.name,Shield Wall,Muro de Escudos
-ability.shield_wall.desc,Gives a shield of 15 to this pawn and every adjacent ally.,Da un escudo de 15 a este peón y a cada aliado adyacente.
+ability.shield_wall.desc,Gives a shield of 10 to this pawn and every adjacent ally.,Da un escudo de 10 a este peón y a cada aliado adyacente.
 ability.lance_charge.name,Lance Charge,Carga de Lanza
 ability.lance_charge.desc,"Gallops up to 4 squares in a straight line, deals 30 damage to the first enemy and knocks it back.","Galopa hasta 4 casillas en línea recta, inflige 30 de daño al primer enemigo y lo hace retroceder."
 ability.holy_light.name,Holy Light,Luz Sagrada

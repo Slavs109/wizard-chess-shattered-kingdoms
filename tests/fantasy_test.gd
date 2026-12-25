@@ -132,7 +132,7 @@ func combat():
 func abilities():
 	var m = scene({0:-6, 63:6, 35:1, 36:1, 28:4, 20:4})
 	cast(m, "shield_wall", 35, 35)
-	expect([m.unit_at(35).shield, m.unit_at(36).shield, m.unit_at(28).shield, m.unit_at(20).shield, m.mana(1)], [15,15,15,0,8], "shield_wall")
+	expect([m.unit_at(35).shield, m.unit_at(36).shield, m.unit_at(28).shield, m.unit_at(20).shield, m.mana(1)], [10,10,10,0,8], "shield_wall")
 	expect(m.abilities_for(35)[0].cooldown_left, 4, "cooldown starts")
 	m = scene({0:-6, 63:6, 35:2, 19:-4, 3:-4})
 	var events = cast(m, "lance_charge", 35, 19)

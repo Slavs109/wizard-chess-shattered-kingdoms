@@ -86,6 +86,17 @@ func _ready():
 	await app.open_battle({"mode": "classic", "arena": "temple", "player": 0})
 	await get_tree().create_timer(1.6).timeout
 	var b: BattleScreen = app.battle
+	# the device test taps where the log says the squares are: that must be the resting view, not the opening sweep
+	for i in 300:
+		if b.layout_points.size():
+			break
+		await get_tree().process_frame
+	expect(b.layout_points.size() == 66, "layout logged after the opening sweep")
+	if b.layout_points.size() == 66:
+		var to_screen = b.get_window().get_screen_transform()
+		for i in 64:
+			var at = b.layout_points[i].split(",")
+			expect(Vector2(int(at[0]), int(at[1])).distance_to(to_screen * b.touch_point(i)) < 12.0, "logged square %d is where it is drawn" % i)
 	b.view.rig.go(0, 57, 1, 0.01)
 	await get_tree().create_timer(0.1).timeout
 	tap(60); tap(44)
