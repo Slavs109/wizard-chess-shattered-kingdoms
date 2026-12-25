@@ -20,7 +20,7 @@ const BODY = {
 }
 const ARMY = {
 	"legion": {"cloth": Color(0.50, 0.075, 0.085), "dark": Color(0.55, 0.48, 0.42), "glow": Color(0.35, 0.85, 1.0), "trim": "gold", "trim_tint": Color(1.0, 0.95, 0.85)},
-	"undead": {"cloth": Color(0.13, 0.20, 0.17), "dark": Color(0.42, 0.42, 0.50), "glow": Color(0.35, 1.0, 0.45), "trim": "bronze", "trim_tint": Color(0.95, 1.0, 0.9)},
+	"undead": {"cloth": Color(0.16, 0.29, 0.23), "dark": Color(0.62, 0.62, 0.74), "glow": Color(0.35, 1.0, 0.45), "trim": "bronze", "trim_tint": Color(0.95, 1.0, 0.9)},
 }
 const TRIMS = {"trim_gold": ["gold", Color(1.0, 0.95, 0.85)], "trim_silver": ["steel", Color(1.15, 1.17, 1.22)], "trim_bronze": ["bronze", Color(0.95, 1.0, 0.9)], "trim_crimson": ["steel", Color(0.75, 0.10, 0.13)], "trim_verdant": ["steel", Color(0.13, 0.52, 0.30)], "trim_midnight": ["steel", Color(0.13, 0.18, 0.52)]}
 const STYLES = {"weapon_plain": [-1, 0.0], "weapon_gilded": [1, 0.0], "weapon_runed": [1, 0.8], "weapon_ember": [2, 1.4], "weapon_frost": [0, 1.2]}
@@ -54,6 +54,7 @@ static func fill(m: ShaderMaterial, army: String, look: Dictionary):
 	m.set_shader_parameter("glow_color", look.glow)
 	m.set_shader_parameter("rough", Vector4(b.rough, 0.30, 0.82, 0.5))
 	m.set_shader_parameter("metal", Vector4(b.metal, 0.9, 0.0, 0.1 if army == "legion" else 0.6))
+	m.set_shader_parameter("fill", 0.06 if army == "legion" else 0.34)
 	m.set_shader_parameter("sheen", Color(0.10, 0.09, 0.07) if army == "legion" else Color(0.42, 0.46, 0.62))
 	m.set_shader_parameter("vein_glow", b.get("veins", 0.0))
 
@@ -77,6 +78,7 @@ static func stone(army: String, look: Dictionary, weapon := false) -> ShaderMate
 		m.set_shader_parameter("metal", Vector4(0.9, 0.9, 0.0, 0.0))
 		if look.blade_glow > 0.0:
 			m.set_shader_parameter("glow_color", look.blade)
-			m.set_shader_parameter("sheen", Color(0.10, 0.09, 0.07) if army == "legion" else Color(0.42, 0.46, 0.62))
+			m.set_shader_parameter("fill", 0.06 if army == "legion" else 0.34)
+	m.set_shader_parameter("sheen", Color(0.10, 0.09, 0.07) if army == "legion" else Color(0.42, 0.46, 0.62))
 	m.set_shader_parameter("vein_glow", look.blade_glow)
 	return m

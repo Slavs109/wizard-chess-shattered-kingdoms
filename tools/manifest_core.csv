@@ -1,0 +1,101 @@
+path,source,author,license,attribution,modifications,verification_status
+assets/models/characters/legion_bishop.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_bishop_broken.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_bishop_mask.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_bishop_nrm.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_king.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_king_broken.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_king_mask.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_king_nrm.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_knight.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_knight_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_knight_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_knight_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_pawn.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_pawn_broken.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_pawn_mask.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_pawn_nrm.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_queen.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_queen_broken.glb,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_queen_mask.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_queen_nrm.png,"tools/art/chars; faces from MakeHuman base mesh and targets, github.com/makehumancommunity/makehuman a8bc2d54",Claude for Slavs109; MakeHuman team (face shape),project-owned; CC0-1.0 face shape,MakeHuman credited in app,"sculpted, reduced, baked",licence read in repository
+assets/models/characters/legion_rook.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_rook_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_rook_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/legion_rook_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_bishop.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_bishop_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_bishop_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_bishop_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_king.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_king_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_king_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_king_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_knight.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_knight_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_knight_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_knight_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_pawn.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_pawn_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_pawn_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_pawn_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_queen.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_queen_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_queen_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_queen_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_rook.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_rook_broken.glb,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_rook_mask.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/characters/undead_rook_nrm.png,tools/art/chars,Claude for Slavs109,project-owned,none,"sculpted, reduced, baked",verified original
+assets/models/weapons/hammer_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/hammer_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/hammer_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/lance_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/lance_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/lance_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/scepter_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/scepter_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/scepter_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/shield_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/shield_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/shield_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/spear_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/spear_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/spear_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/staff_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/staff_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/staff_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/sword_0.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/sword_1.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/models/weapons/sword_2.glb,tools/art/chars/weapons.py,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_01.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_02.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_03.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_04.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_05.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_06.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_07.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_08.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_09.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_10.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_11.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_12.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_13.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_14.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/legion_15.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_01.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_02.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_03.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_04.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_05.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_06.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_07.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_08.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_09.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_10.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_11.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_12.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_13.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_14.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+assets/story/undead_15.webp,tools/art/story,Claude for Slavs109,project-owned,none,none,verified original
+icon.svg,original,Claude for Slavs109,project-owned,none,none,verified original

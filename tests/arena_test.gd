@@ -74,6 +74,8 @@ func _arena(id: String, quality: int) -> void:
 
 ## Nothing above y=0 in the 11x11 play square; low slope outside it until the orbit sphere ends.
 func _clear_zone(id: String, slot: String, vertices: PackedVector3Array) -> void:
+	if slot.begins_with("leaf"):
+		return # leaf.gdshader dissolves foliage near the lens
 	var worst := Vector3.ZERO
 	for v in vertices:
 		var edge := maxf(absf(v.x), absf(v.z))

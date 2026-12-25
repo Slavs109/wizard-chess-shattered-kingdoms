@@ -35,8 +35,22 @@ func _ready():
 				v.fx.burst(a.position + Vector3(0, a.height(), 0), a.look.glow, 40, {"size": 0.12, "speed": 1.6, "life": 1.4})
 		var c = s.camera
 		v.rig.film = true
-		v.rig.cam.fov = float(c.get("fov", 40))
-		v.rig.cam.look_at_from_position(Vector3(c.from[0], c.from[1], c.from[2]), Vector3(c.look[0], c.look[1], c.look[2]))
+		# frame the cast, not the board: closer lens, aimed between the script's target and the statues
+		var middle = Vector3.ZERO
+		for a in v.actors.values():
+			middle += a.position + Vector3(0, a.height() * 0.6, 0)
+		middle /= maxf(1, v.actors.size())
+		var from = Vector3(c.from[0], c.from[1], c.from[2])
+		var look = Vector3(c.look[0], c.look[1], c.look[2]).lerp(middle, 0.7)
+		var wide = 0.0
+		for a in v.actors.values():
+			for up in [0.0, a.height()]:
+				var p = a.position + Vector3(0, up, 0) - from
+				if p.length() > 2.2:
+					wide = maxf(wide, p.angle_to(look - from))
+		v.rig.cam.keep_aspect = Camera3D.KEEP_HEIGHT
+		v.rig.cam.fov = clampf(rad_to_deg(wide) * 1.45, 17, float(c.get("fov", 40)))
+		v.rig.cam.look_at_from_position(from, look)
 		v.rig.cam.h_offset = 0
 		for i in 14:
 			await get_tree().process_frame

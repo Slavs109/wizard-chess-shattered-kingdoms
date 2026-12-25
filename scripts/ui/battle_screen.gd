@@ -743,9 +743,9 @@ func touch_point(i: int) -> Vector2:
 	var a = view.actors.get(i)
 	return view.rig.cam.unproject_position(view.square_pos(i) + Vector3(0, a.height() * 0.62 if a else 0.0, 0))
 
-## Debug builds log where every square and button is, for the emulator test.
+## Logs where every square and button is, for the emulator test.
 func log_layout():
-	if not OS.is_debug_build() or not is_inside_tree():
+	if not is_inside_tree():
 		return
 	for i in 2:
 		await get_tree().process_frame

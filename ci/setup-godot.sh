@@ -27,3 +27,9 @@ export/android/debug_keystore = "$HOME/.android/debug.keystore"
 export/android/debug_keystore_user = "androiddebugkey"
 export/android/debug_keystore_pass = "android"
 S
+# Export as a real release build. The throwaway key is only a placeholder for signing below.
+{
+  echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/.android/debug.keystore"
+  echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=androiddebugkey"
+  echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android"
+} >> "$GITHUB_ENV"

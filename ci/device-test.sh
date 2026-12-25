@@ -1,61 +1,71 @@
 #!/usr/bin/env bash
-# Plays the game by touch on the emulator, in both orientations and offline.
-# The debug build logs where each square is and every move it accepts.
+# Plays the release build by touch on the emulator, offline. The game logs its page, where its
+# buttons and squares are, and every move it accepts, so nothing here depends on fixed coordinates.
 set -euo pipefail
 pkg=com.slavs109.wizardchess
 out=emulator-diagnostics/wizard-chess; mkdir -p "$out"
 trap 'adb logcat -d > "$out/logcat.txt"; adb shell cmd connectivity airplane-mode disable || true; adb emu sensor set acceleration 0:9.81:0 || true' EXIT
-fail() { echo "FAILED: $*"; adb exec-out screencap -p > "$out/failed.png"; exit 1; }
-events() { adb logcat -d | tr -d '\r' | grep -o 'WCTEST .*' | grep -v layout || true; }
-shot() { sleep 1; adb exec-out screencap -p > "$out/$1.png"; }
-tap() { adb shell input tap "${points[$1]%,*}" "${points[$1]#*,}"; sleep 0.7; }
-sq() { local f; f=$(printf '%d' "'${1:0:1}"); echo $(((8 - ${1:1:1}) * 8 + f - 97)); }
-move() { tap "$(sq "$1")"; tap "$(sq "$2")"; }
-last() {
-  local got
-  for _ in 1 2 3 4 5; do
-    got="$(events | tail -1 | sed 's/ *$//')"
-    [[ "$got" == "WCTEST $1" ]] && { echo "ok: $1"; return; }
-    sleep 1
-  done
-  adb shell dumpsys window windows | tr -d '\r' | grep -E 'Window #|mCurrentFocus' || true
-  fail "expected '$1', got '$got'"
-}
-count() { events | wc -l; }
+log() { adb logcat -d -v brief | tr -d '\r' | grep -o 'WCTEST .*' || true; }
+fail() { echo "FAILED: $*"; log | grep -vE 'layout|buttons' | tail -20; adb exec-out screencap -p > "$out/failed.png"; adb shell dumpsys window windows | grep -E 'mCurrentFocus' || true; exit 1; }
+shot() { adb exec-out screencap -p > "$out/$1.png"; }
+# until <seconds> <regex>: wait for a line written since the last `mark`
+start=0
+mark() { start=$(log | wc -l); }
+since() { log | tail -n +$((start + 1)); }
+until_log() { local t=$1; for _ in $(seq 1 "$t"); do if grep -qE "$2" <<< "$(since)"; then echo "ok: $2"; return; fi; sleep 1; done; fail "waited ${t}s for: $2"; }
+open_app() { mark; adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null; until_log 180 'buttons menu'; }
+press() { # page button
+  local at; at="$(log | grep "WCTEST buttons $1 " | tail -1 | tr ' ' '\n' | grep "^$2:" | head -1 | cut -d: -f2 || true)"
+  [[ -n "$at" ]] || fail "no button $2 on page $1"; mark; adb shell input tap "${at%,*}" "${at#*,}"; }
+points() { read -r -a line <<< "$(log | grep 'WCTEST layout' | tail -1)"; [[ ${#line[@]} -eq 69 ]] || fail "no board layout"; p=("${line[@]:3}"); }
+touch_sq() { points; adb shell input tap "${p[$1]%,*}" "${p[$1]#*,}"; sleep 1.5; }
+moves() { log | grep -cE 'WCTEST move' || true; }
+battle_ready() { until_log 240 'WCTEST screen battle'; until_log 240 'WCTEST layout'; sleep 6; }
 
-play() {
-  local name=$1 rotation=$2 size
-  adb shell am force-stop "$pkg"
-  # The game follows the tilt sensor, so tilt the emulator itself.
-  adb emu sensor set acceleration "$rotation"
-  sleep 2; adb logcat -c
-  adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null
-  for _ in $(seq 1 30); do adb logcat -d | grep -q 'WCTEST layout' && break; sleep 1; done
-  sleep 4
-  read -r -a line <<< "$(adb logcat -d | tr -d '\r' | grep -o 'WCTEST layout .*' | tail -1)"
-  [[ ${#line[@]} -eq 69 ]] || fail "$name: no layout logged"
-  size=${line[2]}; points=("${line[@]:3}"); echo "$name window $size"
-  if [[ $name == portrait ]]; then (( ${size%x*} < ${size#*x} )) || fail "not portrait"; else (( ${size%x*} > ${size#*x} )) || fail "not landscape"; fi
-  shot "$name-start"
-  move e2 e4; last "move 52-36"
-  tap "$(sq e7)"; shot "$name-legal-moves"; tap "$(sq e5)"; last "move 12-28"
-  local n; n=$(count); move e1 e3; [[ $(count) -eq $n ]] || fail "illegal king move accepted"; echo "ok: illegal move refused"
-  tap 64; last undo
-  tap 65; last restart
-  move f2 f3; last "move 53-45"
-  move e7 e5; last "move 12-28"
-  move g2 g4; last "move 54-38"
-  move d8 h4; last "move 3-39 checkmate"
-  shot "$name-checkmate"
-}
-
-# Android shows "Viewing full screen" over the top of the first full-screen app and it takes
-# every tap there until dismissed. Report it, then mark it as seen, as a player's "Got it" does.
-grep -qi 'ImmersiveModeConfirmation' <<< "$(adb shell dumpsys window windows)" && echo "full-screen notice was showing" || echo "no full-screen notice"
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd connectivity airplane-mode enable
-play portrait 0:9.81:0
-play landscape 9.81:0:0
-adb shell pidof "$pkg" >/dev/null || fail "game is not running at the end"
-if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg"; then fail "errors in the log"; fi
+adb emu sensor set acceleration 0:9.81:0
+adb shell am force-stop "$pkg"; adb shell pm clear "$pkg" >/dev/null; adb logcat -c
+
+open_app; sleep 4; shot 01-menu
+press menu quick; until_log 60 'buttons quick'; shot 02-quick
+press quick fight; battle_ready; shot 03-battle
+before=$(moves)
+mark; touch_sq 52; shot 04-moves; touch_sq 36; until_log 40 'move 52-36'
+until_log 240 'move [0-9]+-[0-9]+ .*' ; for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done
+(( $(moves) >= before + 2 )) || fail "the computer did not answer"; echo "ok: computer replied"; sleep 12; shot 05-reply
+points; mark; adb shell input tap "${p[64]%,*}" "${p[64]#*,}"; until_log 60 'undo'
+sleep 5; mark; touch_sq 51; touch_sq 35; until_log 60 'move 51-35'; sleep 3
+
+# Killed mid-battle: the saved game must be offered and continue.
+adb shell am force-stop "$pkg"; sleep 2; open_app
+press menu continue; battle_ready; shot 06-resumed; echo "ok: battle resumed after a kill"
+
+# Background and return.
+mark; adb shell input keyevent HOME; sleep 4; adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
+adb shell pidof "$pkg" >/dev/null || fail "died in the background"
+
+# Tilt to landscape with the battle open: the board is laid out again and still playable.
+mark; adb emu sensor set acceleration 9.81:0:0; until_log 90 'WCTEST layout [0-9]+x'; sleep 6
+points; size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape
+adb emu sensor set acceleration 0:9.81:0; sleep 6
+
+# Campaign, story and armoury.
+adb shell am force-stop "$pkg"; sleep 2; open_app
+press menu campaign; until_log 60 'buttons sagas'; press sagas New0; until_log 60 'buttons map'; shot 08-map
+press map legion_01; until_log 60 'buttons level'; shot 09-story; press level fight; battle_ready; shot 10-campaign
+adb shell am force-stop "$pkg"; sleep 2; open_app
+press menu armory; until_log 60 'buttons army'; sleep 4; shot 11-armory; press army Tab_look; until_log 60 'buttons army'; sleep 3; shot 12-look
+adb shell am force-stop "$pkg"; sleep 1
+
+# Spanish device, a fantasy lesson.
+adb shell cmd locale set-app-locales "$pkg" --user 0 --locales es-MX || true
+open_app; sleep 3; shot 13-spanish
+press menu lessons; until_log 60 'buttons lessons'; shot 14-lessons
+press lessons Lesson_strike; battle_ready; sleep 4; shot 15-fantasy-lesson
+adb shell cmd locale set-app-locales "$pkg" --user 0 --locales "" || true
+
+adb shell pidof "$pkg" >/dev/null || fail "the game is not running at the end"
+adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|Graphics|Native Heap' | tee "$out/memory.txt" || true
+if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture"; then fail "errors in the device log"; fi
 echo "Gameplay checks passed"

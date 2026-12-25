@@ -1,7 +1,10 @@
 name: Android APK
+# Push to a branch: build and test. Push a tag such as v1.0.0: also publish a GitHub Release,
+# which needs the four signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD).
 on:
   push:
     branches: [main, 'android-**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -10,22 +13,39 @@ concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  signing:
+    # A public release must never go out with a throwaway key.
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      READY: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.KEYSTORE_PASSWORD != '' && secrets.KEY_ALIAS != '' && secrets.KEY_PASSWORD != '' }}
+    steps:
+      - run: |
+          echo "Signing secrets present: $READY"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$READY" != true ]]; then
+            echo "::error::Add KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD before releasing."
+            exit 1
+          fi
   security:
     permissions:
       contents: read
     uses: Slavs109/android-build-tools/.github/workflows/security-scan.yml@3495fdd3950f7fe73ae83272d90c05488f5ce651
   build:
-    needs: security
+    needs: [security, signing]
     uses: Slavs109/android-build-tools/.github/workflows/android-apk.yml@3495fdd3950f7fe73ae83272d90c05488f5ce651
     with:
       pre-build: bash ci/setup-godot.sh
+      quality-tasks: lintProject importProject
+      test-task: rulesTest contentTest playTest startupTest
       gradle-task: exportApk
       apk-glob: build/*.apk
-      quality-tasks: importProject
-      test-task: chessTest startupTest
       require-maestro: true
       device-script: ci/device-test.sh
       max-apk-mib: 143
-      # Internal preview: greybox art, so nothing is published as a release.
-      release: false
-    secrets: inherit
+      version-code-offset: 100
+      release: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    secrets:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}

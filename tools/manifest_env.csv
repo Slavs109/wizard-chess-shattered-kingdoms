@@ -1,0 +1,104 @@
+path,source,author,license,attribution,modifications,verification_status
+assets/textures/bark_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bark_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bark_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bone_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bone_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bone_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bronze_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bronze_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/bronze_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/cloth_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/cloth_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/cloth_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/crystal_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/crystal_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/crystal_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/earth_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/earth_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/earth_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/floor_tiles_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/floor_tiles_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/floor_tiles_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/glass_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/glass_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/glass_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/gold_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/gold_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/gold_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/granite_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/granite_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/granite_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/ice_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/ice_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/ice_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/lava_rock_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/lava_rock_emit.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/lava_rock_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/lava_rock_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/leather_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/leather_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/leather_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/magic_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/magic_emit.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/magic_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/magic_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/marble_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/marble_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/marble_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/moss_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/moss_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/moss_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/obsidian_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/obsidian_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/obsidian_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/relief_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/relief_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/relief_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/sandstone_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/sandstone_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/sandstone_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/snow_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/snow_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/snow_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/steel_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/steel_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/steel_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/stonebrick_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/stonebrick_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/stonebrick_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/trim_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/trim_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/trim_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/water_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/water_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/water_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/wood_albedo.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/wood_normal.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/textures/wood_orm.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/map_legion.png,tools/art/env/maps.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/map_undead.png,tools/art/env/maps.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/dot.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/leaf.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/noise.png,tools/art/env/textures.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/beam.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/flame.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/glass.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/lava.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/leaf.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/mist.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/sky.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/stone.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/env/water.gdshader,hand written,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/arenas/citadel.glb,tools/art/env/arenas.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/arenas/crypt.glb,tools/art/env/arenas.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/arenas/forest.glb,tools/art/env/arenas.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/arenas/royal.glb,tools/art/env/arenas.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/arenas/temple.glb,tools/art/env/arenas.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/arenas/volcano.glb,tools/art/env/arenas.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/boards/crystal.glb,tools/art/env/boards.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/boards/marble.glb,tools/art/env/boards.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/boards/obsidian_gold.glb,tools/art/env/boards.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/boards/runes.glb,tools/art/env/boards.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/boards/sandstone.glb,tools/art/env/boards.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original
+assets/models/boards/wood.glb,tools/art/env/boards.py,Wizard Chess project,"Original work, project owned",none required,"generated procedurally, no third-party input",verified original

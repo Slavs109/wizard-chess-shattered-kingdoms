@@ -11,6 +11,11 @@ void vertex() {
 	VERTEX += vec3(sin(TIME * 1.1 + wpos.x * 0.7 + wpos.y), 0.3 * sin(TIME * 1.7 + wpos.z), cos(TIME * 0.9 + wpos.z * 0.8)) * sway * COLOR.b;
 }
 void fragment() {
+	// leaves between the lens and the board thin out to nothing
+	float near = length(VERTEX);
+	if (near < 9.0 && fract(52.98 * fract(dot(FRAGCOORD.xy, vec2(0.0671, 0.00584)))) > smoothstep(4.5, 9.0, near)) {
+		discard;
+	}
 	vec3 c = mix(dark, light, clamp(COLOR.g * 1.1 - 0.05, 0.0, 1.0));
 	float hz = smoothstep(haze_range.x, haze_range.y, length(wpos.xz)) * haze_range.z;
 	ALBEDO = c * mix(0.55, 1.0, COLOR.r) * (1.0 - hz);

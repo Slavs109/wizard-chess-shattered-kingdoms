@@ -186,14 +186,9 @@ func page_map():
 		for c in hold.get_children():
 			if c != tex:
 				c.queue_free()
-		var road = Line2D.new()
-		road.width = 7
-		road.default_color = Color("#5a2a16c0")
-		hold.add_child(road)
 		var focus = Vector2.ZERO
 		for l in Progress.levels(army):
 			var p = Vector2(l.map[0], l.map[1]) * tex.size
-			road.add_point(p)
 			var open_ = Progress.unlocked(app.slot, l.id)
 			var won = Progress.won(app.slot, l.id)
 			var n = 84.0 if l.boss else 68.0

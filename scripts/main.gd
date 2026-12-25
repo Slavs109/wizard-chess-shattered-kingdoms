@@ -40,9 +40,23 @@ func _ready():
 	resized()
 	open("menu")
 
+## Moves and touch points go to the device log so the emulator can test the release build itself. Nothing personal is logged.
 func trace(m: String):
-	if OS.is_debug_build():
-		print("WCTEST ", m)
+	print("WCTEST ", m)
+
+## Where every named button of a page is, for the emulator test.
+func log_buttons(page: Control):
+	for i in 3:
+		await get_tree().process_frame
+		if not is_instance_valid(page) or not page.is_inside_tree():
+			return
+	var to_screen = get_window().get_screen_transform()
+	var out = PackedStringArray()
+	for b in page.find_children("*", "BaseButton", true, false):
+		if b.is_visible_in_tree() and not str(b.name).begins_with("@"):
+			var p = to_screen * b.get_global_rect().get_center()
+			out.append("%s:%d,%d" % [b.name, p.x, p.y])
+	trace("buttons %s %s" % [screen_name, " ".join(out)])
 
 func portrait() -> bool:
 	return get_window().size.y > get_window().size.x
@@ -120,6 +134,7 @@ func open(name_: String, a: Dictionary = {}):
 		Sound.ambience("menu")
 	if not same:
 		trace("screen " + name_)
+	log_buttons.call_deferred(s)
 
 func show_backdrop(on: bool):
 	if on and backdrop == null and DisplayServer.get_name() != "headless":
@@ -249,6 +264,7 @@ func battle_over(report: Dictionary, spec: Dictionary):
 func open_result(report: Dictionary, spec: Dictionary, gains: Dictionary):
 	var s: Control = load("res://scripts/ui/screens.gd").new()
 	over_layer.add_child(s)
+	s.name = "Result"
 	s.build(self, "result", {"report": report, "spec": spec, "gains": gains, "losses": losses})
 	trace("result " + str(report.outcome))
 	celebrate_achievements(gains.get("achievements", []))

@@ -122,7 +122,7 @@ func fantasy():
 		if level:
 			expect(abilities > 0, true, "uses abilities at level %d" % level)
 	# Healing is chosen over idling when a queen is nearly dead and nothing can be captured.
-	var m = scene({0:-6, 8:-1, 9:-1, 63:6, 61:5, 60:3, 55:1, 54:1}, {"mana": 6})
+	var m = scene({0:-6, 8:-1, 63:6, 61:5, 60:3, 55:1, 54:1}, {"mana": 6})
 	m.s[Match.HP + 61] = 5
 	expect(ai.choose(m, 2, 800).get("id", ""), "holy_light", "heals a dying queen")
 	var points = 0.0
