@@ -1,0 +1,2 @@
+# Project state
+Design approved. Repository initialized with studio standards and development foundation. Production assets, gameplay implementation, CI, tests and APK remain unverified. Shared framework registry reviewed: modules are planned, not stable. Next: legal chess engine and regression tests, production-quality vertical slice, then fantasy systems and campaign. No release authorized until gates pass.
