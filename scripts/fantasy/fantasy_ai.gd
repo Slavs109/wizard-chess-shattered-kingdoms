@@ -23,6 +23,7 @@ var table: Dictionary = {}
 var root_turn = 1
 var deadline = 0
 var stopped = false
+var cancel = false # set from the main thread when nobody waits for the answer any more
 
 ## Returns one of game.legal_actions() ({} when the match is over). Works on its own copy.
 func choose(game: FantasyMatch, difficulty: int, budget_ms: int = 1500) -> Dictionary:
@@ -127,7 +128,7 @@ func _deepen(order: Array, started: int, budget_ms: int) -> int:
 
 func _tick() -> void:
 	nodes += 1
-	if Time.get_ticks_usec() > deadline or (max_nodes and nodes > max_nodes):
+	if cancel or Time.get_ticks_usec() > deadline or (max_nodes and nodes > max_nodes):
 		stopped = true
 
 ## Side to move at a ply. The TURN field cannot be used once a match is over: an action that wins

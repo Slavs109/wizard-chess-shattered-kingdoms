@@ -3,6 +3,8 @@ extends Control
 ## One battle from first move to result. Works for classic and fantasy, campaign, quick play, two players and lessons.
 signal finished(report: Dictionary)
 var save_warned = false
+var brain # the AI that is thinking
+var strikes: Dictionary = {} # square -> what a strike by the chosen unit would do
 var layout_due = true
 var layout_points = PackedStringArray()
 var camera_seen = Transform3D()
@@ -172,10 +174,11 @@ func think():
 	refresh()
 	var copy = game.copy()
 	var difficulty = int(spec.get("difficulty", 1))
-	var is_fantasy = fantasy
+	brain = new_brain()
+	var mind = brain
 	thread = Thread.new()
 	thread.start(func():
-		return ask(copy, is_fantasy, difficulty, [500, 1200, 2600][difficulty]))
+		return mind.choose(copy, difficulty, [500, 1200, 2600][difficulty]))
 	while is_inside_tree() and thread.is_alive():
 		await get_tree().process_frame
 	var a = thread.wait_to_finish()
@@ -189,10 +192,10 @@ func think():
 		await play(a)
 
 ## Written as a plain `if`: a ternary that mixes two script classes corrupts memory in Godot 4.3-4.5 (see tests/lint.py).
-static func ask(copy, is_fantasy: bool, difficulty: int, budget: int):
-	if is_fantasy:
-		return FantasyAI.new().choose(copy, difficulty, budget)
-	return ChessAI.new().choose(copy, difficulty, budget)
+func new_brain():
+	if fantasy:
+		return FantasyAI.new()
+	return ChessAI.new()
 
 func play(a: Dictionary):
 	var color = turn()
@@ -258,7 +261,6 @@ func save():
 
 func finish(result: String):
 	over = true
-	Save.clear_match(spec.get("save", "quick"))
 	refresh()
 	var own = player if player != 0 else 1
 	var winner = 0 if result == "draw" else (own if result == "win" else -own)
@@ -268,6 +270,9 @@ func finish(result: String):
 	var report = log_.report(game)
 	report.winner = winner
 	report.reason = str(game.reason) if fantasy else game.status()
+	# booked before the pause for the last scene, so leaving or losing the app cannot lose the result
+	report.gains = app.book(report, spec)
+	Save.clear_match(spec.get("save", "quick"))
 	await get_tree().create_timer(1.9).timeout
 	if is_inside_tree():
 		finished.emit(report)
@@ -302,9 +307,10 @@ func show_hint():
 	thinking = true
 	refresh()
 	var copy = game.copy()
-	var is_fantasy = fantasy
+	brain = new_brain()
+	var mind = brain
 	thread = Thread.new()
-	thread.start(func(): return ask(copy, is_fantasy, 2, 1500))
+	thread.start(func(): return mind.choose(copy, 2, 1500))
 	while is_inside_tree() and thread.is_alive():
 		await get_tree().process_frame
 	var a = thread.wait_to_finish()
@@ -625,6 +631,10 @@ func refresh():
 		goal_label.add_theme_color_override("font_color", UI.PALE)
 	elif not level.is_empty():
 		goal_label.text = Objectives.describe(Objectives.goal(level))
+		if fantasy:
+			var count = game.progress(player if player != 0 else 1)
+			if count.need > 1:
+				goal_label.text += "  (%d/%d)" % [count.done, count.need]
 	else:
 		goal_label.visible = false
 	refresh_bars()
@@ -634,6 +644,7 @@ func refresh():
 	hint_button.disabled = not mine()
 	draw_button.visible = not fantasy and not over and game.can_claim_draw() and mine()
 	var marks = {"selected": selected, "last": last, "check": check_square(), "hint": hint, "goal": goal_squares()}
+	strikes = {}
 	if selected >= 0 and Save.get_setting("move_hints") or ability != "":
 		var moves = []
 		var captures = []
@@ -645,6 +656,8 @@ func refresh():
 				targets.append(a.target)
 			elif ability == "" and a.type == "move":
 				(captures if view.actors.has(a.to) or a.flag == "ep" else moves).append(a.to)
+				if fantasy and view.actors.has(a.to):
+					strikes[a.to] = game.preview(selected, a.to)
 		marks.merge({"moves": moves, "captures": captures, "targets": targets})
 	view.show_marks(marks)
 	fill_unit_box()
@@ -706,12 +719,9 @@ func pause_menu():
 			app.close_dialog()
 			show_objectives(), "star"))
 	if lesson.is_empty():
-		items.append(UI.button(tr("ui.restart"), func(): app.confirm(tr("ui.restart_ask"), func():
-			Save.clear_match(spec.get("save", "quick"))
-			var s = spec.duplicate()
-			for k in ["snapshot", "objectives", "last"]:
-				s.erase(k)
-			app.open_battle(s)), "undo"))
+		items.append(UI.button(tr("ui.restart"), func(): app.confirm(tr("ui.forfeit_ask" if app.forfeits(spec.get("save", "quick")) else "ui.restart_ask"), func():
+			app.forfeit(spec.get("save", "quick"))
+			app.open_battle(app.fresh(spec))), "undo"))
 	items.append(UI.button(tr("ui.settings"), func():
 		app.close_dialog()
 		app.open_settings_over(), "settings"))
@@ -753,6 +763,7 @@ func _process(_dt):
 func _exit_tree():
 	Engine.time_scale = 1.0
 	if thread and thread.is_started():
+		brain.cancel = true
 		thread.wait_to_finish()
 
 ## Where a person would touch a square: the statue's chest, or the floor when it is empty.

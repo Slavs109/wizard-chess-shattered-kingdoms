@@ -224,6 +224,9 @@ static func next_level(slot: Dictionary, army: String) -> String:
 			return l.id
 	return ""
 
+static func both_finished(slot: Dictionary) -> bool:
+	return not slot.is_empty() and levels().all(func(l): return won(slot, l.id))
+
 static func stars(slot: Dictionary, army: String = "") -> int:
 	var total = 0
 	for id in slot.levels:
@@ -490,7 +493,7 @@ static func look(slot: Dictionary, army: String) -> Dictionary:
 
 ## The chosen board, or "" to use the one of the arena.
 static func board(slot: Dictionary) -> String:
-	return slot.board
+	return slot.board.trim_prefix("board_") # the arena names its boards without the shop's prefix
 
 # Hardcore
 

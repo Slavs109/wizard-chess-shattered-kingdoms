@@ -26,6 +26,7 @@ var killers: PackedInt32Array
 var played: Dictionary = {}
 var deadline = 0
 var stopped = false
+var cancel = false # set from the main thread when nobody waits for the answer any more
 
 ## Accepts a ChessMatch or a ChessPosition and returns one of its legal moves ({} if there is none).
 func choose(game, difficulty: int, budget_ms: int = 1500) -> Dictionary:
@@ -151,7 +152,7 @@ func _deepen(roots: PackedInt32Array, started: int, budget_ms: int) -> int:
 	return best
 
 func _tick() -> void:
-	if Time.get_ticks_usec() > deadline or (max_nodes and nodes > max_nodes):
+	if cancel or Time.get_ticks_usec() > deadline or (max_nodes and nodes > max_nodes):
 		stopped = true
 
 func _search(depth: int, alpha: int, beta: int, ply: int, may_null: bool) -> int:

@@ -178,7 +178,13 @@ func page_map():
 	var next = Progress.next_level(app.slot, army)
 	var story = UI.label(tr("campaign.%s.name" % army) + "  ·  ★ %d/45" % Progress.stars(app.slot, army), 23, UI.PALE, true)
 	var go = UI.button(tr("ui.armory"), func(): app.open("army", {"army": army}), "army")
-	var col = UI.column([tabs, UI.row([UI.grow(story), go]), UI.grow(box, true)], 10)
+	var line = [UI.grow(story), go]
+	if Progress.both_finished(app.slot):
+		var end = UI.button("", func(): app.dialog(tr("campaign.epilogue"), tr("campaign.epilogue_text"), []), "book")
+		end.name = "Epilogue"
+		end.tooltip_text = tr("campaign.epilogue")
+		line.insert(1, end)
+	var col = UI.column([tabs, UI.row(line), UI.grow(box, true)], 10)
 	frame(tr("ui.campaign"), col, Color("#0d0c11"), purse())
 	var place = func():
 		var s = box.size
@@ -191,6 +197,7 @@ func page_map():
 		hold.custom_minimum_size = tex.size
 		for c in hold.get_children():
 			if c != tex:
+				hold.remove_child(c) # at once, or the new buttons cannot take the same names
 				c.queue_free()
 		var focus = Vector2.ZERO
 		for l in Progress.levels(army):
@@ -249,7 +256,7 @@ func page_level():
 		buttons.append(UI.grow(big("ui.continue", func(): app.resume("slot_%d" % app.slot_index), "battle", true)))
 	buttons.append(UI.grow(big("ui.fight", func(): app.play_level(l.id), "battle", buttons.is_empty())))
 	var mode = tr("ui.mode_fantasy" if l.fantasy else "ui.mode_classic") + "  ·  " + tr("arena." + l.arena) + "  ·  " + tr("ui.difficulty_%d" % l.difficulty)
-	var text = UI.column([UI.label(mode, 21, UI.DIM, true), story, UI.panel(UI.column(goals, 6)), pay], 12)
+	var text = UI.column([UI.label(tr("chapter.%s.%d" % [l.army, l.chapter]), 25, UI.GOLD, true), UI.label(mode, 21, UI.DIM, true), story, UI.panel(UI.column(goals, 6)), pay], 12)
 	var body: Control
 	if portrait:
 		body = UI.column([UI.scroll(UI.column([art, text], 12)), UI.row(buttons)], 12)
@@ -288,6 +295,7 @@ func page_quick():
 	var q = {"mode": "classic", "rival": 1, "side": 1, "arena": "royal", "board": ""}
 	q.merge(args, true)
 	args = q
+	app.args = q # so that turning the phone keeps the choices
 	var set_ = func(k): return func(v): args[k] = v
 	var boards = [["", tr("ui.board_auto")]] + Progress.cosmetics_of("board").filter(func(c): return app.slot and (c.get("free", false) or c.id in app.slot.get("cosmetics", []))).map(func(c): return [c.id.trim_prefix("board_"), tr(c.name)])
 	var col = UI.column([
@@ -298,6 +306,11 @@ func page_quick():
 		choice("ui.board", boards, q.board, set_.call("board")),
 		UI.label(tr("ui.quick_help"), 22, UI.DIM, true), UI.space(6),
 		big("ui.fight", func(): app.open_battle(quick_spec()), "battle", true)], 14)
+	if not Save.load_match("quick").is_empty():
+		var go = big("ui.continue", func(): app.resume("quick"), "battle", true)
+		go.name = "Resume"
+		col.add_child(go)
+		col.move_child(go, 0)
 	frame(tr("ui.quick"), UI.scroll(col))
 
 func quick_spec() -> Dictionary:
@@ -668,6 +681,11 @@ func page_result():
 	var title = UI.head(head, 46, UI.GOLD if won or shared else UI.BAD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var col = UI.column([title], 14)
+	var why = "reason." + str(r.get("reason", ""))
+	if tr(why) != why:
+		var because = UI.label(tr(why), 25, UI.PALE, true)
+		because.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(because)
 	if l and won:
 		var art = TextureRect.new()
 		art.texture = story_art(l.id)
@@ -686,6 +704,9 @@ func page_result():
 		var pay = UI.row([UI.icon("gold", 34, UI.GOLD), UI.label("+%d" % g.gold, 28), UI.icon("xp", 34, UI.MANA), UI.label("+%d" % g.xp, 28)])
 		pay.alignment = BoxContainer.ALIGNMENT_CENTER
 		col.add_child(pay)
+	if l and g.get("first", false) and Progress.both_finished(app.slot):
+		col.add_child(UI.head(tr("campaign.epilogue"), 34, UI.GOLD))
+		col.add_child(UI.label(tr("campaign.epilogue_text"), 25, UI.PALE, true))
 	if g.get("item", "") != "":
 		col.add_child(UI.row([UI.icon("relic", 34, UI.GOLD), UI.label(tr("equipment.%s.name" % g.item), 26, UI.GOLD, true)]))
 	if g.get("hidden", false):
@@ -704,7 +725,7 @@ func page_result():
 		if l:
 			app.play_level(l.id)
 		else:
-			app.open_battle(spec), "undo", not won))
+			app.open_battle(app.fresh(spec)), "undo", not won))
 	col.add_child(big("ui.leave", leave, "exit"))
 	var bg = ColorRect.new()
 	bg.color = Color("#0d0c11b8")

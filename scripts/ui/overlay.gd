@@ -16,8 +16,9 @@ func event(e: Dictionary):
 	var text = ""
 	match e.t:
 		"damage":
-			text = "-%d" % e.amount
-			c = UI.BAD
+			# a shield that takes the whole hit
+			text = "-%d" % e.amount if e.amount > 0 else tr("battle.block")
+			c = UI.BAD if e.amount > 0 else UI.MANA
 		"heal":
 			text = "+%d" % e.amount
 			c = UI.GOOD
@@ -25,6 +26,8 @@ func event(e: Dictionary):
 			text = tr("battle.block")
 			c = UI.MANA
 		"status":
+			if e.get("turns", 1) == 0:
+				return # cured, not caught
 			text = tr("status.%s.name" % e.id)
 			c = BattleView.STATUS_COLOR.get(e.id, UI.GOLD)
 	if text != "":
@@ -77,6 +80,19 @@ func _draw():
 				draw_rect(Rect2(c - Vector2(q, q) * 0.9, Vector2(q, q) * 1.8), Color("#f3e7cf"), false, 2.0)
 			draw_texture_rect(UI.picture(a.cls), Rect2(c - Vector2(q, q) * 0.8, Vector2(q, q) * 1.6), false, Color("#1a1722") if a.color > 0 else Color("#f3e7cf"))
 	var font = UI.head_font
+	for s in screen.strikes if not v.busy else {}:
+		# what a strike would do, before it is chosen
+		var hit = screen.strikes[s]
+		if hit.is_empty() or not v.actors.has(s):
+			continue
+		var p = cam.unproject_position(v.actors[s].global_position + Vector3(0, v.actors[s].height() * 0.45, 0))
+		var words = tr("battle.block") if hit.blocked else "-%d" % hit.damage
+		var size = int(clampf(unit * 0.30, 18, 38))
+		var w = font.get_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, -1, size).x
+		if hit.lethal:
+			draw_texture_rect(UI.picture("curse"), Rect2(p + Vector2(w / 2 + 2, -size * 0.85), Vector2(size, size)), false, UI.GOLD)
+		draw_string_outline(font, p - Vector2(w / 2, 0), words, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 8, Color.BLACK)
+		draw_string(font, p - Vector2(w / 2, 0), words, HORIZONTAL_ALIGNMENT_LEFT, -1, size, UI.GOLD if hit.lethal else UI.PALE)
 	for f in floats:
 		if cam.is_position_behind(f.at):
 			continue

@@ -66,6 +66,18 @@ func resized():
 	get_window().content_scale_factor = 1.8 if portrait() else 1.0
 	if screen and screen_name != "battle":
 		reopen.call_deferred()
+	rebuild_over.call_deferred()
+
+## Pages shown over a battle follow the screen's shape too.
+func rebuild_over():
+	for old in over_layer.get_children():
+		if old.has_method("build") and not old.is_queued_for_deletion():
+			var s: Control = load("res://scripts/ui/screens.gd").new()
+			over_layer.remove_child(old)
+			old.queue_free()
+			over_layer.add_child(s)
+			s.name = old.name
+			s.build(self, old.page, old.args)
 
 func reopen():
 	if screen_name != "battle" and screen_name != "":
@@ -121,8 +133,9 @@ func open(name_: String, a: Dictionary = {}):
 	screen_name = name_
 	args = a
 	if screen:
+		# stays in the tree until the end of the frame: its own button may be asking for this page
+		screen.hide()
 		screen.queue_free()
-		layer.remove_child(screen)
 	var s: Control = load("res://scripts/ui/screens.gd").new()
 	screen = s
 	layer.add_child(s)
@@ -247,7 +260,6 @@ func leave_battle():
 		open("menu")
 
 func battle_over(report: Dictionary, spec: Dictionary):
-	var gains = {}
 	if report.has("lesson"):
 		var new = Progress.finish_tutorial(slot, report.lesson) if slot else []
 		save_slot()
@@ -256,11 +268,34 @@ func battle_over(report: Dictionary, spec: Dictionary):
 		toast(tr("tutorial.done"))
 		celebrate_achievements(new)
 		return
-	if slot:
-		gains = Progress.finish(slot, spec.get("level", ""), report, {"fantasy": spec.get("mode") == "fantasy", "difficulty": spec.get("difficulty", 1), "shared": spec.get("player", 1) == 0})
-		save_slot()
+	open_result(report, spec, report.gains)
+
+## Rewards and losses of a battle that has just ended.
+func book(report: Dictionary, spec: Dictionary) -> Dictionary:
 	losses = losses + 1 if report.outcome == "loss" else 0
-	open_result(report, spec, gains)
+	if slot.is_empty():
+		return {}
+	var gains = Progress.finish(slot, spec.get("level", ""), report, {"fantasy": spec.get("mode") == "fantasy", "difficulty": spec.get("difficulty", 1), "shared": spec.get("player", 1) == 0})
+	save_slot()
+	return gains
+
+## The same battle from its beginning.
+func fresh(spec: Dictionary) -> Dictionary:
+	var s = spec.duplicate()
+	for k in ["snapshot", "objectives", "last"]:
+		s.erase(k)
+	return s
+
+## Giving up a hardcore battle that has begun counts as losing it.
+func forfeits(key: String) -> bool:
+	return not slot.is_empty() and slot.hardcore and key == "slot_%d" % slot_index and not Save.load_match(key).is_empty()
+
+func forfeit(key: String):
+	if forfeits(key):
+		var d = Save.load_match(key)
+		var facts = Objectives.from_dict(d.objectives).facts()
+		book({"outcome": "loss", "stars": [false, false, false], "hidden": false, "facts": facts}, d.spec)
+	Save.clear_match(key)
 
 func open_result(report: Dictionary, spec: Dictionary, gains: Dictionary):
 	var s: Control = load("res://scripts/ui/screens.gd").new()
@@ -283,6 +318,13 @@ func open_settings_over():
 	s.build(self, "settings", {"over": true})
 
 func play_level(id: String):
+	var key = "slot_%d" % slot_index
+	if forfeits(key):
+		confirm(tr("ui.forfeit_ask"), func():
+			forfeit(key)
+			play_level(id))
+		return
+	Save.clear_match(key)
 	var l = Progress.level(id)
 	open_battle({"mode": "fantasy" if l.fantasy else "classic", "level": id, "arena": l.arena, "board": Progress.board(slot), "difficulty": maxi(0, l.difficulty - (1 if losses >= 3 else 0)), "player": Progress.COLOR[l.army], "save": "slot_%d" % slot_index, "looks": looks()})
 

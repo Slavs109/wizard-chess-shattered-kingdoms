@@ -1,23 +1,29 @@
 # Project state
-Design approved. Internal greybox preview only; no release authorized until all gates pass.
+Version 1.0.0 on branch `android-preview-shared-pipeline`. `main` is untouched. All approved features are in; release needs the signing secrets below.
 
-## Verified (run 51709563582, commit c610485, APK 0.1.4-preview)
-- Built, scanned, and tested through the shared android-apk.yml and security-scan.yml, pinned to 3495fdd.
-- Android 15 (API 35) emulator, offline, portrait and landscape, by touch: legal move, illegal move refused, undo, restart, checkmate. Maestro: launch and resume from background.
-- Rules regression: perft depth 3, checkmate, undo, threefold repetition, AI returns a legal move.
+## Content
+- Classic chess: full rules, three AI levels, two players on one device, hints, undo, 10 kinds of draw and ending.
+- Fantasy mode: mana, cooldowns, ultimates, terrain, passives, 18 items, 72 skills. Rules and balance: docs/MECHANICS.md.
+- Campaign: 30 levels, 6 bosses, two illustrated stories, maps, stars, hidden objectives, hardcore, three save slots. See docs/CAMPAIGN.md.
+- Armory, 35 achievements, lessons, English and Spanish, text size, reduced motion, graphics levels.
+- Art and sound: original, or licensed as listed in assets/manifest.csv.
 
-## Implemented but not reachable in the app
-- AI opponent (scripts/chess_ai.gd) and draw claims have no controls. Play is two people on one device.
+## Checks
+Every push runs lint, licence manifest, rules, content, interface, view, arena and audio tests, a signed-build check, an Android 15 emulator run by touch (ci/device-test.sh) and the security scan.
 
-## Not started
-Production art, sound, touch orbit/zoom, saves, tutorial, fantasy mode, campaign, settings.
+## Not checked
+- A real phone: frame rate, heat, touch feel. The emulator draws in software.
+- Sound by ear, and Spanish by a native speaker.
+- Emulator screenshots: they are run artifacts and have not been reviewed. Visual review used desktop renders.
 
-## Blockers for a release
-- Signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) do not reach the build. Each preview has a new throwaway debug key, so previews cannot update each other.
-- Emulator screenshots have not been reviewed; layout was reviewed from desktop renders only. No real-device test.
+## Needed for the public release
+Repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD, then a published `v1.0.0` release. The signing job refuses a tag without them.
 
 ## Lessons
-- Godot 4.3 Android export needs textures/vram_compression/import_etc2_astc; without it the configuration error is blank.
+- Desktop tests cannot replace the device run. On Android, making a folder that exists returns an error, so every save after the first failed; the emulator found it.
+- Godot 4.3 to 4.5: a ternary choosing between two script classes corrupts memory. tests/lint.py forbids it.
+- The compatibility renderer reserves uniforms for 32 lights by default; some Android drivers cannot link that. The cap is 8 (arenas use 3).
+- `until <layout logged>` must mean the camera is at rest, or taps miss.
+- Godot 4.3 Android export needs textures/vram_compression/import_etc2_astc.
+- "Parameter m is null" (dummy mesh_storage.h) in headless runs comes from Godot's dummy renderer, not the game.
 - android-actions/setup-android@v3 fails by default because the SDK package "tools" was removed. Hosted runners already have the SDK.
-- Android's "Viewing full screen" notice takes taps at the top of the screen until dismissed.
-- "Parameter m is null" (dummy mesh_storage.h) in headless runs comes from Godot's dummy renderer, not the game; it does not appear in rendered runs.

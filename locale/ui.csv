@@ -126,3 +126,4 @@ credits.sound_title,Music and sound,Música y sonido
 credits.sound,"Original, synthesized for this game.","Originales, sintetizados para este juego."
 credits.third_party,All third-party licenses,Todas las licencias de terceros
 ui.save_failed,The game could not be saved. Check the free space on this device.,No se pudo guardar la partida. Revisa el espacio libre del dispositivo.
+ui.forfeit_ask,"You have a hardcore battle in progress. Giving it up counts as a loss, and the officers lost in it stay lost.","Tienes una batalla extrema en curso. Abandonarla cuenta como derrota y los oficiales perdidos en ella no regresan."

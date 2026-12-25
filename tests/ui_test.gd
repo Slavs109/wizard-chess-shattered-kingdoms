@@ -143,6 +143,7 @@ func _ready():
 		await get_tree().process_frame
 	expect(app.battle.game.position.to_fen() == fen, "resumed position matches")
 	app.leave_battle()
+	await review_regressions(save)
 	# every lesson can be finished by doing what it asks
 	for l in Progress.table("tutorial").lessons:
 		if l.id == "skills":
@@ -176,3 +177,100 @@ func _ready():
 		await get_tree().process_frame
 	print("ui failures: ", failures)
 	get_tree().quit(1 if failures else 0)
+
+
+## Defects found by the release review.
+func review_regressions(save):
+	var frames = func(n):
+		for i in n:
+			await get_tree().process_frame
+	# a bought board is drawn in campaign battles
+	app.slot.board = "board_crystal"
+	expect(Progress.board(app.slot) in preload("res://scripts/view/arena.gd").BOARDS, "the arena knows the chosen board")
+	app.slot.board = ""
+	# a win counts at once, even if the player leaves before the result page
+	await app.open_battle({"mode": "classic", "level": "legion_01", "arena": "royal", "difficulty": 0, "player": 1, "save": "slot_0"})
+	app.battle.finish("win")
+	expect(save.load_match("slot_0").is_empty(), "a finished battle cannot be resumed")
+	app.leave_battle()
+	expect(save.load_slot(0).stats.battles > 0, "the result is saved before the result page")
+	# giving up a hardcore battle books its losses
+	var s = app.slot
+	app.slot = Progress.new_slot("Hard", true)
+	var before = app.slot.stats.battles
+	await app.open_battle({"mode": "classic", "level": "legion_01", "arena": "royal", "difficulty": 0, "player": 1, "save": "slot_0"})
+	app.battle.save()
+	expect(app.forfeits("slot_0"), "a hardcore battle in progress is a forfeit")
+	app.leave_battle()
+	app.play_level("legion_01")
+	expect(is_instance_valid(app.dialog_box), "asked before giving up a hardcore battle")
+	app.close_dialog()
+	app.forfeit("slot_0")
+	expect(app.slot.stats.battles == before + 1 and save.load_match("slot_0").is_empty(), "the forfeit is booked")
+	app.slot = s
+	app.save_slot()
+	# "Again" after a resumed quick battle starts from the beginning, and the quick page offers a saved one
+	await app.open_battle({"mode": "classic", "arena": "temple", "player": 0, "save": "quick"})
+	await app.battle.play(app.battle.legal()[0])
+	app.leave_battle()
+	app.open("quick")
+	await frames.call(2)
+	expect(app.screen.find_child("Resume", true, false) != null, "the quick page offers the saved battle")
+	expect(app.resume("quick"), "quick battle resumes")
+	await frames.call(8)
+	var again = app.fresh(app.battle.spec)
+	expect(not again.has("snapshot") and not again.has("objectives") and not again.has("last"), "again is a new battle")
+	# the AI stops as soon as nobody waits for it
+	app.battle.player = -app.battle.turn()
+	app.battle.spec.difficulty = 2
+	app.battle.think()
+	await frames.call(2)
+	var t = Time.get_ticks_msec()
+	app.leave_battle()
+	expect(Time.get_ticks_msec() - t < 700, "leaving does not wait for the AI (%d ms)" % (Time.get_ticks_msec() - t))
+	save.clear_match("quick")
+	# the quick page keeps its choices when the phone is turned, and pages over a battle are laid out again
+	app.open("quick", {"mode": "fantasy", "rival": 9})
+	await frames.call(2)
+	app.screen.args.arena = "crypt"
+	root.size = Vector2i(2400, 1080)
+	await frames.call(4)
+	expect(app.screen.args.arena == "crypt" and app.screen.args.mode == "fantasy", "choices survive turning")
+	app.open_result({"outcome": "draw", "winner": 0, "stars": [false, false, false], "hidden": false, "facts": {}, "reason": "stalemate"}, {"player": 1}, {})
+	await frames.call(2)
+	expect(texts(app).any(func(q): return q.text == tr("reason.stalemate")), "the result says why it ended")
+	root.size = Vector2i(1080, 2400)
+	await frames.call(4)
+	var page = app.over_layer.get_child(0)
+	expect(page.portrait and page.size.x <= root.get_visible_rect().size.x + 1, "result page rebuilt for portrait")
+	app.leave_result()
+	# counters and strike previews
+	await app.open_battle({"mode": "fantasy", "level": "legion_03", "arena": Progress.level("legion_03").arena, "difficulty": 0, "player": 1, "save": "slot_0"})
+	app.battle.refresh()
+	expect(app.battle.goal_label.text.contains("/"), "the goal shows a counter: " + app.battle.goal_label.text)
+	app.leave_battle()
+	save.clear_match("slot_0")
+	await app.open_battle({"mode": "fantasy", "arena": "temple", "player": 0})
+	var b: BattleScreen = app.battle
+	for i in 40:
+		var hits = b.legal().filter(func(q): return q.type == "move" and b.view.actors.has(q.to))
+		if hits.size():
+			b.selected = hits[0].from
+			b.refresh()
+			expect(b.strikes.get(hits[0].to, {}).get("damage", 0) > 0, "a strike shows its damage first")
+			break
+		Engine.time_scale = 25.0
+		await b.play(b.legal()[randi() % b.legal().size()])
+		Engine.time_scale = 1.0
+	app.leave_battle()
+	# the ending
+	var all = Progress.new_slot("Done", false)
+	for l in Progress.levels():
+		all.levels[l.id] = Progress._blank_level()
+		all.levels[l.id].won = true
+	expect(Progress.both_finished(all) and not Progress.both_finished(s), "both campaigns finished")
+	app.slot = all
+	app.open("map")
+	await frames.call(2)
+	expect(app.screen.find_child("Epilogue", true, false) != null, "the epilogue can be read again")
+	app.slot = s

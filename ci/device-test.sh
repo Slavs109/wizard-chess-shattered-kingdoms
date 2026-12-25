@@ -30,6 +30,11 @@ adb shell am force-stop "$pkg"; adb shell pm clear "$pkg" >/dev/null; adb logcat
 
 # Each part starts the app afresh and runs even if an earlier one failed, so one run shows every problem.
 bad=0
+# The 3D board must really be drawn. Only asked of a renderer that can link the engine's shaders.
+drawn() {
+  [[ "${STRICT_SHADERS:-0}" == 1 ]] || return 0
+  adb exec-out screencap > "$out/board.raw"; python3 ci/pixels.py "$out/board.raw" || fail "the board is not drawn"; rm -f "$out/board.raw"; echo "ok: board drawn"
+}
 part() { echo "== $1"; ( "$1" ) || { echo "FAILED PART: $1"; bad=1; }; adb shell am force-stop "$pkg"; sleep 2; }
 
 battle_and_undo() {
@@ -39,7 +44,7 @@ battle_and_undo() {
   local before; before=$(moves)
   mark; touch_sq 52; shot 04-moves; touch_sq 36; until_log 40 'move 52-36'
   for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done
-  (( $(moves) >= before + 2 )) || fail "the computer did not answer"; echo "ok: computer replied"; sleep 12; shot 05-reply
+  (( $(moves) >= before + 2 )) || fail "the computer did not answer"; echo "ok: computer replied"; sleep 12; shot 05-reply; drawn
   points; mark; adb shell input tap "${p[64]%,*}" "${p[64]#*,}"; until_log 60 'undo'
   sleep 5; before=$(moves); mark; touch_sq 51; touch_sq 35; until_log 60 'move 51-35'
   for _ in $(seq 1 240); do (( $(moves) >= before + 2 )) && break; sleep 1; done; (( $(moves) >= before + 2 )) || fail "no second answer"; sleep 12
@@ -53,11 +58,11 @@ resume_background_landscape() {
   adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; until_log 60 'app resumed'; sleep 4
   adb shell pidof "$pkg" >/dev/null || fail "died in the background"
   mark; adb emu sensor set acceleration 9.81:0:0; until_log 60 'WCTEST window'; until_log 90 'WCTEST layout'; sleep 2
-  points; local size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape; echo "ok: landscape $size"
+  points; local size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape; drawn; echo "ok: landscape $size"
 }
 campaign() {
   open_app; press menu campaign; until_log 60 'buttons sagas'; press sagas New0; until_log 60 'buttons map'; shot 08-map
-  press map legion_01; until_log 60 'buttons level'; shot 09-story; press level fight; battle_ready; shot 10-campaign
+  press map legion_01; until_log 60 'buttons level'; shot 09-story; press level fight; battle_ready; shot 10-campaign; drawn
 }
 armory() {
   open_app; press menu armory; until_log 60 'buttons army'; sleep 4; shot 11-armory
@@ -67,7 +72,7 @@ spanish_fantasy_lesson() {
   adb shell cmd locale set-app-locales "$pkg" --user 0 --locales es-MX || true
   open_app; sleep 3; shot 13-spanish
   press menu lessons; until_log 60 'buttons lessons'; shot 14-lessons
-  press lessons Lesson_strike; battle_ready; sleep 4; shot 15-fantasy-lesson
+  press lessons Lesson_strike; battle_ready; sleep 4; shot 15-fantasy-lesson; drawn
   adb shell pidof "$pkg" >/dev/null || fail "the game is not running at the end"
   adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|Graphics|Native Heap' | tee "$out/memory.txt" || true
 }
@@ -79,7 +84,14 @@ part armory
 part spanish_fantasy_lesson
 adb shell cmd locale set-app-locales "$pkg" --user 0 --locales "" || true
 
-if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture|Save: could not|Program linking failed|SHADER ERROR" | cut -c1-200 | sed -E 's/^[^E]*E /E /' | sort | uniq -c | grep .; then echo "FAILED: errors in the device log"; bad=1; fi
+if adb logcat -d | grep -E "SCRIPT ERROR|FATAL EXCEPTION|ANR in $pkg|Fatal signal|_fp. is null|Resource file not found|Lambda capture|Save: could not|SHADER ERROR" | cut -c1-200 | sed -E 's/^[^E]*E /E /' | sort | uniq -c | grep .; then echo "FAILED: errors in the device log"; bad=1; fi
+# The shared emulator draws with SwiftShader 4.0, which counts Godot's built-in uniform blocks against
+# its limit of 261 and so refuses even the engine's own sky shader. Real drivers count blocks apart.
+# Only that exact message is excused, and only there; the render job (STRICT_SHADERS=1) allows none.
+adb shell dumpsys SurfaceFlinger | grep -m1 -i 'GLES:' || true
+links=$(adb logcat -d | grep -c 'Program linking failed' || true); known=$(adb logcat -d | grep -c 'exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)' || true)
+echo "shader link failures: $links, of which the known SwiftShader 4.0 limit: $known"
+if (( links > known )) || { [[ "${STRICT_SHADERS:-0}" == 1 ]] && (( links > 0 )); }; then echo "FAILED: shaders do not link"; bad=1; fi
 echo "== engine warnings and errors"; adb logcat -d -v brief | tr -d '\r' | grep -E '^[EW]/godot' | grep -v WCTEST | cut -c1-220 | sed -E "s/\\( *[0-9]+\\)//" | sort | uniq -c | sort -rn | head -40 || true
 (( bad == 0 )) || exit 1
 echo "Gameplay checks passed"
