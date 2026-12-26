@@ -90,3 +90,18 @@ jobs:
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+  studio-review:
+    needs: [signing, security, render, build]
+    if: ${{ always() && !cancelled() && (needs.signing.result == 'success' || needs.signing.result == 'failure' || needs.security.result == 'success' || needs.security.result == 'failure' || needs.render.result == 'success' || needs.render.result == 'failure' || needs.build.result == 'success' || needs.build.result == 'failure') }}
+    permissions:
+      contents: read
+      actions: read
+    uses: Slavs109/android-build-tools/.github/workflows/studio-build-review.yml@a26aecbfd8e5e0eae6831cf31f122f2c8076ba2f
+    with:
+      source-results: '{"signing":"${{ needs.signing.result }}","security":"${{ needs.security.result }}","render":"${{ needs.render.result }}","build":"${{ needs.build.result }}"}'
+      kind: android
+      authorized-branch: 'android-preview-shared-pipeline'
+      allow-hosted-ai: true
+    secrets:
+      STUDIO_CODEX_API_KEY: ${{ secrets.STUDIO_CODEX_API_KEY }}
+      STUDIO_CLAUDE_API_KEY: ${{ secrets.STUDIO_CLAUDE_API_KEY }}

@@ -22,3 +22,18 @@ jobs:
         run: Godot_v4.3-stable_linux.x86_64 --headless --path . --script tests/chess_test.gd
       - name: Startup smoke test
         run: Godot_v4.3-stable_linux.x86_64 --headless --path . --quit-after 120
+  studio-review:
+    needs: [chess]
+    if: ${{ always() && !cancelled() && (needs.chess.result == 'success' || needs.chess.result == 'failure') }}
+    permissions:
+      contents: read
+      actions: read
+    uses: Slavs109/android-build-tools/.github/workflows/studio-build-review.yml@a26aecbfd8e5e0eae6831cf31f122f2c8076ba2f
+    with:
+      source-results: '{"chess":"${{ needs.chess.result }}"}'
+      kind: test
+      authorized-branch: 'android-preview-shared-pipeline'
+      allow-hosted-ai: true
+    secrets:
+      STUDIO_CODEX_API_KEY: ${{ secrets.STUDIO_CODEX_API_KEY }}
+      STUDIO_CLAUDE_API_KEY: ${{ secrets.STUDIO_CLAUDE_API_KEY }}
