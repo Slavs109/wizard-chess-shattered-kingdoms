@@ -42,7 +42,6 @@ var skip_button: Button
 var undo_button: Button
 var hint_button: Button
 var draw_button: Button
-var lesson_label: Label
 var top: PanelContainer
 var bottom: VBoxContainer
 var losses_in_row = 0
@@ -568,7 +567,6 @@ func build_hud():
 	var col = UI.column([UI.row([turn_label, UI.space(), mana_box]), goal_label], 2)
 	top = UI.panel(col, Color("#7a633680"), Color("#17151dcc"))
 	add_child(top)
-	lesson_label = UI.label("", 25, UI.PALE, true)
 	unit_box = UI.panel(Control.new(), Color("#7a633690"), Color("#17151de0"))
 	bar = UI.row([], 8)
 	undo_button = UI.button("", undo, "undo", 66)

@@ -59,6 +59,13 @@ func _ready():
 	app.slot_index = 0
 	app.slot.gold = 5000
 	app.slot.xp = 5000
+	# Rebuilding battle HUDs must not accumulate unattached controls.
+	var orphans = Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)
+	for i in 25:
+		var hud = BattleScreen.new()
+		hud.build_hud()
+		hud.free()
+	expect(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT) == orphans, "battle HUD leaves no orphan Controls")
 	# Navigation can change multiple times before deferred button logging runs.
 	for i in 4:
 		app.open("settings")
