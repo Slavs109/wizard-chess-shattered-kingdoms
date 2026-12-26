@@ -29,3 +29,8 @@ Repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD, 
 - Godot 4.3 Android export needs textures/vram_compression/import_etc2_astc.
 - "Parameter m is null" (dummy mesh_storage.h) in headless runs comes from Godot's dummy renderer, not the game.
 - android-actions/setup-android@v3 fails by default because the SDK package "tools" was removed. Hosted runners already have the SDK.
+
+## Mobile VFX polish (2026-12-26)
+The existing GL Compatibility/PBR carved-statue art is retained. Combat particles now have per-view hard budgets (96/240/480 particles, 12/24/40 emitters by low/medium/high) and ambient loops cannot consume more than half the budget. Essential spell rings, board markers, projectile cores and heal/shield feedback remain when decorative particles are dropped. Lower-quality spell pillars become board rings, and rings/columns have quality-scaled subdivisions and no shadow overhead. Reduced motion suppresses decorative loops and flying fractures, limits particles and movement, dims glow and keeps stationary rings. Animated fracture chunks are capped at 12/24/48. Reset clears transient/reparented emitters and rubble. No saves, art assets, chess rules, renderer or app version changed.
+
+Added `tests/effects_test.gd` to `playTest`: overload at all three qualities with both reduced-motion settings, projectile completion under saturation, reserved impact capacity, stationary fallback, reparented cleanup, shadow-free cues and bounded fracture geometry. The new test passes on local Godot 4.8 headless (zero failures); Android target Godot 4.3, actual visuals and frame timing require CI/emulator and device evidence before release. No APK release is claimed for this change.

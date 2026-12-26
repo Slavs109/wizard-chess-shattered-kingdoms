@@ -29,7 +29,7 @@ for task in "$@"; do
     importProject) run --editor --import ;;
     rulesTest) for t in chess_test fantasy_test ai_test save_test; do suite $t; done ;;
     contentTest) for t in campaign_test arena_test audio_test; do suite $t; done ;;
-    playTest) for t in view_test ui_test; do suite $t; done ;;
+    playTest) for t in effects_test view_test ui_test; do suite $t; done ;;
     startupTest) run --quit-after 120 ;;
     exportApk)
       code="${VERSION_CODE:-1}"

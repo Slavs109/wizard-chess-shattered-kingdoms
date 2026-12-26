@@ -165,8 +165,9 @@ func show_hazards(list: Array):
 			mark(i, "star" if h.id in ["ancient_rune", "sanctuary", "mana_well"] else "frame", Color(c, 0.9), hazard_root, 0.007)
 			if quality > 0:
 				var p = fx.burst(Vector3.ZERO, c, 9, {"size": 0.34 if h.id == "grave_mist" else 0.10, "speed": 0.45, "life": 1.8, "gravity": 0.35, "radius": 0.38, "loop": true, "spread": 25.0, "add": h.id != "falling_masonry"})
-				p.reparent(hazard_root, false)
-				p.position = square_pos(i) + Vector3(0, 0.05, 0)
+				if p:
+					p.reparent(hazard_root, false)
+					p.position = square_pos(i) + Vector3(0, 0.05, 0)
 
 # ---- performance ------------------------------------------------------------
 
@@ -495,7 +496,9 @@ func do_effect(e: Dictionary):
 			Sound.cue_at("shield_block", a.position)
 			await wait(0.3)
 		"heal", "shield":
-			fx.burst(a.position, Color(0.5, 1.0, 0.6) if e.t == "heal" else Color(0.45, 0.75, 1.0), 22, {"size": 0.12, "speed": 1.5, "gravity": 1.2, "life": 1.0, "radius": 0.3, "spread": 15.0})
+			var benefit_color = Color(0.5, 1.0, 0.6) if e.t == "heal" else Color(0.45, 0.75, 1.0)
+			fx.ring(a.position, benefit_color, 0.6, 0.55)
+			fx.burst(a.position, benefit_color, 22, {"size": 0.12, "speed": 1.5, "gravity": 1.2, "life": 1.0, "radius": 0.3, "spread": 15.0})
 			Sound.cue_at("heal", a.position)
 			await wait(0.16)
 		"status":

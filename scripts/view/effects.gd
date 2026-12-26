@@ -1,13 +1,19 @@
 class_name BattleEffects
 extends Node3D
-## Shattering, rubble, magic and dust. Everything is pooled or frees itself; nothing here affects rules.
+## Shattering, rubble, magic and dust. Effects free themselves; nothing here affects rules.
 const MAX_RUBBLE = 48
+# Mobile GL compatibility uses CPU particles. Bound the active count even when
+# several squares are targeted; the essential ring/impact remains independent.
+const PARTICLE_LIMITS = [96, 240, 480]
+const EMITTER_LIMITS = [12, 24, 40]
+const FRACTURE_LIMITS = [12, 24, 48]
 static var dot: GradientTexture2D
 static var broken: Dictionary = {}
 var chunks: Array = []
 var rubble: Array = []
 var quality = 1
 var reduced = false
+var emitters: Array[WeakRef] = []
 
 func _init():
 	if dot == null:
@@ -33,22 +39,46 @@ static func soft(color: Color, add := true) -> StandardMaterial3D:
 	m.no_depth_test = false
 	return m
 
+func tier() -> int:
+	return clampi(quality, 0, 2)
+
+func active_particles() -> int:
+	var total = 0
+	for i in range(emitters.size() - 1, -1, -1):
+		var p = emitters[i].get_ref()
+		if p == null or p.is_queued_for_deletion():
+			emitters.remove_at(i)
+		else:
+			total += p.amount
+	return total
+
 func burst(at: Vector3, color: Color, count: int, o: Dictionary = {}) -> CPUParticles3D:
+	# Reduced motion keeps short, sparse cues and omits decorative loops.
+	if reduced and o.get("loop", false):
+		return null
+	var limit = PARTICLE_LIMITS[tier()] / (2 if reduced or o.get("loop", false) else 1)
+	# Ambient loops may only occupy half the budget, reserving room for impacts.
+	var emitter_limit = EMITTER_LIMITS[tier()] / (2 if o.get("loop", false) else 1)
+	var remaining = limit - active_particles()
+	if remaining < 2 or emitters.size() >= emitter_limit:
+		return null
+	var density: float = [0.45, 0.8, 1.0][tier()] * (0.4 if reduced else 1.0)
 	var p = CPUParticles3D.new()
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q = QuadMesh.new()
 	q.size = Vector2.ONE * o.get("size", 0.12)
 	q.material = soft(color, o.get("add", true))
 	p.mesh = q
-	p.amount = maxi(2, int(count * [0.45, 0.8, 1.0][quality]))
-	p.lifetime = o.get("life", 0.7)
+	p.amount = mini(remaining, maxi(2, int(count * density)))
+	p.lifetime = minf(o.get("life", 0.7), 0.45) if reduced else o.get("life", 0.7)
 	p.one_shot = not o.get("loop", false)
 	p.explosiveness = 0.0 if o.get("loop", false) else o.get("snap", 0.95)
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	p.emission_sphere_radius = o.get("radius", 0.12)
 	p.direction = o.get("dir", Vector3.UP)
 	p.spread = o.get("spread", 180.0)
-	p.initial_velocity_min = o.get("speed", 2.0) * 0.35
-	p.initial_velocity_max = o.get("speed", 2.0)
+	p.initial_velocity_min = o.get("speed", 2.0) * (0.12 if reduced else 0.35)
+	p.initial_velocity_max = o.get("speed", 2.0) * (0.35 if reduced else 1.0)
 	p.gravity = Vector3(0, o.get("gravity", -4.0), 0)
 	p.damping_min = o.get("damp", 0.5)
 	p.damping_max = o.get("damp", 0.5) * 2.0
@@ -65,6 +95,7 @@ func burst(at: Vector3, color: Color, count: int, o: Dictionary = {}) -> CPUPart
 	p.emitting = false
 	p.position = at
 	add_child(p)
+	emitters.append(weakref(p))
 	p.emitting = true
 	if p.one_shot:
 		expire(p, p.lifetime * 2.0 + 0.2)
@@ -83,6 +114,7 @@ func sparks(at: Vector3, color: Color, power := 1.0):
 
 func glow(at: Vector3, color: Color, size: float, time := 0.35):
 	var m = MeshInstance3D.new()
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q = QuadMesh.new()
 	q.size = Vector2.ONE * size
 	var mat = soft(color)
@@ -92,18 +124,20 @@ func glow(at: Vector3, color: Color, size: float, time := 0.35):
 	add_child(m)
 	m.position = at
 	var t = m.create_tween()
-	t.tween_property(mat, "albedo_color:a", 0.0, time).from(0.75 if reduced else 1.0)
-	t.parallel().tween_property(m, "scale", Vector3.ONE * 1.5, time).from(Vector3.ONE * 0.5)
+	t.tween_property(mat, "albedo_color:a", 0.0, time).from(minf(color.a, 0.3) if reduced else color.a)
+	if not reduced:
+		t.parallel().tween_property(m, "scale", Vector3.ONE * 1.5, time).from(Vector3.ONE * 0.5)
 	t.tween_callback(m.queue_free)
 
 ## Flat ring that races outward over the board.
 func ring(at: Vector3, color: Color, radius: float, time := 0.5):
 	var m = MeshInstance3D.new()
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q = TorusMesh.new()
 	q.inner_radius = 0.86
 	q.outer_radius = 1.0
-	q.rings = 40
-	q.ring_segments = 6
+	q.rings = [20, 28, 40][tier()]
+	q.ring_segments = 4 if tier() == 0 else 6
 	var mat = StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -113,20 +147,31 @@ func ring(at: Vector3, color: Color, radius: float, time := 0.5):
 	m.mesh = q
 	add_child(m)
 	m.position = at + Vector3(0, 0.06, 0)
-	m.scale = Vector3(0.1, 0.15, 0.1)
+	m.scale = Vector3(radius, 0.12, radius) if reduced else Vector3(0.1, 0.15, 0.1)
 	var t = m.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	t.tween_property(m, "scale", Vector3(radius, 0.12, radius), time)
-	t.parallel().tween_property(mat, "albedo_color:a", 0.0, time)
+	if reduced:
+		mat.albedo_color.a = minf(color.a, 0.65)
+		t.tween_property(mat, "albedo_color:a", 0.0, time)
+	else:
+		t.tween_property(m, "scale", Vector3(radius, 0.12, radius), time)
+		t.parallel().tween_property(mat, "albedo_color:a", 0.0, time)
 	t.tween_callback(m.queue_free)
 
 func pillar(at: Vector3, color: Color, height := 3.2, time := 0.8, width := 0.42):
+	# A legible footprint is more useful than a tall, overlapping translucent
+	# column on low quality (or when the player asks for reduced motion).
+	if tier() == 0 or reduced:
+		ring(at, color, width * 1.4, time)
+		return
 	var m = MeshInstance3D.new()
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var c = CylinderMesh.new()
 	c.top_radius = width
 	c.bottom_radius = width
 	c.height = height
 	c.cap_top = false
 	c.cap_bottom = false
+	c.radial_segments = 16 if tier() == 1 else 28
 	var g = GradientTexture2D.new()
 	g.fill_from = Vector2(0, 0)
 	g.fill_to = Vector2(0, 1)
@@ -155,6 +200,7 @@ func bolt(from: Vector3, to: Vector3, color: Color, time := 0.3):
 	add_child(n)
 	n.global_position = from
 	var core = MeshInstance3D.new()
+	core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q = QuadMesh.new()
 	q.size = Vector2.ONE * 0.62
 	var mat = soft(color.lerp(Color.WHITE, 0.4))
@@ -163,21 +209,27 @@ func bolt(from: Vector3, to: Vector3, color: Color, time := 0.3):
 	core.mesh = q
 	n.add_child(core)
 	var trail = burst(Vector3.ZERO, color, 34, {"size": 0.24, "speed": 0.4, "life": 0.4, "gravity": 0.0, "loop": true, "radius": 0.06})
-	trail.reparent(n, false)
-	trail.position = Vector3.ZERO
-	trail.local_coords = false
+	if trail:
+		trail.reparent(n, false)
+		trail.position = Vector3.ZERO
+		trail.local_coords = false
 	var arc = 0.35
-	var t = create_tween()
+	var t = n.create_tween()
 	t.tween_method(func(k): n.global_position = from.lerp(to, k) + Vector3(0, sin(k * PI) * arc, 0), 0.0, 1.0, time)
 	await t.finished
 	core.queue_free()
-	trail.emitting = false
+	if is_instance_valid(trail):
+		trail.emitting = false
 	expire(n, 0.8)
 	glow(to, color, 1.7)
 	ring(Vector3(to.x, 0, to.z), color, 0.9, 0.4)
 	sparks(to, color, 1.3)
 
 func shatter(a: PieceActor, push: Vector3, power := 1.0):
+	if reduced:
+		# The death animation and sound still play; avoid flying geometry.
+		ring(a.global_position, a.look.glow, 0.7, 0.65)
+		return
 	var id = "%s_%s" % [a.army, a.cls]
 	if not broken.has(id):
 		broken[id] = load("res://assets/models/characters/%s_broken.glb" % id)
@@ -190,6 +242,8 @@ func shatter(a: PieceActor, push: Vector3, power := 1.0):
 	n.global_transform = Transform3D(a.global_transform.basis, a.global_position)
 	var kept = 0
 	for m in n.find_children("*", "MeshInstance3D", true, false):
+		if chunks.size() >= FRACTURE_LIMITS[tier()]:
+			break
 		m.material_override = mat
 		var xf: Transform3D = m.global_transform
 		n.remove_child(m) if m.get_parent() == n else m.get_parent().remove_child(m)
@@ -228,7 +282,7 @@ func _process(dt):
 				var t = n.create_tween()
 				t.tween_property(n, "scale", n.scale * 0.62, 0.5)
 				t.parallel().tween_property(n, "global_position:y", floor_y + c.r * 0.35, 0.5)
-				while rubble.size() > MAX_RUBBLE * (quality + 1) / 3:
+				while rubble.size() > MAX_RUBBLE * (tier() + 1) / 3:
 					var old = rubble.pop_front()
 					if is_instance_valid(old):
 						old.queue_free()
@@ -240,8 +294,19 @@ func _process(dt):
 		i -= 1
 
 func clear():
+	# Includes glows/rings, projectiles, and settling fragments. A weak list
+	# also tracks particles reparented to hazard nodes outside this subtree.
+	for ref in emitters:
+		var p = ref.get_ref()
+		if p != null and not p.is_queued_for_deletion():
+			p.queue_free()
+	emitters.clear()
+	for child in get_children():
+		if not child.is_queued_for_deletion():
+			child.queue_free()
 	for c in chunks:
-		c.n.queue_free()
+		if is_instance_valid(c.n) and not c.n.is_queued_for_deletion():
+			c.n.queue_free()
 	for r in rubble:
 		if is_instance_valid(r):
 			r.queue_free()
