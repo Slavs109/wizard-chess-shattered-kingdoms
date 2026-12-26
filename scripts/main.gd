@@ -408,12 +408,21 @@ func go_back():
 	else:
 		screen.back()
 
+## Nothing is drawn in the background. Android may replace the screen's surface there, and a frame that
+## ends on the old one (EGL_BAD_SURFACE) leaves the engine waiting for ever: a frozen game on return.
+func awake(on: bool):
+	RenderingServer.render_loop_enabled = on
+	OS.low_processor_usage_mode = not on # otherwise the engine still swaps empty frames
+	get_tree().paused = not on
+
 func _notification(what):
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		go_back()
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		awake(true)
 		trace("app resumed")
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		awake(false)
 		trace("app paused")
 		if is_instance_valid(battle) and not battle.over and battle.lesson.is_empty():
 			battle.save()
