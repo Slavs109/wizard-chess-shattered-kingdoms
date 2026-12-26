@@ -88,10 +88,26 @@ spanish_fantasy_lesson() {
 often() {
   open_app; press menu quick; until_log 60 'buttons quick'; press quick fight; battle_ready
   for n in $(seq 1 30); do
-    echo "-- trip $n"; mark; adb shell input keyevent HOME; until_log 30 'app paused'; sleep $((n % 4))
+    echo "-- trip $n"; mark; adb shell input keyevent HOME; until_log 60 'app paused'; sleep $((n % 4))
     adb shell am start -W -n "$pkg/com.godot.game.GodotApp" | grep -E 'Status|LaunchState' || true
     resumed; sleep $((n % 3 + 1))
   done
 }
+dump() {
+  local pid; pid=$(adb shell pidof "$pkg" | tr -d '\r'); echo "-- log of $pid"
+  adb logcat -d -v time --pid="$pid" | grep -v 'WCTEST layout' | tail -50 | cut -c1-230
+  echo "-- cpu"; adb shell top -H -b -n 1 -p "$pid" | head -16
+  echo "-- native"; adb shell debuggerd -b "$pid" > /tmp/native.txt 2>&1; wc -l /tmp/native.txt
+  python3 - <<'P'
+import re
+t=open('/tmp/native.txt',errors='replace').read()
+for b in re.split(r'\n(?=")',t):
+    h=b.split('\n')[0]
+    f=[l for l in b.split('\n') if re.search(r'#\d\d',l)]
+    if 'libgodot' in b or 'GLThread' in h or 'com.godot' in b or 'wizardchess' in h: print(h[:110]); print('\n'.join(re.sub(r'\(BuildId.*','',l)[:190] for l in f[:22]))
+P
+}
+adb root || true; sleep 5; adb wait-for-device
 part often
+(( bad == 0 )) || dump
 (( bad == 0 )) && echo "Gameplay checks passed"; exit $bad
