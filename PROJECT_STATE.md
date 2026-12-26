@@ -9,20 +9,22 @@ Version 1.0.0 on branch `android-preview-shared-pipeline`. `main` is untouched. 
 - Art and sound: original, or licensed as listed in assets/manifest.csv.
 
 ## Checks
-Every push runs lint, licence manifest, rules, content, interface, view, arena and audio tests, a signed-build check, an Android 15 emulator run by touch (ci/device-test.sh) and the security scan.
+Every push runs lint, licence manifest, rules, content, interface, view, arena and audio tests, a signed-build check, two Android 15 emulator runs by touch (ci/device-test.sh; old and current graphics drivers) and the security scan.
 
 ## Not checked
 - A real phone: frame rate, heat, touch feel. The emulator draws in software.
 - Sound by ear, and Spanish by a native speaker.
-- Emulator screenshots: they are run artifacts and have not been reviewed. Visual review used desktop renders.
+- Emulator screenshots by eye: they are run artifacts. The pipeline measures that the board is drawn; visual review used desktop renders.
 
 ## Needed for the public release
 Repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD, then a published `v1.0.0` release. The signing job refuses a tag without them.
 
 ## Lessons
+- Nothing may be drawn while the app is in the background: a frame that ends on a replaced surface leaves Godot 4.3's GL thread waiting for ever. awake() in scripts/main.gd stops drawing; 30 of 30 returns worked with it, against a freeze on trip 2 or 3 without.
+- The shared emulator's SwiftShader 4.0 cannot link Godot's own shaders (uniform blocks counted against its limit of 261). The render job uses ANGLE, where every shader links.
 - Desktop tests cannot replace the device run. On Android, making a folder that exists returns an error, so every save after the first failed; the emulator found it.
 - Godot 4.3 to 4.5: a ternary choosing between two script classes corrupts memory. tests/lint.py forbids it.
-- The compatibility renderer reserves uniforms for 32 lights by default; some Android drivers cannot link that. The cap is 8 (arenas use 3).
+- The light cap is 8 (arenas use 3); the default of 32 only costs uniform space.
 - `until <layout logged>` must mean the camera is at rest, or taps miss.
 - Godot 4.3 Android export needs textures/vram_compression/import_etc2_astc.
 - "Parameter m is null" (dummy mesh_storage.h) in headless runs comes from Godot's dummy renderer, not the game.

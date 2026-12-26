@@ -85,9 +85,18 @@ spanish_fantasy_lesson() {
   adb shell pidof "$pkg" >/dev/null || fail "the game is not running at the end"
   adb shell dumpsys meminfo "$pkg" | grep -E 'TOTAL PSS|Graphics|Native Heap' | tee "$out/memory.txt" || true
 }
+# Switching away and back at awkward moments used to freeze the game (see awake() in scripts/main.gd).
+away_and_back() {
+  open_app; press menu quick; until_log 60 'buttons quick'; press quick fight; battle_ready
+  for n in $(seq 1 8); do
+    mark; adb shell input keyevent HOME; until_log 60 'app paused'; sleep $((n % 4))
+    adb shell am start -W -n "$pkg/com.godot.game.GodotApp" >/dev/null; resumed; sleep $((n % 3 + 1))
+  done
+}
 part battle_and_undo
 part resume_background_landscape
 adb emu sensor set acceleration 0:9.81:0; sleep 4
+part away_and_back
 part campaign
 part armory
 part spanish_fantasy_lesson
