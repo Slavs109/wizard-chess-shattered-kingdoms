@@ -35,6 +35,15 @@ drawn() {
   [[ "${STRICT_SHADERS:-0}" == 1 ]] || return 0
   adb exec-out screencap > "$out/board.raw"; python3 ci/pixels.py "$out/board.raw" || fail "the board is not drawn"; rm -f "$out/board.raw"; echo "ok: board drawn"
 }
+# Waits for the game to run again. If it does not, shows what its threads are waiting for.
+resumed() {
+  for _ in $(seq 1 60); do if grep -q 'app resumed' <<< "$(since)"; then echo "ok: app resumed"; return; fi; sleep 1; done
+  local pid; pid=$(adb shell pidof "$pkg" | tr -d '\r'); echo "-- log of $pid"
+  adb logcat -d --pid="$pid" | grep -v 'WCTEST layout' | tail -40 | cut -c1-220
+  adb root >/dev/null 2>&1 || true; sleep 3; echo "-- threads"
+  adb shell debuggerd -b "$pid" 2>/dev/null | grep -E '^"|#0[0-9]' | grep -A9 -E '"(.*GLThread|main|.*wizardchess|Thread-).*' | cut -c1-170 | head -90
+  fail "the game did not run again after the background"
+}
 part() { echo "== $1"; ( "$1" ) || { echo "FAILED PART: $1"; bad=1; }; adb shell am force-stop "$pkg"; sleep 2; }
 
 battle_and_undo() {
@@ -55,7 +64,7 @@ resume_background_landscape() {
   # The computer had already answered, so a move now would mean that an older position came back.
   sleep 6; if grep -q 'WCTEST move' <<< "$(since)"; then fail "an older position was resumed"; fi; echo "ok: latest position resumed after a kill"
   mark; adb shell input keyevent HOME; until_log 30 'app paused'; sleep 2
-  adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; until_log 60 'app resumed'; sleep 4
+  adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; resumed; sleep 4
   adb shell pidof "$pkg" >/dev/null || fail "died in the background"
   mark; adb emu sensor set acceleration 9.81:0:0; until_log 60 'WCTEST window'; until_log 90 'WCTEST layout'; sleep 2
   points; local size=${line[2]}; (( ${size%x*} > ${size#*x} )) || fail "not landscape: $size"; shot 07-landscape; drawn; echo "ok: landscape $size"
