@@ -59,6 +59,15 @@ func _ready():
 	app.slot_index = 0
 	app.slot.gold = 5000
 	app.slot.xp = 5000
+	# Navigation can change multiple times before deferred button logging runs.
+	for i in 4:
+		app.open("settings")
+		app.open("credits")
+		app.open("menu")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	expect(app.screen_name == "menu" and is_instance_valid(app.screen), "rapid page replacement leaves a live screen")
 	for size in ([] if OS.get_environment("QUICK") else [Vector2i(1080, 2400), Vector2i(2400, 1080), Vector2i(1200, 1920)]):
 		root.size = size
 		await get_tree().process_frame
@@ -174,6 +183,9 @@ func _ready():
 		await get_tree().create_timer(0.1).timeout
 		if app.battle:
 			app.leave_battle()
+		await get_tree().process_frame
+	app.queue_free()
+	for i in 4:
 		await get_tree().process_frame
 	print("ui failures: ", failures)
 	get_tree().quit(1 if failures else 0)

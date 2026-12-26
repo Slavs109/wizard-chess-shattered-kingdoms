@@ -12,7 +12,7 @@ run() {
   local code=0
   timeout 1500 "$godot" --headless --path . "$@" > "$log" 2>&1 || code=$?
   grep -vE 'mesh_storage|Parameter "m" is null' "$log" | tail -60 || true
-  if [[ $code != 0 ]] || grep -E 'SCRIPT ERROR|Parse Error|Compile Error|Failed to load|Resource file not found|Cannot export|Project export .* failed|handle_crash|_fp" is null|failures: [1-9]' "$log"; then
+  if [[ $code != 0 ]] || grep -E 'SCRIPT ERROR|Parse Error|Compile Error|Failed to load|Resource file not found|Cannot export|Error calling deferred method|Project export .* failed|handle_crash|_fp" is null|failures: [1-9]' "$log"; then
     echo "Godot reported errors"; exit 1
   fi
 }

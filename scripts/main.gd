@@ -45,10 +45,14 @@ func trace(m: String):
 	print("WCTEST ", m)
 
 ## Where every named button of a page is, for the emulator test.
-func log_buttons(page: Control):
+func log_buttons(page_id: int):
+	# A second UI action can free the old page before this deferred call dispatches.
+	# Resolve the ID after each yield, and only log the current screen.
+	var page: Control
 	for i in 3:
 		await get_tree().process_frame
-		if not is_instance_valid(page) or not page.is_inside_tree():
+		page = instance_from_id(page_id) as Control
+		if not is_instance_valid(page) or not page.is_inside_tree() or page != screen or page.is_queued_for_deletion():
 			return
 	var to_screen = get_window().get_screen_transform()
 	var out = PackedStringArray()
@@ -148,7 +152,7 @@ func open(name_: String, a: Dictionary = {}):
 		Sound.ambience("menu")
 	if not same:
 		trace("screen " + name_)
-	log_buttons.call_deferred(s)
+	log_buttons.call_deferred(s.get_instance_id())
 
 func show_backdrop(on: bool):
 	if on and backdrop == null and DisplayServer.get_name() != "headless":
