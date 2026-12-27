@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "repository": "Slavs109/wizard-chess-shattered-kingdoms",
+  "target_branch": "android-preview-shared-pipeline",
+  "inspected_commit": "93e929aeef515428ae8216bac1e0a41770068a40",
+  "mode": "godot",
+  "markers": [
+    "project.godot",
+    "tests/view_test.gd",
+    "tests/chess_test.gd"
+  ],
+  "tasks": [
+    "animation",
+    "visual",
+    "assets",
+    "performance",
+    "playtest",
+    "ui"
+  ],
+  "default_task": "animation",
+  "resource_allowlist": [
+    "Arminando/GameRig",
+    "canitcode/video2rig",
+    "st-tech/ppf-contact-solver",
+    "gamedev-skills/awesome-gamedev-agent-skills",
+    "godotengine/godot",
+    "RodZill4/material-maker",
+    "ahujasid/mcp-for-blender"
+  ],
+  "scenario": "Replay same knight/rook capture, arena and camera with normal and reduced motion.",
+  "acceptance": "Exact landing/contact, bounded effects, rules and saved state unchanged; measure FPS and compare rendered board.",
+  "native_test": "Run existing Godot 4.3 tests/chess_test.gd, tests/view_test.gd and tests/effects_test.gd plus Android inspection.",
+  "art_boundary": "Retain original Royal Legion and Undead Dominion sculptures; no foreign models."
+}
