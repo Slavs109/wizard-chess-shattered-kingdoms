@@ -20,6 +20,8 @@ jobs:
         run: Godot_v4.3-stable_linux.x86_64 --headless --editor --path . --import
       - name: Chess regression
         run: Godot_v4.3-stable_linux.x86_64 --headless --path . --script tests/chess_test.gd
+      - name: Motion and camera regression
+        run: ./gradlew motionTest
       - name: Startup smoke test
         run: Godot_v4.3-stable_linux.x86_64 --headless --path . --quit-after 120
   studio-review:

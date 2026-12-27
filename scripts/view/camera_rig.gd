@@ -1,6 +1,7 @@
 class_name CameraRig
 extends Node3D
 ## Orbit camera: drag to turn, pinch to zoom, twist to rotate. The board can never leave the screen.
+const MotionProfile = preload("res://scripts/view/motion_profile.gd")
 const PITCH = Vector2(24.0, 82.0)
 const PRESETS = [Vector2(0.0, 57.0), Vector2(0.0, 80.0), Vector2(38.0, 32.0)]
 var cam = Camera3D.new()
@@ -10,7 +11,12 @@ var zoom = 1.0
 var home_yaw = 0.0
 var preset = 0
 var shake = 0.0
-var reduced = false
+var shake_started_usec := 0
+var reduced = false:
+	set(value):
+		reduced = value
+		if reduced:
+			clear_shake()
 var film = false
 var margin = Vector4(0.03, 0.09, 0.03, 0.12) # left, top, right, bottom share kept free for the interface
 var tween: Tween
@@ -137,12 +143,37 @@ func cut_back(time := 0.4):
 		film = false
 		apply())
 
-func kick(power: float):
-	if not reduced:
-		shake = maxf(shake, power)
+func clear_shake():
+	shake = 0.0
+	shake_started_usec = 0
+	cam.h_offset = 0.0
+	cam.v_offset = 0.0
 
-func _process(dt):
-	shake = move_toward(shake, 0.0, dt * 1.6)
-	var s = shake * shake
-	cam.h_offset = randf_range(-1, 1) * s * 0.35
-	cam.v_offset = randf_range(-1, 1) * s * 0.35
+func kick(power: float):
+	if reduced or power <= 0.0:
+		return
+	var now := Time.get_ticks_usec()
+	var elapsed := (now - shake_started_usec) / 1000000.0
+	if shake == 0.0 or elapsed >= MotionProfile.CAMERA_IMPACT_SECONDS:
+		shake_started_usec = now
+		shake = clampf(power, 0.0, 1.0)
+	else:
+		# A barrage must not indefinitely restart the camera impact; keep the
+		# strongest kick within the current short motion window.
+		shake = maxf(shake, clampf(power, 0.0, 1.0))
+
+func _process(_dt):
+	if reduced:
+		clear_shake()
+		return
+	if shake <= 0.0:
+		return
+	var elapsed := (Time.get_ticks_usec() - shake_started_usec) / 1000000.0
+	if elapsed >= MotionProfile.CAMERA_IMPACT_SECONDS:
+		clear_shake()
+		return
+	# Real-time sampling keeps the same impact response during cinematic
+	# slow motion, frame drops, or playback speed changes.
+	var offset := MotionProfile.impact_offset(elapsed, shake)
+	cam.h_offset = offset.x
+	cam.v_offset = offset.y
