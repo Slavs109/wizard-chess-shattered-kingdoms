@@ -2,6 +2,7 @@ class_name BattleView
 extends Node3D
 ## Turns rule events into a performance. Rules decide everything; this only shows it.
 signal idle
+const MotionProfile = preload("res://scripts/view/motion_profile.gd")
 const MELEE_REACH = {"pawn": 0.98, "knight": 1.12, "rook": 0.98, "king": 0.92}
 const HIT_SOUND = {"pawn": "spear_thrust", "knight": "lance_charge", "rook": "hammer", "king": "sword_hit", "bishop": "magic_impact", "queen": "magic_impact"}
 const SWING_SOUND = {"pawn": "", "knight": "gallop", "rook": "sword_swing", "king": "sword_swing", "bishop": "staff_cast", "queen": "staff_cast"}
@@ -275,16 +276,15 @@ func travel(a: PieceActor, to: Vector3, run := false):
 		return
 	await turn(a, atan2(to.x - from.x, to.z - from.z), 0.13)
 	var hop = a.cls == "knight"
-	var time = clampf(0.28 + d * (0.115 if hop or run else 0.15), 0.34, 1.05) / speed
+	var time = MotionProfile.travel_duration(d, hop, run, speed)
 	a.player.play("walk", 0.1, clampf(d / time / float(a.info.walk.speed), 0.8, 2.4))
 	var t = create_tween()
-	if hop:
-		t.tween_method(func(k): a.position = from.lerp(to, k) + Vector3(0, sin(k * PI) * minf(1.25, 0.35 + d * 0.28), 0), 0.0, 1.0, time)
-	else:
-		t.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-		t.tween_property(a, "position", to, time)
+	var reduced = fx.reduced
+	t.tween_method(func(k): a.position = MotionProfile.travel_position(from, to, k, hop, reduced), 0.0, 1.0, time)
 	footsteps(a, time)
 	await t.finished
+	# Explicitly plant the model before playing landing audio or effects.
+	a.position = to
 	if hop:
 		fx.dust(to, 0.9)
 		rig.kick(0.25)
@@ -515,10 +515,14 @@ func do_summon(e: Dictionary):
 	if actors.has(e.at):
 		actors[e.at].queue_free()
 	var a = spawn({"square": e.at, "kind": e.kind, "color": e.color, "special": e.get("special", "")})
-	a.position.y = -1.3
-	var t = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-	t.tween_property(a, "position:y", 0.0, 0.5 / speed)
-	await t.finished
+	if not fx.reduced:
+		a.position.y = -1.3
+		var t = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+		t.tween_property(a, "position:y", 0.0, 0.5 / speed)
+		await t.finished
+	else:
+		# Keep the board cue and audio, but do not vertically launch the statue.
+		await wait(0.15)
 	fx.dust(a.position, 0.8)
 
 func do_push(e: Dictionary):
